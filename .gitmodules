@@ -1,0 +1,3 @@
+[submodule "DHLib"]
+	path = DHLib
+	url = https://github.com/Mkeefeus/DHLib.git

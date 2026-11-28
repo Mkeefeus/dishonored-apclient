@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dishonored slot data",
+  "description": "What the apworld writes for a slot and the mod reads on connect. Draft: open questions are marked in README.md. It holds options only, never item placements.",
+  "type": "object",
+  "required": ["format", "contract_format", "options"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": 1,
+      "description": "Version of this slot data. The mod refuses a version it does not know."
+    },
+    "contract_format": {
+      "const": 1,
+      "description": "The 'format' of the locations.json and items.json the slot was generated from."
+    },
+    "options": {
+      "type": "object",
+      "required": ["location_groups", "power_unlocks", "randomize_blink", "randomize_heart", "mission_gating", "death_link", "goal"],
+      "additionalProperties": false,
+      "properties": {
+        "location_groups": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Location groups switched on. mission_completion is always included.",
+          "items": {
+            "enum": [
+              "mission_completion", "blueprints", "charms", "ghost", "nonlethal", "paintings", "runes", "shop_purchases",
+              "shrines", "special_actions"
+            ]
+          }
+        },
+        "power_unlocks": {
+          "enum": ["items", "runes"],
+          "description": "items: powers come from the multiworld. runes: the player buys them as usual."
+        },
+        "randomize_blink": {
+          "type": "boolean",
+          "description": "true (only with power_unlocks = items): Blink level 1 is a multiworld item too, the mod skips the Outsider dream and sends the dream's locations when the player wakes for the Campbell mission. false: the dream plays and gives Blink as usual."
+        },
+        "randomize_heart": {
+          "type": "boolean",
+          "description": "true: the Heart is a multiworld item and the game's own gifts of it are withheld. false: the game gives the Heart as usual."
+        },
+        "mission_gating": {
+          "enum": ["none", "replays", "missions"],
+          "description": "none: no gating. replays: items gate replaying a mission. missions: items gate playing it at all."
+        },
+        "death_link": { "type": "boolean" },
+        "goal": {
+          "enum": ["rescue_emily"],
+          "description": "rescue_emily: finish Mission 8 with Emily alive."
+        }
+      }
+    }
+  }
+}

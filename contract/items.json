@@ -1,0 +1,1004 @@
+{
+ "format": 1,
+ "items": [
+  {
+   "id": 1000,
+   "name": "Crossbow Bolts x1",
+   "key": "ammo_Bolt_1",
+   "group": "ammo",
+   "class": "filler",
+   "grant": {
+    "call": "GiveAmmo",
+    "type": "Bolt",
+    "amount": 1
+   }
+  },
+  {
+   "id": 1001,
+   "name": "Crossbow Bolts x2",
+   "key": "ammo_Bolt_2",
+   "group": "ammo",
+   "class": "filler",
+   "grant": {
+    "call": "GiveAmmo",
+    "type": "Bolt",
+    "amount": 2
+   }
+  },
+  {
+   "id": 1002,
+   "name": "Bullets x1",
+   "key": "ammo_Bullet_1",
+   "group": "ammo",
+   "class": "filler",
+   "grant": {
+    "call": "GiveAmmo",
+    "type": "Bullet",
+    "amount": 1
+   }
+  },
+  {
+   "id": 1003,
+   "name": "Bullets x2",
+   "key": "ammo_Bullet_2",
+   "group": "ammo",
+   "class": "filler",
+   "grant": {
+    "call": "GiveAmmo",
+    "type": "Bullet",
+    "amount": 2
+   }
+  },
+  {
+   "id": 1004,
+   "name": "Explosive Bullets x2",
+   "key": "ammo_ExplosiveBullet_2",
+   "group": "ammo",
+   "class": "filler",
+   "grant": {
+    "call": "GiveAmmo",
+    "type": "ExplosiveBullet",
+    "amount": 2
+   }
+  },
+  {
+   "id": 1005,
+   "name": "Incendiary Bolts x1",
+   "key": "ammo_IncendiaryBolt_1",
+   "group": "ammo",
+   "class": "filler",
+   "grant": {
+    "call": "GiveAmmo",
+    "type": "IncendiaryBolt",
+    "amount": 1
+   }
+  },
+  {
+   "id": 1006,
+   "name": "Incendiary Bolts x2",
+   "key": "ammo_IncendiaryBolt_2",
+   "group": "ammo",
+   "class": "filler",
+   "grant": {
+    "call": "GiveAmmo",
+    "type": "IncendiaryBolt",
+    "amount": 2
+   }
+  },
+  {
+   "id": 1007,
+   "name": "Sleep Darts x1",
+   "key": "ammo_SleepDart_1",
+   "group": "ammo",
+   "class": "filler",
+   "grant": {
+    "call": "GiveAmmo",
+    "type": "SleepDart",
+    "amount": 1
+   }
+  },
+  {
+   "id": 1008,
+   "name": "Sleep Darts x2",
+   "key": "ammo_SleepDart_2",
+   "group": "ammo",
+   "class": "filler",
+   "grant": {
+    "call": "GiveAmmo",
+    "type": "SleepDart",
+    "amount": 2
+   }
+  },
+  {
+   "id": 1009,
+   "name": "Bone Charm",
+   "key": "bone_charm",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveRandomBoneCharm"
+   }
+  },
+  {
+   "id": 1010,
+   "name": "10 Coins",
+   "key": "coins_10",
+   "group": "coins",
+   "class": "filler",
+   "grant": {
+    "call": "GiveCoins",
+    "amount": 10
+   }
+  },
+  {
+   "id": 1011,
+   "name": "25 Coins",
+   "key": "coins_25",
+   "group": "coins",
+   "class": "filler",
+   "grant": {
+    "call": "GiveCoins",
+    "amount": 25
+   }
+  },
+  {
+   "id": 1012,
+   "name": "50 Coins",
+   "key": "coins_50",
+   "group": "coins",
+   "class": "filler",
+   "grant": {
+    "call": "GiveCoins",
+    "amount": 50
+   }
+  },
+  {
+   "id": 1013,
+   "name": "100 Coins",
+   "key": "coins_100",
+   "group": "coins",
+   "class": "filler",
+   "grant": {
+    "call": "GiveCoins",
+    "amount": 100
+   }
+  },
+  {
+   "id": 1014,
+   "name": "300 Coins",
+   "key": "coins_300",
+   "group": "coins",
+   "class": "filler",
+   "grant": {
+    "call": "GiveCoins",
+    "amount": 300
+   }
+  },
+  {
+   "id": 1015,
+   "name": "Health Elixir",
+   "key": "elixir_Health",
+   "group": "elixirs",
+   "class": "filler",
+   "grant": {
+    "call": "GiveElixir",
+    "type": "Health",
+    "amount": 1
+   }
+  },
+  {
+   "id": 1016,
+   "name": "Spiritual Remedy",
+   "key": "elixir_Mana",
+   "group": "elixirs",
+   "class": "filler",
+   "grant": {
+    "call": "GiveElixir",
+    "type": "Mana",
+    "amount": 1
+   }
+  },
+  {
+   "id": 1017,
+   "name": "Blueprint: Armor Increase",
+   "key": "item_BP_ArmorIncrease_AbsItm",
+   "group": "blueprints",
+   "class": "useful",
+   "grant": {
+    "call": "GiveItem",
+    "item": "Blueprints_twk_Abst.HackManual.BP_ArmorIncrease_AbsItm",
+    "amount": 1
+   },
+   "unique": true
+  },
+  {
+   "id": 1018,
+   "name": "Blueprint: Exp Bullets",
+   "key": "item_BP_ExpBullets_AbsItm",
+   "group": "blueprints",
+   "class": "useful",
+   "grant": {
+    "call": "GiveItem",
+    "item": "Blueprints_twk_Abst.HackManual.BP_ExpBullets_AbsItm",
+    "amount": 1
+   },
+   "unique": true
+  },
+  {
+   "id": 1019,
+   "name": "Blueprint: Flare Bolt",
+   "key": "item_BP_FlareBolt_AbsItm",
+   "group": "blueprints",
+   "class": "useful",
+   "grant": {
+    "call": "GiveItem",
+    "item": "Blueprints_twk_Abst.HackManual.BP_FlareBolt_AbsItm",
+    "amount": 1
+   },
+   "unique": true
+  },
+  {
+   "id": 1020,
+   "name": "Blueprint: Health Potion",
+   "key": "item_BP_HealthPotion_AbsItm",
+   "group": "blueprints",
+   "class": "useful",
+   "grant": {
+    "call": "GiveItem",
+    "item": "Blueprints_twk_Abst.HackManual.BP_HealthPotion_AbsItm",
+    "amount": 1
+   },
+   "unique": true
+  },
+  {
+   "id": 1021,
+   "name": "Blueprint: Silent Running",
+   "key": "item_BP_SilentRunning_AbsItm",
+   "group": "blueprints",
+   "class": "useful",
+   "grant": {
+    "call": "GiveItem",
+    "item": "Blueprints_twk_Abst.HackManual.BP_SilentRunning_AbsItm",
+    "amount": 1
+   },
+   "unique": true
+  },
+  {
+   "id": 1022,
+   "name": "Blueprint: Spyglass Zoom",
+   "key": "item_BP_SpyglassZoom_AbsItm",
+   "group": "blueprints",
+   "class": "useful",
+   "grant": {
+    "call": "GiveItem",
+    "item": "Blueprints_twk_Abst.HackManual.BP_SpyglassZoom_AbsItm",
+    "amount": 1
+   },
+   "unique": true
+  },
+  {
+   "id": 1023,
+   "name": "Blueprint: Sticky Grenade",
+   "key": "item_BP_StickyGrenade_AbsItm",
+   "group": "blueprints",
+   "class": "useful",
+   "grant": {
+    "call": "GiveItem",
+    "item": "Blueprints_twk_Abst.HackManual.BP_StickyGrenade_AbsItm",
+    "amount": 1
+   },
+   "unique": true
+  },
+  {
+   "id": 1024,
+   "name": "Rewire Tool",
+   "key": "item_RewireTool_AbsItm",
+   "group": "tools",
+   "class": "useful",
+   "grant": {
+    "call": "GiveItem",
+    "item": "Blueprints_twk_Abst.AbstractItems.RewireTool_AbsItm",
+    "amount": 1
+   },
+   "unique": false
+  },
+  {
+   "id": 1025,
+   "name": "Mission Access: Overseer",
+   "key": "mission_1",
+   "group": "missions",
+   "class": "progression",
+   "grant": {
+    "call": "UnlockMission",
+    "mission": 1
+   },
+   "unique": true
+  },
+  {
+   "id": 1026,
+   "name": "Mission Access: Golden Cat",
+   "key": "mission_2",
+   "group": "missions",
+   "class": "progression",
+   "grant": {
+    "call": "UnlockMission",
+    "mission": 2
+   },
+   "unique": true
+  },
+  {
+   "id": 1027,
+   "name": "Mission Access: Bridge",
+   "key": "mission_3",
+   "group": "missions",
+   "class": "progression",
+   "grant": {
+    "call": "UnlockMission",
+    "mission": 3
+   },
+   "unique": true
+  },
+  {
+   "id": 1028,
+   "name": "Mission Access: Boyle",
+   "key": "mission_4",
+   "group": "missions",
+   "class": "progression",
+   "grant": {
+    "call": "UnlockMission",
+    "mission": 4
+   },
+   "unique": true
+  },
+  {
+   "id": 1029,
+   "name": "Mission Access: Tower",
+   "key": "mission_5",
+   "group": "missions",
+   "class": "progression",
+   "grant": {
+    "call": "UnlockMission",
+    "mission": 5
+   },
+   "unique": true
+  },
+  {
+   "id": 1030,
+   "name": "Mission Access: Flooded",
+   "key": "mission_6",
+   "group": "missions",
+   "class": "progression",
+   "grant": {
+    "call": "UnlockMission",
+    "mission": 6
+   },
+   "unique": true
+  },
+  {
+   "id": 1031,
+   "name": "Mission Access: Loyalists",
+   "key": "mission_7",
+   "group": "missions",
+   "class": "progression",
+   "grant": {
+    "call": "UnlockMission",
+    "mission": 7
+   },
+   "unique": true
+  },
+  {
+   "id": 1032,
+   "name": "Mission Access: Lighthouse",
+   "key": "mission_8",
+   "group": "missions",
+   "class": "progression",
+   "grant": {
+    "call": "UnlockMission",
+    "mission": 8
+   },
+   "unique": true
+  },
+  {
+   "id": 1033,
+   "name": "Progressive Agility",
+   "key": "power_Agility",
+   "group": "powers",
+   "class": "progression",
+   "grant": {
+    "call": "GivePower",
+    "power": "Agility"
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1034,
+   "name": "Progressive Bend Time",
+   "key": "power_BendTime",
+   "group": "powers",
+   "class": "useful",
+   "grant": {
+    "call": "GivePower",
+    "power": "BendTime"
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1035,
+   "name": "Progressive Blink",
+   "key": "power_Blink",
+   "group": "powers",
+   "class": "progression",
+   "grant": {
+    "call": "GivePower",
+    "power": "Blink"
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1036,
+   "name": "Progressive Blood Thirsty",
+   "key": "power_BloodThirsty",
+   "group": "powers",
+   "class": "useful",
+   "grant": {
+    "call": "GivePower",
+    "power": "BloodThirsty"
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1037,
+   "name": "Progressive Dark Vision",
+   "key": "power_DarkVision",
+   "group": "powers",
+   "class": "useful",
+   "grant": {
+    "call": "GivePower",
+    "power": "DarkVision"
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1038,
+   "name": "Progressive Devouring Swarm",
+   "key": "power_DevouringSwarm",
+   "group": "powers",
+   "class": "useful",
+   "grant": {
+    "call": "GivePower",
+    "power": "DevouringSwarm"
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1039,
+   "name": "Progressive Possession",
+   "key": "power_Possession",
+   "group": "powers",
+   "class": "useful",
+   "grant": {
+    "call": "GivePower",
+    "power": "Possession"
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1040,
+   "name": "Progressive Shadow Kill",
+   "key": "power_ShadowKill",
+   "group": "powers",
+   "class": "useful",
+   "grant": {
+    "call": "GivePower",
+    "power": "ShadowKill"
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1041,
+   "name": "Progressive Vitality",
+   "key": "power_Vitality",
+   "group": "powers",
+   "class": "useful",
+   "grant": {
+    "call": "GivePower",
+    "power": "Vitality"
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1042,
+   "name": "Progressive Windblast",
+   "key": "power_Windblast",
+   "group": "powers",
+   "class": "useful",
+   "grant": {
+    "call": "GivePower",
+    "power": "Windblast"
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1043,
+   "name": "Rune",
+   "key": "rune",
+   "group": "runes",
+   "class": "progression",
+   "grant": {
+    "call": "GiveRunes",
+    "amount": 1
+   }
+  },
+  {
+   "id": 1044,
+   "name": "Upgrade: Bullet Capacity 1",
+   "key": "upgrade_AmmoPouch2",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "AmmoPouch2"
+   },
+   "unique": true
+  },
+  {
+   "id": 1045,
+   "name": "Upgrade: Bullet Capacity 2",
+   "key": "upgrade_AmmoPouch4",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "AmmoPouch4"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Upgrade_AmmoPouch2"
+   ]
+  },
+  {
+   "id": 1046,
+   "name": "Upgrade: Improved Armor",
+   "key": "upgrade_Armor",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "Armor"
+   },
+   "unique": true,
+   "game_requires": [
+    "BP_ArmorIncrease_AbsItm"
+   ]
+  },
+  {
+   "id": 1047,
+   "name": "Upgrade: Bone Charms Capacity 1",
+   "key": "upgrade_BoneCharms",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "BoneCharms"
+   },
+   "unique": true
+  },
+  {
+   "id": 1048,
+   "name": "Upgrade: Bone Charms Capacity 2",
+   "key": "upgrade_BoneCharms2",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "BoneCharms2"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Upgrade_BoneCharms"
+   ]
+  },
+  {
+   "id": 1049,
+   "name": "Upgrade: Crossbow Accuracy",
+   "key": "upgrade_Crossbow_Accuracy",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "Crossbow_Accuracy"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Inv_CrossbowCorvo"
+   ]
+  },
+  {
+   "id": 1050,
+   "name": "Upgrade: Crossbow Range",
+   "key": "upgrade_Crossbow_Range",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "Crossbow_Range"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Inv_CrossbowCorvo"
+   ]
+  },
+  {
+   "id": 1051,
+   "name": "Upgrade: Crossbow Reload",
+   "key": "upgrade_Crossbow_ReloadSpeed",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "Crossbow_ReloadSpeed"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Inv_CrossbowCorvo"
+   ]
+  },
+  {
+   "id": 1052,
+   "name": "Upgrade: Grenade Capacity",
+   "key": "upgrade_GrenadeBelt",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "GrenadeBelt"
+   },
+   "unique": true
+  },
+  {
+   "id": 1053,
+   "name": "Upgrade: Pistol Explosive Shot",
+   "key": "upgrade_Gun_Explosive",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "Gun_Explosive"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Upgrade_Pistol",
+    "BP_ExpBullets_AbsItm"
+   ]
+  },
+  {
+   "id": 1054,
+   "name": "Upgrade: Combat Sleep Dart",
+   "key": "upgrade_InstantSleepArrow",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "InstantSleepArrow"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Inv_CrossbowCorvo"
+   ]
+  },
+  {
+   "id": 1055,
+   "name": "Upgrade: Corvo's Pistol Upgrade",
+   "key": "upgrade_Pistol",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "Pistol"
+   },
+   "unique": true
+  },
+  {
+   "id": 1056,
+   "name": "Upgrade: Pistol Magazine 1",
+   "key": "upgrade_PistolMagazine1",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "PistolMagazine1"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Upgrade_Pistol"
+   ]
+  },
+  {
+   "id": 1057,
+   "name": "Upgrade: Pistol Magazine 2",
+   "key": "upgrade_PistolMagazine2",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "PistolMagazine2"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Upgrade_Pistol",
+    "Twk_Upgrade_PistolMagazine1"
+   ]
+  },
+  {
+   "id": 1058,
+   "name": "Upgrade: Pistol Magazine 3",
+   "key": "upgrade_PistolMagazine3",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "PistolMagazine3"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Upgrade_Pistol",
+    "Twk_Upgrade_PistolMagazine1",
+    "Twk_Upgrade_PistolMagazine2"
+   ]
+  },
+  {
+   "id": 1059,
+   "name": "Upgrade: Pistol Reload 1",
+   "key": "upgrade_PistolReloadSpeed1",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "PistolReloadSpeed1"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Upgrade_Pistol"
+   ]
+  },
+  {
+   "id": 1060,
+   "name": "Upgrade: Pistol Reload 2",
+   "key": "upgrade_PistolReloadSpeed2",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "PistolReloadSpeed2"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Upgrade_Pistol",
+    "Twk_Upgrade_PistolReloadSpeed1"
+   ]
+  },
+  {
+   "id": 1061,
+   "name": "Upgrade: Pistol Accuracy 1",
+   "key": "upgrade_Pistol_Accuracy1",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "Pistol_Accuracy1"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Upgrade_Pistol"
+   ]
+  },
+  {
+   "id": 1062,
+   "name": "Upgrade: Pistol Accuracy 2",
+   "key": "upgrade_Pistol_Accuracy2",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "Pistol_Accuracy2"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Upgrade_Pistol",
+    "Twk_Upgrade_Pistol_Accuracy1"
+   ]
+  },
+  {
+   "id": 1063,
+   "name": "Upgrade: Bolt Capacity 1",
+   "key": "upgrade_QuiverCapacity2",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "QuiverCapacity2"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Inv_CrossbowCorvo"
+   ]
+  },
+  {
+   "id": 1064,
+   "name": "Upgrade: Bolt Capacity 2",
+   "key": "upgrade_QuiverCapacity4",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "QuiverCapacity4"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Upgrade_QuiverCapacity2",
+    "Twk_Inv_CrossbowCorvo"
+   ]
+  },
+  {
+   "id": 1065,
+   "name": "Upgrade: Boot Stealth 1",
+   "key": "upgrade_SilentRunning",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "SilentRunning"
+   },
+   "unique": true,
+   "game_requires": [
+    "BP_SilentRunning_AbsItm"
+   ]
+  },
+  {
+   "id": 1066,
+   "name": "Upgrade: Boot Stealth 2",
+   "key": "upgrade_SilentSprinting",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "SilentSprinting"
+   },
+   "unique": true,
+   "game_requires": [
+    "BP_SilentRunning_AbsItm",
+    "Twk_Upgrade_SilentRunning"
+   ]
+  },
+  {
+   "id": 1067,
+   "name": "Upgrade: Springrazor Radius",
+   "key": "upgrade_SpringRazor",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "SpringRazor"
+   },
+   "unique": true
+  },
+  {
+   "id": 1068,
+   "name": "Upgrade: Springrazor Capacity",
+   "key": "upgrade_SpringRazorPouch",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "SpringRazorPouch"
+   },
+   "unique": true
+  },
+  {
+   "id": 1069,
+   "name": "Upgrade: Mask Optics 1",
+   "key": "upgrade_Spyglass1",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "Spyglass1"
+   },
+   "unique": true
+  },
+  {
+   "id": 1070,
+   "name": "Upgrade: Mask Optics 2",
+   "key": "upgrade_Spyglass2",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "Spyglass2"
+   },
+   "unique": true,
+   "game_requires": [
+    "BP_SpyglassZoom_AbsItm",
+    "Twk_Upgrade_Spyglass1"
+   ]
+  },
+  {
+   "id": 1071,
+   "name": "Upgrade: Sticky Grenade",
+   "key": "upgrade_StickyGrenade",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "StickyGrenade"
+   },
+   "unique": true,
+   "game_requires": [
+    "BP_StickyGrenade_AbsItm"
+   ]
+  },
+  {
+   "id": 1072,
+   "name": "Upgrade: Sword Crossing",
+   "key": "upgrade_Sword",
+   "group": "upgrades",
+   "class": "useful",
+   "grant": {
+    "call": "GiveUpgrade",
+    "upgrade": "Sword"
+   },
+   "unique": true,
+   "game_requires": [
+    "Twk_Inv_SwordCorvo"
+   ]
+  },
+  {
+   "id": 1073,
+   "name": "Crossbow",
+   "key": "weapon_Crossbow",
+   "group": "weapons",
+   "class": "useful",
+   "grant": {
+    "call": "GiveWeapon",
+    "weapon": "Crossbow"
+   },
+   "unique": true
+  },
+  {
+   "id": 1074,
+   "name": "Grenades",
+   "key": "weapon_Grenade",
+   "group": "weapons",
+   "class": "useful",
+   "grant": {
+    "call": "GiveWeapon",
+    "weapon": "Grenade"
+   },
+   "unique": true
+  },
+  {
+   "id": 1075,
+   "name": "Pistol",
+   "key": "weapon_Pistol",
+   "group": "weapons",
+   "class": "useful",
+   "grant": {
+    "call": "GiveWeapon",
+    "weapon": "Pistol"
+   },
+   "unique": true
+  },
+  {
+   "id": 1076,
+   "name": "Springrazor",
+   "key": "weapon_SpringRazor",
+   "group": "weapons",
+   "class": "useful",
+   "grant": {
+    "call": "GiveWeapon",
+    "weapon": "SpringRazor"
+   },
+   "unique": true
+  }
+ ]
+}

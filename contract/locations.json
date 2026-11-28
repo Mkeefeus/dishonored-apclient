@@ -1,0 +1,4093 @@
+{
+ "format": 1,
+ "locations": [
+  {
+   "id": 10000,
+   "name": "Prison - Complete",
+   "key": "M0:complete",
+   "area": "Prison",
+   "group": "mission_completion",
+   "kind": "mission_complete",
+   "missions": [
+    0
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_complete",
+     "mission": 0
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10001,
+   "name": "Prison - Discovered the Hermit's Room",
+   "key": "M0:action:Discovered the Hermit's Room",
+   "area": "Prison",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    0
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Prison.PrisonSwr_FoundHermit",
+     "mission": 0
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10002,
+   "name": "Prison - Found the Sunken Treasure",
+   "key": "M0:action:Found the Sunken Treasure",
+   "area": "Prison",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    0
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Prison.PrisonSwr_FoundSunkenTreasure",
+     "mission": 0
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10003,
+   "name": "Prison - Ghost",
+   "key": "M0:ghost",
+   "area": "Prison",
+   "group": "ghost",
+   "kind": "mission_stat",
+   "missions": [
+    0
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 0,
+     "stat": "ghost"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10004,
+   "name": "Prison - No Kills",
+   "key": "M0:nonlethal",
+   "area": "Prison",
+   "group": "nonlethal",
+   "kind": "mission_stat",
+   "missions": [
+    0
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 0,
+     "stat": "nonlethal"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10005,
+   "name": "Prison - Opened Jelly's Safe",
+   "key": "M0:action:Opened Jelly's Safe",
+   "area": "Prison",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    0
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Prison.PrisonSwr_LootedJellySafe",
+     "mission": 0
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10006,
+   "name": "Prison - Rune",
+   "key": "M0:L_OutsiderDream_Script.DisAbstractItemPickup_0",
+   "area": "Prison",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    0
+   ],
+   "hub": false,
+   "maps": [
+    "L_OutsiderDream_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_OutsiderDream_Script.DisAbstractItemPickup_0"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10007,
+   "name": "Overseer - Bone Charm 1",
+   "key": "M1:L_Distillery_Strt1Script.DisWhaleBoneCharm_1",
+   "area": "Overseer",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [
+    "L_Distillery_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Distillery_Strt1Script.DisWhaleBoneCharm_1"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10008,
+   "name": "Overseer - Bone Charm 2",
+   "key": "M1:L_Ovrsr_Back_Script.DisWhaleBoneCharm_0",
+   "area": "Overseer",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [
+    "L_Ovrsr_Back_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Ovrsr_Back_Script.DisWhaleBoneCharm_0"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10009,
+   "name": "Overseer - Bone Charm 3",
+   "key": "M1:L_Ovrsr_Back_Script.DisWhaleBoneCharm_2",
+   "area": "Overseer",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [
+    "L_Ovrsr_Back_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Ovrsr_Back_Script.DisWhaleBoneCharm_2",
+     "also_tweak": "Ovrsr_PhysBoneCharm"
+    }
+   ],
+   "vanilla_item": "bone_charm",
+   "script_destroyable": [
+    "conditional"
+   ]
+  },
+  {
+   "id": 10010,
+   "name": "Overseer - Bone Charm 4",
+   "key": "M1:L_Streets1_Script.DisWhaleBoneCharm_0",
+   "area": "Overseer",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [
+    "L_Streets1_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Streets1_Script.DisWhaleBoneCharm_0"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10011,
+   "name": "Overseer - Bone Charm 5",
+   "key": "M1:L_Streets1_Script.DisWhaleBoneCharm_1",
+   "area": "Overseer",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [
+    "L_Streets1_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Streets1_Script.DisWhaleBoneCharm_1"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10012,
+   "name": "Overseer - Branded Campbell As A Heretic",
+   "key": "M1:action:Branded Campbell As A Heretic",
+   "area": "Overseer",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Global.SF_Global_PlyrMercyCampbell",
+     "mission": 1
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10013,
+   "name": "Overseer - Complete",
+   "key": "M1:complete",
+   "area": "Overseer",
+   "group": "mission_completion",
+   "kind": "mission_complete",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_complete",
+     "mission": 1
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10014,
+   "name": "Overseer - Ghost",
+   "key": "M1:ghost",
+   "area": "Overseer",
+   "group": "ghost",
+   "kind": "mission_stat",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 1,
+     "stat": "ghost"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10015,
+   "name": "Overseer - Granny Rags' first gift",
+   "key": "M1:reward:granny_rune_1",
+   "area": "Overseer",
+   "group": "runes",
+   "kind": "scripted_reward",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "pickup_tweak",
+     "target": "Rune_twk",
+     "position": [
+      -6255.0,
+      -5786.0,
+      3242.0
+     ]
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10016,
+   "name": "Overseer - Granny Rags' second gift",
+   "key": "M1:reward:granny_rune_2",
+   "area": "Overseer",
+   "group": "runes",
+   "kind": "scripted_reward",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "pickup_tweak",
+     "target": "Rune_twk",
+     "position": [
+      -6209.0,
+      -5804.0,
+      3264.0
+     ]
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10017,
+   "name": "Overseer - Helped Granny Infect the Bottle Street Gang",
+   "key": "M1:action:Helped Granny Infect the Bottle Street Gang",
+   "area": "Overseer",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Streets.Streets1_PlayerHelpedGranny",
+     "mission": 1
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10018,
+   "name": "Overseer - No Kills",
+   "key": "M1:nonlethal",
+   "area": "Overseer",
+   "group": "nonlethal",
+   "kind": "mission_stat",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 1,
+     "stat": "nonlethal"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10019,
+   "name": "Overseer - Outsider Shrine",
+   "key": "M1:shrine:L_Streets1_Script.DisAbstractItemPickup_19",
+   "area": "Overseer",
+   "group": "shrines",
+   "kind": "shrine",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Streets1_Script.DisAbstractItemPickup_19"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10020,
+   "name": "Overseer - Painting, Isometry No Bottle",
+   "key": "one_of:ovrsr_isometry_painting",
+   "area": "Overseer",
+   "group": "paintings",
+   "kind": "placed_pickup",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [
+    "L_Ovrsr_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Ovrsr_Script.DisAbstractItemPickup_29"
+    },
+    {
+     "method": "pickup",
+     "target": "L_Ovrsr_Script.DisAbstractItemPickup_32"
+    }
+   ],
+   "vanilla_item": "coins_300",
+   "script_destroyable": [
+    "conditional"
+   ]
+  },
+  {
+   "id": 10021,
+   "name": "Overseer - Poisoned High Overseer Campbell",
+   "key": "M1:action:Poisoned High Overseer Campbell",
+   "area": "Overseer",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Overseer.OvrsrOffice_OvrsrCampbellPoisoned",
+     "mission": 1
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10022,
+   "name": "Overseer - Rescued Griff the Scavenger",
+   "key": "M1:action:Rescued Griff the Scavenger",
+   "area": "Overseer",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Streets.Griff_Is_Available",
+     "mission": 1
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10023,
+   "name": "Overseer - Rune 1",
+   "key": "M1:L_Ovrsr_Back_Script.DisAbstractItemPickup_2",
+   "area": "Overseer",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [
+    "L_Ovrsr_Back_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Ovrsr_Back_Script.DisAbstractItemPickup_2"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10024,
+   "name": "Overseer - Rune 2",
+   "key": "M1:L_Ovrsr_Script.DisAbstractItemPickup_2",
+   "area": "Overseer",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [
+    "L_Ovrsr_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Ovrsr_Script.DisAbstractItemPickup_2"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10025,
+   "name": "Overseer - Rune 3",
+   "key": "M1:L_Ovrsr_Script.DisAbstractItemPickup_74",
+   "area": "Overseer",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [
+    "L_Ovrsr_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Ovrsr_Script.DisAbstractItemPickup_74"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10026,
+   "name": "Overseer - Rune 4",
+   "key": "M1:L_Streets1_Script.DisAbstractItemPickup_19",
+   "area": "Overseer",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [
+    "L_Streets1_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Streets1_Script.DisAbstractItemPickup_19"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10027,
+   "name": "Overseer - Rune 5",
+   "key": "M1:L_Streets1_Script.DisAbstractItemPickup_26",
+   "area": "Overseer",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [
+    "L_Streets1_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Streets1_Script.DisAbstractItemPickup_26"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10028,
+   "name": "Overseer - Saved Captain Curnow",
+   "key": "M1:action:Saved Captain Curnow",
+   "area": "Overseer",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Overseer.Ovrsr_CurnowEscaped",
+     "mission": 1
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10029,
+   "name": "Overseer - Saved Elsa from Zealous Overseers",
+   "key": "M1:action:Saved Elsa from Zealous Overseers",
+   "area": "Overseer",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    1
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Overseer.Ovrsr_ElsaAndBertSurvived",
+     "mission": 1
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10030,
+   "name": "Overseer/Golden Cat - Griff Shop, Blueprint: Lens Magnification",
+   "key": "Shop:Griff:blueprint_lens_magnification",
+   "area": "Overseer/Golden Cat",
+   "group": "blueprints",
+   "kind": "shop_purchase",
+   "missions": [
+    1,
+    2
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_changes_on_purchase",
+     "target": "SF_GriffShop.Streets1_SpyGlassBluePrint_Sold=True"
+    }
+   ],
+   "vanilla_item": "item_BP_SpyglassZoom_AbsItm",
+   "shop": {
+    "store": "Griff",
+    "entry": "Blueprint: Lens Magnification",
+    "cost": "200 Coins_AbsItm",
+    "requires": [],
+    "item_tweak": "BP_SpyglassZoom_twk"
+   }
+  },
+  {
+   "id": 10031,
+   "name": "Bridge - Blueprint, Health Potion",
+   "key": "one_of:bp_health_potion",
+   "area": "Bridge",
+   "group": "blueprints",
+   "kind": "placed_pickup",
+   "missions": [
+    1,
+    2,
+    3
+   ],
+   "hub": false,
+   "maps": [
+    "L_Bridge_Part2_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Bridge_Part2_Script.DisAbstractItemPickup_7"
+    },
+    {
+     "method": "flag_changes_on_purchase",
+     "target": "SF_GriffShop.Streets1_ElixirFormula_Sold=True"
+    }
+   ],
+   "vanilla_item": "item_BP_HealthPotion_AbsItm",
+   "shop": {
+    "store": "Griff",
+    "entry": "Blueprint: Sokolov's Formula",
+    "cost": "200 Coins_AbsItm",
+    "requires": [],
+    "item_tweak": "BP_HealthPotion_twk"
+   },
+   "script_destroyable": [
+    "conditional"
+   ]
+  },
+  {
+   "id": 10032,
+   "name": "Overseer - Blueprint, Armor Increase",
+   "key": "one_of:bp_armor_increase",
+   "area": "Overseer",
+   "group": "blueprints",
+   "kind": "placed_pickup",
+   "missions": [
+    1,
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Flooded_FAssassins_P",
+    "L_Ovrsr_Back_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Ovrsr_Back_Script.DisAbstractItemPickup_65"
+    },
+    {
+     "method": "pickup",
+     "target": "L_Flooded_FAssassins_PickUps.DisAbstractItemPickup_2"
+    }
+   ],
+   "vanilla_item": "item_BP_ArmorIncrease_AbsItm",
+   "script_destroyable": [
+    "conditional"
+   ]
+  },
+  {
+   "id": 10033,
+   "name": "Golden Cat - Bone Charm 1",
+   "key": "M2:L_Brothel_Script.DisWhaleBoneCharm_0",
+   "area": "Golden Cat",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [
+    "L_Brothel_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Brothel_Script.DisWhaleBoneCharm_0"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10034,
+   "name": "Golden Cat - Bone Charm 2",
+   "key": "M2:L_Distillery2_Script.DisWhaleBoneCharm_0",
+   "area": "Golden Cat",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [
+    "L_Distillery2_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Distillery2_Script.DisWhaleBoneCharm_0"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10035,
+   "name": "Golden Cat - Bone Charm 3",
+   "key": "M2:L_Streets2_Script.DisWhaleBoneCharm_0",
+   "area": "Golden Cat",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [
+    "L_Streets2_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Streets2_Script.DisWhaleBoneCharm_0"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10036,
+   "name": "Golden Cat - Bone Charm 4",
+   "key": "M2:L_Streets2_Script.DisWhaleBoneCharm_1",
+   "area": "Golden Cat",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [
+    "L_Streets2_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Streets2_Script.DisWhaleBoneCharm_1"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10037,
+   "name": "Golden Cat - Bone Charm 5",
+   "key": "M2:L_Streets2_Script.DisWhaleBoneCharm_4",
+   "area": "Golden Cat",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [
+    "L_Streets2_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Streets2_Script.DisWhaleBoneCharm_4"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10038,
+   "name": "Golden Cat - Complete",
+   "key": "M2:complete",
+   "area": "Golden Cat",
+   "group": "mission_completion",
+   "kind": "mission_complete",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_complete",
+     "mission": 2
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10039,
+   "name": "Golden Cat - Ghost",
+   "key": "M2:ghost",
+   "area": "Golden Cat",
+   "group": "ghost",
+   "kind": "mission_stat",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 2,
+     "stat": "ghost"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10040,
+   "name": "Golden Cat - Helped Slackjaw Find Crowley",
+   "key": "M2:action:Helped Slackjaw Find Crowley",
+   "area": "Golden Cat",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Streets.Streets2_SlackjawInfromantDone",
+     "mission": 2
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10041,
+   "name": "Golden Cat - No Kills",
+   "key": "M2:nonlethal",
+   "area": "Golden Cat",
+   "group": "nonlethal",
+   "kind": "mission_stat",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 2,
+     "stat": "nonlethal"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10042,
+   "name": "Golden Cat - Painting, Parabola",
+   "key": "M2:L_ArtDealer_Scripts.DisAbstractItemPickup_4",
+   "area": "Golden Cat",
+   "group": "paintings",
+   "kind": "placed_pickup",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [
+    "L_ArtDealer_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_ArtDealer_Scripts.DisAbstractItemPickup_4"
+    }
+   ],
+   "vanilla_item": "coins_300"
+  },
+  {
+   "id": 10043,
+   "name": "Golden Cat - Painting, Postulate Child",
+   "key": "M2:L_ArtDealer_Scripts.DisAbstractItemPickup_9",
+   "area": "Golden Cat",
+   "group": "paintings",
+   "kind": "placed_pickup",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [
+    "L_ArtDealer_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_ArtDealer_Scripts.DisAbstractItemPickup_9"
+    }
+   ],
+   "vanilla_item": "coins_300"
+  },
+  {
+   "id": 10044,
+   "name": "Golden Cat - Painting, Self Portrait",
+   "key": "M2:L_ArtDealer_Scripts.DisAbstractItemPickup_6",
+   "area": "Golden Cat",
+   "group": "paintings",
+   "kind": "placed_pickup",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [
+    "L_ArtDealer_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_ArtDealer_Scripts.DisAbstractItemPickup_6"
+    }
+   ],
+   "vanilla_item": "coins_300"
+  },
+  {
+   "id": 10045,
+   "name": "Golden Cat - Put the Pendletons to Work In Their Own Mine",
+   "key": "M2:action:Put the Pendletons to Work In Their Own Mine",
+   "area": "Golden Cat",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Global.SF_Global_PlyrMercyPendletons",
+     "mission": 2
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10046,
+   "name": "Golden Cat - Robbed the Art Dealer's Safe",
+   "key": "M2:action:Robbed the Art Dealer's Safe",
+   "area": "Golden Cat",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Streets.TheArtoftheSteal_True",
+     "mission": 2
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10047,
+   "name": "Golden Cat - Rune 1",
+   "key": "M2:L_ArtDealer_Scripts.DisAbstractItemPickup_5",
+   "area": "Golden Cat",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [
+    "L_ArtDealer_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_ArtDealer_Scripts.DisAbstractItemPickup_5"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10048,
+   "name": "Golden Cat - Rune 2",
+   "key": "M2:L_Brothel_Script.DisAbstractItemPickup_17",
+   "area": "Golden Cat",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [
+    "L_Brothel_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Brothel_Script.DisAbstractItemPickup_17"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10049,
+   "name": "Golden Cat - Rune 3",
+   "key": "M2:L_Brothel_Script.DisAbstractItemPickup_20",
+   "area": "Golden Cat",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [
+    "L_Brothel_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Brothel_Script.DisAbstractItemPickup_20"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10050,
+   "name": "Golden Cat - Rune 4",
+   "key": "M2:L_Brothel_Script.DisAbstractItemPickup_60",
+   "area": "Golden Cat",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [
+    "L_Brothel_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Brothel_Script.DisAbstractItemPickup_60"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10051,
+   "name": "Golden Cat - Rune 5",
+   "key": "M2:L_Galvani1_Strt2_Scripts.DisAbstractItemPickup_32",
+   "area": "Golden Cat",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [
+    "L_Galvani2_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Galvani1_Strt2_Scripts.DisAbstractItemPickup_32"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10052,
+   "name": "Golden Cat - Steamed A Pendleton To Death",
+   "key": "M2:action:Steamed A Pendleton To Death",
+   "area": "Golden Cat",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    2
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Streets.Streets2_PlayerSteamedMorgan",
+     "mission": 2
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10053,
+   "name": "Golden Cat - Blueprint, Flare Bolt",
+   "key": "one_of:bp_flare_bolt",
+   "area": "Golden Cat",
+   "group": "blueprints",
+   "kind": "placed_pickup",
+   "missions": [
+    2,
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Distillery2_P",
+    "L_Flooded_FAssassins_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Distillery2_Script.DisAbstractItemPickup_213"
+    },
+    {
+     "method": "pickup",
+     "target": "L_Flooded_FAssassins_PickUps.DisAbstractItemPickup_1"
+    }
+   ],
+   "vanilla_item": "item_BP_FlareBolt_AbsItm",
+   "script_destroyable": [
+    "conditional"
+   ]
+  },
+  {
+   "id": 10054,
+   "name": "Bridge - Bone Charm 1",
+   "key": "M3:L_Bridge_Part1a_Script.DisWhaleBoneCharm_0",
+   "area": "Bridge",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [
+    "L_Bridge_Part1a_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Bridge_Part1a_Script.DisWhaleBoneCharm_0"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10055,
+   "name": "Bridge - Bone Charm 2",
+   "key": "M3:L_Bridge_Part1c_Script.DisWhaleBoneCharm_2",
+   "area": "Bridge",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [
+    "L_Bridge_Part1c_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Bridge_Part1c_Script.DisWhaleBoneCharm_2"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10056,
+   "name": "Bridge - Bone Charm 3",
+   "key": "M3:L_Bridge_Part2_Script.DisWhaleBoneCharm_1",
+   "area": "Bridge",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [
+    "L_Bridge_Part2_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Bridge_Part2_Script.DisWhaleBoneCharm_1"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10057,
+   "name": "Bridge - Complete",
+   "key": "M3:complete",
+   "area": "Bridge",
+   "group": "mission_completion",
+   "kind": "mission_complete",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_complete",
+     "mission": 3
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10058,
+   "name": "Bridge - Followed the Pearl Thief",
+   "key": "M3:action:Followed the Pearl Thief",
+   "area": "Bridge",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Bridge.Bridge_PearlThiefFollowed",
+     "mission": 3
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10059,
+   "name": "Bridge - Freed All of Sokolov's Test Subjects",
+   "key": "M3:action:Freed All of Sokolov's Test Subjects",
+   "area": "Bridge",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Bridge.Sokolov_AllTestSubjectsSaved",
+     "mission": 3
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10060,
+   "name": "Bridge - Ghost",
+   "key": "M3:ghost",
+   "area": "Bridge",
+   "group": "ghost",
+   "kind": "mission_stat",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 3,
+     "stat": "ghost"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10061,
+   "name": "Bridge - No Kills",
+   "key": "M3:nonlethal",
+   "area": "Bridge",
+   "group": "nonlethal",
+   "kind": "mission_stat",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 3,
+     "stat": "nonlethal"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10062,
+   "name": "Bridge - Outsider Shrine",
+   "key": "M3:shrine:L_Bridge_Part1b_Script.DisAbstractItemPickup_4",
+   "area": "Bridge",
+   "group": "shrines",
+   "kind": "shrine",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Bridge_Part1b_Script.DisAbstractItemPickup_4"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10063,
+   "name": "Bridge - Painting, Obtuse",
+   "key": "M3:L_Bridge_Part2_Script.DisAbstractItemPickup_1",
+   "area": "Bridge",
+   "group": "paintings",
+   "kind": "placed_pickup",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [
+    "L_Bridge_Part2_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Bridge_Part2_Script.DisAbstractItemPickup_1"
+    }
+   ],
+   "vanilla_item": "coins_300"
+  },
+  {
+   "id": 10064,
+   "name": "Bridge - Robbed Pratchett's Safe",
+   "key": "M3:action:Robbed Pratchett's Safe",
+   "area": "Bridge",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Bridge.Bridge_PratchettSafeRobbed",
+     "mission": 3
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10065,
+   "name": "Bridge - Rune 1",
+   "key": "M3:L_Bridge_Part1a_Script.DisAbstractItemPickup_40",
+   "area": "Bridge",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [
+    "L_Bridge_Part1a_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Bridge_Part1a_Script.DisAbstractItemPickup_40"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10066,
+   "name": "Bridge - Rune 2",
+   "key": "M3:L_Bridge_Part1b_Script.DisAbstractItemPickup_3",
+   "area": "Bridge",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [
+    "L_Bridge_Part1b_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Bridge_Part1b_Script.DisAbstractItemPickup_3"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10067,
+   "name": "Bridge - Rune 3",
+   "key": "M3:L_Bridge_Part1b_Script.DisAbstractItemPickup_4",
+   "area": "Bridge",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [
+    "L_Bridge_Part1b_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Bridge_Part1b_Script.DisAbstractItemPickup_4"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10068,
+   "name": "Bridge - Rune 4",
+   "key": "M3:L_Bridge_Part1c_Script.DisAbstractItemPickup_77",
+   "area": "Bridge",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [
+    "L_Bridge_Part1c_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Bridge_Part1c_Script.DisAbstractItemPickup_77"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10069,
+   "name": "Bridge - Rune 5",
+   "key": "M3:L_Bridge_Part2_Script.DisAbstractItemPickup_0",
+   "area": "Bridge",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [
+    "L_Bridge_Part2_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Bridge_Part2_Script.DisAbstractItemPickup_0"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10070,
+   "name": "Bridge - Saved the Stranded Woman from Rats",
+   "key": "M3:action:Saved the Stranded Woman from Rats",
+   "area": "Bridge",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    3
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Bridge.Bridge_TrappedCivSaved",
+     "mission": 3
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10071,
+   "name": "Bridge - Blueprint, Silent Running",
+   "key": "one_of:bp_silent_running",
+   "area": "Bridge",
+   "group": "blueprints",
+   "kind": "placed_pickup",
+   "missions": [
+    3,
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Bridge_Part1a_P",
+    "L_Flooded_FAssassins_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Bridge_Part1a_Script.DisAbstractItemPickup_10"
+    },
+    {
+     "method": "pickup",
+     "target": "L_Flooded_FAssassins_PickUps.DisAbstractItemPickup_3"
+    }
+   ],
+   "vanilla_item": "item_BP_SilentRunning_AbsItm",
+   "script_destroyable": [
+    "conditional"
+   ]
+  },
+  {
+   "id": 10072,
+   "name": "Boyle - Bone Charm 1",
+   "key": "M4:L_BoyleStreet_Ext_Script.DisWhaleBoneCharm_1",
+   "area": "Boyle",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [
+    "L_Boyle_Ext_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_BoyleStreet_Ext_Script.DisWhaleBoneCharm_1"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10073,
+   "name": "Boyle - Bone Charm 2",
+   "key": "M4:L_Boyle_Ext_Audio.DisWhaleBoneCharm_0",
+   "area": "Boyle",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [
+    "L_Boyle_Ext_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Boyle_Ext_Audio.DisWhaleBoneCharm_0"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10074,
+   "name": "Boyle - Complete",
+   "key": "M4:complete",
+   "area": "Boyle",
+   "group": "mission_completion",
+   "kind": "mission_complete",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_complete",
+     "mission": 4
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10075,
+   "name": "Boyle - Defeated Lord Shaw in A Duel",
+   "key": "M4:action:Defeated Lord Shaw in A Duel",
+   "area": "Boyle",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_LadyBoyle.PistolWinHonor",
+     "mission": 4
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10076,
+   "name": "Boyle - Delivered Lady Boyle to Her Admirer, Lord Brisby",
+   "key": "M4:action:Delivered Lady Boyle to Her Admirer, Lord Brisby",
+   "area": "Boyle",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Global.SF_Global_PlyrMercyBoyle",
+     "mission": 4
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10077,
+   "name": "Boyle - Discovered Lady Boyle's Identity",
+   "key": "M4:action:Discovered Lady Boyle's Identity",
+   "area": "Boyle",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_LadyBoyle.Boyle_PlayerKnowsGuiltyGirl",
+     "mission": 4
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10078,
+   "name": "Boyle - Ghost",
+   "key": "M4:ghost",
+   "area": "Boyle",
+   "group": "ghost",
+   "kind": "mission_stat",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 4,
+     "stat": "ghost"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10079,
+   "name": "Boyle - No Kills",
+   "key": "M4:nonlethal",
+   "area": "Boyle",
+   "group": "nonlethal",
+   "kind": "mission_stat",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 4,
+     "stat": "nonlethal"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10080,
+   "name": "Boyle - Outsider Shrine",
+   "key": "M4:shrine:L_Boyle_Ext_Script.DisAbstractItemPickup_0",
+   "area": "Boyle",
+   "group": "shrines",
+   "kind": "shrine",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Boyle_Ext_Script.DisAbstractItemPickup_0"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10081,
+   "name": "Boyle - Painting, Affix Skin",
+   "key": "M4:L_Boyle_Int_Script.DisAbstractItemPickup_66",
+   "area": "Boyle",
+   "group": "paintings",
+   "kind": "placed_pickup",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [
+    "L_Boyle_Int_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Boyle_Int_Script.DisAbstractItemPickup_66"
+    }
+   ],
+   "vanilla_item": "coins_300"
+  },
+  {
+   "id": 10082,
+   "name": "Boyle - Painting, Asymmetry",
+   "key": "one_of:boyle_asymmetry_painting",
+   "area": "Boyle",
+   "group": "paintings",
+   "kind": "placed_pickup",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [
+    "L_Boyle_Int_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Boyle_Int_Script.DisAbstractItemPickup_67"
+    },
+    {
+     "method": "pickup",
+     "target": "L_Boyle_Int_Script.DisAbstractItemPickup_68"
+    },
+    {
+     "method": "pickup",
+     "target": "L_Boyle_Int_Script.DisAbstractItemPickup_69"
+    }
+   ],
+   "vanilla_item": "coins_300",
+   "script_destroyable": [
+    "random"
+   ]
+  },
+  {
+   "id": 10083,
+   "name": "Boyle - Rune 1",
+   "key": "M4:L_BoyleStreet_Ext_Script.DisAbstractItemPickup_68",
+   "area": "Boyle",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [
+    "L_Boyle_Ext_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_BoyleStreet_Ext_Script.DisAbstractItemPickup_68"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10084,
+   "name": "Boyle - Rune 2",
+   "key": "M4:L_Boyle_Ext_Script.DisAbstractItemPickup_0",
+   "area": "Boyle",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [
+    "L_Boyle_Ext_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Boyle_Ext_Script.DisAbstractItemPickup_0"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10085,
+   "name": "Boyle - Rune 3",
+   "key": "M4:L_Boyle_Int_Script.DisAbstractItemPickup_1",
+   "area": "Boyle",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [
+    "L_Boyle_Int_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Boyle_Int_Script.DisAbstractItemPickup_1"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10086,
+   "name": "Boyle - Signed Lady Boyle's Guest Ledger",
+   "key": "M4:action:Signed Lady Boyle's Guest Ledger",
+   "area": "Boyle",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    4
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_LadyBoyle.boyle_signed_guest_book",
+     "mission": 4
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10087,
+   "name": "Boyle - Blueprint, Sticky Grenade",
+   "key": "one_of:bp_sticky_grenade",
+   "area": "Boyle",
+   "group": "blueprints",
+   "kind": "placed_pickup",
+   "missions": [
+    4,
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Boyle_Ext_P",
+    "L_Flooded_FGate_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_BoyleStreet_Ext_Script.DisAbstractItemPickup_66"
+    },
+    {
+     "method": "pickup",
+     "target": "L_Flooded_FGate_PickUps.DisAbstractItemPickup_12"
+    }
+   ],
+   "vanilla_item": "item_BP_StickyGrenade_AbsItm",
+   "script_destroyable": [
+    "conditional"
+   ]
+  },
+  {
+   "id": 10088,
+   "name": "Tower - Bone Charm 1",
+   "key": "M5:L_TowerRtrn_Int_Script.DisWhaleBoneCharm_0",
+   "area": "Tower",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [
+    "L_TowerRtrn_Int_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_TowerRtrn_Int_Script.DisWhaleBoneCharm_0"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10089,
+   "name": "Tower - Bone Charm 2",
+   "key": "M5:L_TowerRtrn_Yard_Script.DisWhaleBoneCharm_0",
+   "area": "Tower",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [
+    "L_TowerRtrn_Yard_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_TowerRtrn_Yard_Script.DisWhaleBoneCharm_0"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10090,
+   "name": "Tower - Complete",
+   "key": "M5:complete",
+   "area": "Tower",
+   "group": "mission_completion",
+   "kind": "mission_complete",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_complete",
+     "mission": 5
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10091,
+   "name": "Tower - Defeated the Lord Regent's Torturer",
+   "key": "M5:action:Defeated the Lord Regent's Torturer",
+   "area": "Tower",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_TowerReturn.TowerReturn_TorturerKnockedOut",
+     "mission": 5
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10092,
+   "name": "Tower - Exposed the Lord Regent's Corruption Publicly",
+   "key": "M5:action:Exposed the Lord Regent's Corruption Publicly",
+   "area": "Tower",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Global.SF_Global_PlyrMercyRegent",
+     "mission": 5
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10093,
+   "name": "Tower - Ghost",
+   "key": "M5:ghost",
+   "area": "Tower",
+   "group": "ghost",
+   "kind": "mission_stat",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 5,
+     "stat": "ghost"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10094,
+   "name": "Tower - Killed the Lord Regent in His Bedroom",
+   "key": "M5:action:Killed the Lord Regent in His Bedroom",
+   "area": "Tower",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_TowerReturn.Tower_PlyrKilledRegentInBedRoom",
+     "mission": 5
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10095,
+   "name": "Tower - Killed the Lord Regent's Torturer",
+   "key": "M5:action:Killed the Lord Regent's Torturer",
+   "area": "Tower",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_TowerReturn.TowerReturn_TorturerDead",
+     "mission": 5
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10096,
+   "name": "Tower - No Kills",
+   "key": "M5:nonlethal",
+   "area": "Tower",
+   "group": "nonlethal",
+   "kind": "mission_stat",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 5,
+     "stat": "nonlethal"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10097,
+   "name": "Tower - Outsider Shrine",
+   "key": "M5:shrine:L_TowerRtrn_Int_Script.DisAbstractItemPickup_6",
+   "area": "Tower",
+   "group": "shrines",
+   "kind": "shrine",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_TowerRtrn_Int_Script.DisAbstractItemPickup_6"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10098,
+   "name": "Tower - Painting, Emp Empty Set",
+   "key": "M5:L_TowerRtrn_Int_Script.DisAbstractItemPickup_8",
+   "area": "Tower",
+   "group": "paintings",
+   "kind": "placed_pickup",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [
+    "L_TowerRtrn_Int_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_TowerRtrn_Int_Script.DisAbstractItemPickup_8"
+    }
+   ],
+   "vanilla_item": "coins_300"
+  },
+  {
+   "id": 10099,
+   "name": "Tower - Revealed Your Identity to the Lord Regent",
+   "key": "M5:action:Revealed Your Identity to the Lord Regent",
+   "area": "Tower",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_TowerReturn.Tower_CorvoRevealed",
+     "mission": 5
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10100,
+   "name": "Tower - Rune 1",
+   "key": "M5:L_TowerRtrn_Int_Script.DisAbstractItemPickup_6",
+   "area": "Tower",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [
+    "L_TowerRtrn_Int_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_TowerRtrn_Int_Script.DisAbstractItemPickup_6"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10101,
+   "name": "Tower - Rune 2",
+   "key": "M5:L_TowerRtrn_Int_Script.DisAbstractItemPickup_28",
+   "area": "Tower",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [
+    "L_TowerRtrn_Int_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_TowerRtrn_Int_Script.DisAbstractItemPickup_28"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10102,
+   "name": "Tower - Rune 3",
+   "key": "M5:L_TowerRtrn_Yard_Script.DisAbstractItemPickup_6",
+   "area": "Tower",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [
+    "L_TowerRtrn_Yard_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_TowerRtrn_Yard_Script.DisAbstractItemPickup_6"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10103,
+   "name": "Tower - Rune 4",
+   "key": "M5:L_TowerRtrn_Yard_Script.DisAbstractItemPickup_47",
+   "area": "Tower",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    5
+   ],
+   "hub": false,
+   "maps": [
+    "L_TowerRtrn_Yard_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_TowerRtrn_Yard_Script.DisAbstractItemPickup_47"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10104,
+   "name": "Tower - Blueprint, Exp Bullets",
+   "key": "one_of:bp_exp_bullets",
+   "area": "Tower",
+   "group": "blueprints",
+   "kind": "placed_pickup",
+   "missions": [
+    5,
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Flooded_FAssassins_P",
+    "L_TowerRtrn_Int_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_TowerRtrn_Int_Script.DisAbstractItemPickup_3"
+    },
+    {
+     "method": "pickup",
+     "target": "L_Flooded_FAssassins_PickUps.DisAbstractItemPickup_6"
+    }
+   ],
+   "vanilla_item": "item_BP_ExpBullets_AbsItm",
+   "script_destroyable": [
+    "conditional"
+   ]
+  },
+  {
+   "id": 10105,
+   "name": "Flooded - Bone Charm 1",
+   "key": "M6:L_Flooded_FAssassins_PickUps.DisWhaleBoneCharm_1",
+   "area": "Flooded",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Flooded_FAssassins_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Flooded_FAssassins_PickUps.DisWhaleBoneCharm_1"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10106,
+   "name": "Flooded - Bone Charm 2",
+   "key": "M6:L_Flooded_FGate_Script.DisWhaleBoneCharm_0",
+   "area": "Flooded",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Flooded_FGate_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Flooded_FGate_Script.DisWhaleBoneCharm_0"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10107,
+   "name": "Flooded - Bone Charm 3",
+   "key": "M6:L_Flooded_FRefinery_PickUps.DisWhaleBoneCharm_0",
+   "area": "Flooded",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Flooded_FRefinery_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Flooded_FRefinery_PickUps.DisWhaleBoneCharm_0"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10108,
+   "name": "Flooded - Bone Charm 4",
+   "key": "M6:L_Flooded_FStreets_PickUps.DisWhaleBoneCharm_0",
+   "area": "Flooded",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Flooded_FStreets_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Flooded_FStreets_PickUps.DisWhaleBoneCharm_0"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10109,
+   "name": "Flooded - Bone Charm 5",
+   "key": "M6:L_Streetsewer_Block.DisWhaleBoneCharm_1",
+   "area": "Flooded",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Streetsewer_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Streetsewer_Block.DisWhaleBoneCharm_1"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10110,
+   "name": "Flooded - Bone Charm 6",
+   "key": "M6:L_Streetsewer_Script.DisWhaleBoneCharm_0",
+   "area": "Flooded",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Streetsewer_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Streetsewer_Script.DisWhaleBoneCharm_0"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10111,
+   "name": "Flooded - Bone Charm 7",
+   "key": "M6:L_Streetsewer_Script.DisWhaleBoneCharm_1",
+   "area": "Flooded",
+   "group": "charms",
+   "kind": "placed_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Streetsewer_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Streetsewer_Script.DisWhaleBoneCharm_1"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10112,
+   "name": "Flooded - Complete",
+   "key": "M6:complete",
+   "area": "Flooded",
+   "group": "mission_completion",
+   "kind": "mission_complete",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_complete",
+     "mission": 6
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10113,
+   "name": "Flooded - Daud's bone charm",
+   "key": "M6:reward:daud_charm",
+   "area": "Flooded",
+   "group": "charms",
+   "kind": "scripted_reward",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "node_activates",
+     "target": "L_Flooded_FAssassins_Script|Main_Sequence.Daud_Behavior.DisSeqAct_GivePickup_1"
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10114,
+   "name": "Flooded - Ghost",
+   "key": "M6:ghost",
+   "area": "Flooded",
+   "group": "ghost",
+   "kind": "mission_stat",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 6,
+     "stat": "ghost"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10115,
+   "name": "Flooded - Helped Granny Cook Slackjaw",
+   "key": "M6:action:Helped Granny Cook Slackjaw",
+   "area": "Flooded",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Streets.Streets3_PlyrHelpedGrannyCookSlackjaw",
+     "mission": 6
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10116,
+   "name": "Flooded - Helped Slackjaw Defeat Granny",
+   "key": "M6:action:Helped Slackjaw Defeat Granny",
+   "area": "Flooded",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Streets.Streets3_PlyrHelpedSlackJawDefeatGranny",
+     "mission": 6
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10117,
+   "name": "Flooded - Helped the Survivors Escape",
+   "key": "M6:action:Helped the Survivors Escape",
+   "area": "Flooded",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_FloodedDistrict.Flooded_HelpedPlagueSurvivorsEscape",
+     "mission": 6
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10118,
+   "name": "Flooded - No Kills",
+   "key": "M6:nonlethal",
+   "area": "Flooded",
+   "group": "nonlethal",
+   "kind": "mission_stat",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 6,
+     "stat": "nonlethal"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10119,
+   "name": "Flooded - Outsider Shrine",
+   "key": "M6:shrine:L_Streetsewer_Script.SeqAct_ActorFactory_0",
+   "area": "Flooded",
+   "group": "shrines",
+   "kind": "shrine",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "pickup_tweak",
+     "target": "Rune_twk",
+     "position": [
+      -6778.0,
+      4087.0,
+      1155.0
+     ]
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10120,
+   "name": "Flooded - Painting, Commutative Weeper",
+   "key": "M6:L_Flooded_FStreets_PickUps.DisAbstractItemPickup_12",
+   "area": "Flooded",
+   "group": "paintings",
+   "kind": "placed_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Flooded_FStreets_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Flooded_FStreets_PickUps.DisAbstractItemPickup_12"
+    }
+   ],
+   "vanilla_item": "coins_300"
+  },
+  {
+   "id": 10121,
+   "name": "Flooded - Painting, Quaternionic Groan",
+   "key": "M6:L_Flooded_FAssassins_Script.DisAbstractItemPickup_168",
+   "area": "Flooded",
+   "group": "paintings",
+   "kind": "placed_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Flooded_FAssassins_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Flooded_FAssassins_Script.DisAbstractItemPickup_168"
+    }
+   ],
+   "vanilla_item": "coins_300"
+  },
+  {
+   "id": 10122,
+   "name": "Flooded - Painting, Void",
+   "key": "M6:L_Streetsewer_Script.DisAbstractItemPickup_10",
+   "area": "Flooded",
+   "group": "paintings",
+   "kind": "placed_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Streetsewer_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Streetsewer_Script.DisAbstractItemPickup_10"
+    }
+   ],
+   "vanilla_item": "coins_300"
+  },
+  {
+   "id": 10123,
+   "name": "Flooded - Put Weeper Campbell Out of His Misery",
+   "key": "M6:action:Put Weeper Campbell Out of His Misery",
+   "area": "Flooded",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_FloodedDistrict.Flooded_WeeperCampbellDead",
+     "mission": 6
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10124,
+   "name": "Flooded - Recovered Your Weapons and Gear",
+   "key": "M6:action:Recovered Your Weapons and Gear",
+   "area": "Flooded",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_FloodedDistrict.Flooded_PlayerRecoveredGear",
+     "mission": 6
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10125,
+   "name": "Flooded - Rune 1",
+   "key": "M6:L_Flooded_FAssassins_PickUps.DisAbstractItemPickup_23",
+   "area": "Flooded",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Flooded_FAssassins_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Flooded_FAssassins_PickUps.DisAbstractItemPickup_23"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10126,
+   "name": "Flooded - Rune 2",
+   "key": "M6:L_Flooded_FGate_PickUps.DisAbstractItemPickup_3",
+   "area": "Flooded",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Flooded_FGate_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Flooded_FGate_PickUps.DisAbstractItemPickup_3"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10127,
+   "name": "Flooded - Rune 3",
+   "key": "M6:L_Flooded_FRefinery_PickUps.DisAbstractItemPickup_81",
+   "area": "Flooded",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Flooded_FRefinery_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Flooded_FRefinery_PickUps.DisAbstractItemPickup_81"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10128,
+   "name": "Flooded - Rune 4",
+   "key": "M6:L_Streetsewer_Script.DisAbstractItemPickup_16",
+   "area": "Flooded",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [
+    "L_Streetsewer_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Streetsewer_Script.DisAbstractItemPickup_16"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10129,
+   "name": "Flooded - Rune 5",
+   "key": "M6:spawned:L_Streetsewer_Script.SeqAct_ActorFactory_0",
+   "area": "Flooded",
+   "group": "runes",
+   "kind": "script_spawned_pickup",
+   "missions": [
+    6
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "pickup_tweak",
+     "target": "Rune_twk",
+     "position": [
+      -6778.0,
+      4087.0,
+      1155.0
+     ]
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10130,
+   "name": "Loyalists - Complete",
+   "key": "M7:complete",
+   "area": "Loyalists",
+   "group": "mission_completion",
+   "kind": "mission_complete",
+   "missions": [
+    7
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_complete",
+     "mission": 7
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10131,
+   "name": "Loyalists - Found Emily's Drawing",
+   "key": "M7:action:Found Emily's Drawing",
+   "area": "Loyalists",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    7
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Loyalists.FoundEmilyDrawingNote",
+     "mission": 7
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10132,
+   "name": "Loyalists - Ghost",
+   "key": "M7:ghost",
+   "area": "Loyalists",
+   "group": "ghost",
+   "kind": "mission_stat",
+   "missions": [
+    7
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 7,
+     "stat": "ghost"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10133,
+   "name": "Loyalists - No Kills",
+   "key": "M7:nonlethal",
+   "area": "Loyalists",
+   "group": "nonlethal",
+   "kind": "mission_stat",
+   "missions": [
+    7
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 7,
+     "stat": "nonlethal"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10134,
+   "name": "Loyalists - Rescued Piero and Sokolov by Defeating Havelock's Troops",
+   "key": "M7:action:Rescued Piero and Sokolov by Defeating Havelock's Troops",
+   "area": "Loyalists",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    7
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Loyalists.Killed Manually",
+     "mission": 7
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10135,
+   "name": "Loyalists - Rune",
+   "key": "M7:L_Pub_FromFlooded_Script.DisAbstractItemPickup_217",
+   "area": "Loyalists",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    7
+   ],
+   "hub": false,
+   "maps": [
+    "L_Pub_Assault_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Pub_FromFlooded_Script.DisAbstractItemPickup_217"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10136,
+   "name": "Loyalists - Used the Arc Pylon to Rescue Piero and Sokolov",
+   "key": "M7:action:Used the Arc Pylon to Rescue Piero and Sokolov",
+   "area": "Loyalists",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    7
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Loyalists.Pylon Fired",
+     "mission": 7
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10137,
+   "name": "Lighthouse - Complete",
+   "key": "M8:complete",
+   "area": "Lighthouse",
+   "group": "mission_completion",
+   "kind": "mission_complete",
+   "missions": [
+    8
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_complete",
+     "mission": 8
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10138,
+   "name": "Lighthouse - Ghost",
+   "key": "M8:ghost",
+   "area": "Lighthouse",
+   "group": "ghost",
+   "kind": "mission_stat",
+   "missions": [
+    8
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 8,
+     "stat": "ghost"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10139,
+   "name": "Lighthouse - Killed Admiral Havelock",
+   "key": "M8:action:Killed Admiral Havelock",
+   "area": "Lighthouse",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    8
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Global.SF_Global_PlyrKilledAdmHavelock",
+     "mission": 8
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10140,
+   "name": "Lighthouse - Killed Lord Pendleton",
+   "key": "M8:action:Killed Lord Pendleton",
+   "area": "Lighthouse",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    8
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Global.SF_Global_PlyrKilledLordPendleton",
+     "mission": 8
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10141,
+   "name": "Lighthouse - Killed Overseer Martin",
+   "key": "M8:action:Killed Overseer Martin",
+   "area": "Lighthouse",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    8
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Global.SF_Global_PlyrKilledMartin",
+     "mission": 8
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10142,
+   "name": "Lighthouse - No Kills",
+   "key": "M8:nonlethal",
+   "area": "Lighthouse",
+   "group": "nonlethal",
+   "kind": "mission_stat",
+   "missions": [
+    8
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "mission_stat",
+     "mission": 8,
+     "stat": "nonlethal"
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10143,
+   "name": "Lighthouse - Read Havelock's Journal",
+   "key": "M8:action:Read Havelock's Journal",
+   "area": "Lighthouse",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    8
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_Loyalists.ReadHavlockesJournal",
+     "mission": 8
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10144,
+   "name": "Lighthouse - Rescued Emily",
+   "key": "M8:action:Rescued Emily",
+   "area": "Lighthouse",
+   "group": "special_actions",
+   "kind": "special_action",
+   "missions": [
+    8
+   ],
+   "hub": false,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_still_false_at_completion",
+     "target": "SF_Lighthouse.isEmilyDead",
+     "mission": 8
+    }
+   ],
+   "vanilla_item": null
+  },
+  {
+   "id": 10145,
+   "name": "Lighthouse - Rune",
+   "key": "one_of:m8:L_Isl_Script.DisAbstractItemPickup_30",
+   "area": "Lighthouse",
+   "group": "runes",
+   "kind": "placed_pickup",
+   "missions": [
+    8
+   ],
+   "hub": false,
+   "maps": [
+    "L_Isl_HighChaos_P",
+    "L_Isl_LowChaos_P"
+   ],
+   "detect": [
+    {
+     "method": "pickup",
+     "target": "L_Isl_Script_Master.DisAbstractItemPickup_30"
+    },
+    {
+     "method": "pickup",
+     "target": "L_Isl_Script_Slave.DisAbstractItemPickup_30"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10146,
+   "name": "Hub - Hub apartment charm",
+   "key": "Hub:reward:apartment_charm",
+   "area": "Hub",
+   "group": "charms",
+   "kind": "scripted_reward",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "pickup_tweak",
+     "target": "WhaleBoneCharm_01_twk",
+     "position": [
+      -1962.0,
+      3164.0,
+      349.0
+     ]
+    }
+   ],
+   "vanilla_item": "bone_charm"
+  },
+  {
+   "id": 10147,
+   "name": "Hub - Hub river rune",
+   "key": "Hub:reward:river_rune",
+   "area": "Hub",
+   "group": "runes",
+   "kind": "scripted_reward",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Pub_01_FoundOutsiderRune"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10148,
+   "name": "Hub - Hub sewer rune 1",
+   "key": "Hub:reward:sewer_rune_1",
+   "area": "Hub",
+   "group": "runes",
+   "kind": "scripted_reward",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Pub_SewerRune1_Got"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10149,
+   "name": "Hub - Hub sewer rune 2",
+   "key": "Hub:reward:sewer_rune_2",
+   "area": "Hub",
+   "group": "runes",
+   "kind": "scripted_reward",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Pub_SewerRune2_Got"
+    }
+   ],
+   "vanilla_item": "rune"
+  },
+  {
+   "id": 10150,
+   "name": "Hub - Piero Shop, Bolt Capacity 1",
+   "key": "Shop:Piero:bolt_capacity_1",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "QuiverCapacity2"
+    }
+   ],
+   "vanilla_item": "upgrade_QuiverCapacity2",
+   "shop": {
+    "store": "Piero",
+    "entry": "Bolt Capacity 1",
+    "cost": "300 Coins_AbsItm",
+    "requires": [
+     "Twk_Inv_CrossbowCorvo"
+    ],
+    "item_tweak": "Twk_Upgrade_QuiverCapacity2"
+   }
+  },
+  {
+   "id": 10151,
+   "name": "Hub - Piero Shop, Bolt Capacity 2",
+   "key": "Shop:Piero:bolt_capacity_2",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "QuiverCapacity4"
+    }
+   ],
+   "vanilla_item": "upgrade_QuiverCapacity4",
+   "shop": {
+    "store": "Piero",
+    "entry": "Bolt Capacity 2",
+    "cost": "600 Coins_AbsItm",
+    "requires": [
+     "Twk_Upgrade_QuiverCapacity2",
+     "Twk_Inv_CrossbowCorvo"
+    ],
+    "item_tweak": "Twk_Upgrade_QuiverCapacity4"
+   }
+  },
+  {
+   "id": 10152,
+   "name": "Hub - Piero Shop, Bone Charms Capacity 1",
+   "key": "Shop:Piero:bone_charms_capacity_1",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "BoneCharms"
+    }
+   ],
+   "vanilla_item": "upgrade_BoneCharms",
+   "shop": {
+    "store": "Piero",
+    "entry": "Bone Charms Capacity 1",
+    "cost": "300 Coins_AbsItm",
+    "requires": [],
+    "item_tweak": "Twk_Upgrade_BoneCharms"
+   }
+  },
+  {
+   "id": 10153,
+   "name": "Hub - Piero Shop, Bone Charms Capacity 2",
+   "key": "Shop:Piero:bone_charms_capacity_2",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "BoneCharms2"
+    }
+   ],
+   "vanilla_item": "upgrade_BoneCharms2",
+   "shop": {
+    "store": "Piero",
+    "entry": "Bone Charms Capacity 2",
+    "cost": "450 Coins_AbsItm",
+    "requires": [
+     "Twk_Upgrade_BoneCharms"
+    ],
+    "item_tweak": "Twk_Upgrade_BoneCharms2"
+   }
+  },
+  {
+   "id": 10154,
+   "name": "Hub - Piero Shop, Boot Stealth 1",
+   "key": "Shop:Piero:boot_stealth_1",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "SilentRunning"
+    }
+   ],
+   "vanilla_item": "upgrade_SilentRunning",
+   "shop": {
+    "store": "Piero",
+    "entry": "Boot Stealth 1",
+    "cost": "450 Coins_AbsItm",
+    "requires": [
+     "BP_SilentRunning_AbsItm"
+    ],
+    "item_tweak": "Twk_Upgrade_SilentRunning"
+   }
+  },
+  {
+   "id": 10155,
+   "name": "Hub - Piero Shop, Boot Stealth 2",
+   "key": "Shop:Piero:boot_stealth_2",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "SilentSprinting"
+    }
+   ],
+   "vanilla_item": "upgrade_SilentSprinting",
+   "shop": {
+    "store": "Piero",
+    "entry": "Boot Stealth 2",
+    "cost": "600 Coins_AbsItm",
+    "requires": [
+     "BP_SilentRunning_AbsItm",
+     "Twk_Upgrade_SilentRunning"
+    ],
+    "item_tweak": "Twk_Upgrade_SilentSprinting"
+   }
+  },
+  {
+   "id": 10156,
+   "name": "Hub - Piero Shop, Bullet Capacity 1",
+   "key": "Shop:Piero:bullet_capacity_1",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "AmmoPouch2"
+    }
+   ],
+   "vanilla_item": "upgrade_AmmoPouch2",
+   "shop": {
+    "store": "Piero",
+    "entry": "Bullet Capacity 1",
+    "cost": "300 Coins_AbsItm",
+    "requires": [],
+    "item_tweak": "Twk_Upgrade_AmmoPouch2"
+   }
+  },
+  {
+   "id": 10157,
+   "name": "Hub - Piero Shop, Bullet Capacity 2",
+   "key": "Shop:Piero:bullet_capacity_2",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "AmmoPouch4"
+    }
+   ],
+   "vanilla_item": "upgrade_AmmoPouch4",
+   "shop": {
+    "store": "Piero",
+    "entry": "Bullet Capacity 2",
+    "cost": "600 Coins_AbsItm",
+    "requires": [
+     "Twk_Upgrade_AmmoPouch2"
+    ],
+    "item_tweak": "Twk_Upgrade_AmmoPouch4"
+   }
+  },
+  {
+   "id": 10158,
+   "name": "Hub - Piero Shop, Combat Sleep Dart",
+   "key": "Shop:Piero:combat_sleep_dart",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "InstantSleepArrow"
+    }
+   ],
+   "vanilla_item": "upgrade_InstantSleepArrow",
+   "shop": {
+    "store": "Piero",
+    "entry": "Combat Sleep Dart",
+    "cost": "600 Coins_AbsItm",
+    "requires": [
+     "Twk_Inv_CrossbowCorvo"
+    ],
+    "item_tweak": "Twk_Upgrade_InstantSleepArrow"
+   }
+  },
+  {
+   "id": 10159,
+   "name": "Hub - Piero Shop, Corvo's Pistol Upgrade",
+   "key": "Shop:Piero:corvo_s_pistol_upgrade",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "Pistol"
+    }
+   ],
+   "vanilla_item": "upgrade_Pistol",
+   "shop": {
+    "store": "Piero",
+    "entry": "Corvo's Pistol Upgrade",
+    "cost": "600 Coins_AbsItm",
+    "requires": [],
+    "item_tweak": "Twk_Upgrade_Pistol"
+   }
+  },
+  {
+   "id": 10160,
+   "name": "Hub - Piero Shop, Crossbow Accuracy",
+   "key": "Shop:Piero:crossbow_accuracy",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "Crossbow_Accuracy"
+    }
+   ],
+   "vanilla_item": "upgrade_Crossbow_Accuracy",
+   "shop": {
+    "store": "Piero",
+    "entry": "Crossbow Accuracy",
+    "cost": "300 Coins_AbsItm",
+    "requires": [
+     "Twk_Inv_CrossbowCorvo"
+    ],
+    "item_tweak": "Twk_Upgrade_Crossbow_Accuracy"
+   }
+  },
+  {
+   "id": 10161,
+   "name": "Hub - Piero Shop, Crossbow Range",
+   "key": "Shop:Piero:crossbow_range",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "Crossbow_Range"
+    }
+   ],
+   "vanilla_item": "upgrade_Crossbow_Range",
+   "shop": {
+    "store": "Piero",
+    "entry": "Crossbow Range",
+    "cost": "450 Coins_AbsItm",
+    "requires": [
+     "Twk_Inv_CrossbowCorvo"
+    ],
+    "item_tweak": "Twk_Upgrade_Crossbow_Range"
+   }
+  },
+  {
+   "id": 10162,
+   "name": "Hub - Piero Shop, Crossbow Reload",
+   "key": "Shop:Piero:crossbow_reload",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "Crossbow_ReloadSpeed"
+    }
+   ],
+   "vanilla_item": "upgrade_Crossbow_ReloadSpeed",
+   "shop": {
+    "store": "Piero",
+    "entry": "Crossbow Reload",
+    "cost": "600 Coins_AbsItm",
+    "requires": [
+     "Twk_Inv_CrossbowCorvo"
+    ],
+    "item_tweak": "Twk_Upgrade_Crossbow_ReloadSpeed"
+   }
+  },
+  {
+   "id": 10163,
+   "name": "Hub - Piero Shop, Grenade Capacity",
+   "key": "Shop:Piero:grenade_capacity",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "GrenadeBelt"
+    }
+   ],
+   "vanilla_item": "upgrade_GrenadeBelt",
+   "shop": {
+    "store": "Piero",
+    "entry": "Grenade Capacity",
+    "cost": "450 Coins_AbsItm",
+    "requires": [],
+    "item_tweak": "Twk_Upgrade_GrenadeBelt"
+   }
+  },
+  {
+   "id": 10164,
+   "name": "Hub - Piero Shop, Improved Armor",
+   "key": "Shop:Piero:improved_armor",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "Armor"
+    }
+   ],
+   "vanilla_item": "upgrade_Armor",
+   "shop": {
+    "store": "Piero",
+    "entry": "Improved Armor",
+    "cost": "600 Coins_AbsItm",
+    "requires": [
+     "BP_ArmorIncrease_AbsItm"
+    ],
+    "item_tweak": "Twk_Upgrade_Armor"
+   }
+  },
+  {
+   "id": 10165,
+   "name": "Hub - Piero Shop, Mask Optics 1",
+   "key": "Shop:Piero:mask_optics_1",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "Spyglass1"
+    }
+   ],
+   "vanilla_item": "upgrade_Spyglass1",
+   "shop": {
+    "store": "Piero",
+    "entry": "Mask Optics 1",
+    "cost": "300 Coins_AbsItm",
+    "requires": [],
+    "item_tweak": "Twk_Upgrade_Spyglass1"
+   }
+  },
+  {
+   "id": 10166,
+   "name": "Hub - Piero Shop, Mask Optics 2",
+   "key": "Shop:Piero:mask_optics_2",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "Spyglass2"
+    }
+   ],
+   "vanilla_item": "upgrade_Spyglass2",
+   "shop": {
+    "store": "Piero",
+    "entry": "Mask Optics 2",
+    "cost": "400 Coins_AbsItm",
+    "requires": [
+     "BP_SpyglassZoom_AbsItm",
+     "Twk_Upgrade_Spyglass1"
+    ],
+    "item_tweak": "Twk_Upgrade_Spyglass2"
+   }
+  },
+  {
+   "id": 10167,
+   "name": "Hub - Piero Shop, Pistol Accuracy 1",
+   "key": "Shop:Piero:pistol_accuracy_1",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "Pistol_Accuracy1"
+    }
+   ],
+   "vanilla_item": "upgrade_Pistol_Accuracy1",
+   "shop": {
+    "store": "Piero",
+    "entry": "Pistol Accuracy 1",
+    "cost": "300 Coins_AbsItm",
+    "requires": [
+     "Twk_Upgrade_Pistol"
+    ],
+    "item_tweak": "Twk_Upgrade_Pistol_Accuracy1"
+   }
+  },
+  {
+   "id": 10168,
+   "name": "Hub - Piero Shop, Pistol Accuracy 2",
+   "key": "Shop:Piero:pistol_accuracy_2",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "Pistol_Accuracy2"
+    }
+   ],
+   "vanilla_item": "upgrade_Pistol_Accuracy2",
+   "shop": {
+    "store": "Piero",
+    "entry": "Pistol Accuracy 2",
+    "cost": "600 Coins_AbsItm",
+    "requires": [
+     "Twk_Upgrade_Pistol",
+     "Twk_Upgrade_Pistol_Accuracy1"
+    ],
+    "item_tweak": "Twk_Upgrade_Pistol_Accuracy2"
+   }
+  },
+  {
+   "id": 10169,
+   "name": "Hub - Piero Shop, Pistol Explosive Shot",
+   "key": "Shop:Piero:pistol_explosive_shot",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "Gun_Explosive"
+    }
+   ],
+   "vanilla_item": "upgrade_Gun_Explosive",
+   "shop": {
+    "store": "Piero",
+    "entry": "Pistol Explosive Shot",
+    "cost": "600 Coins_AbsItm",
+    "requires": [
+     "Twk_Upgrade_Pistol",
+     "BP_ExpBullets_AbsItm"
+    ],
+    "item_tweak": "Twk_Upgrade_Gun_Explosive"
+   }
+  },
+  {
+   "id": 10170,
+   "name": "Hub - Piero Shop, Pistol Magazine 1",
+   "key": "Shop:Piero:pistol_magazine_1",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "PistolMagazine1"
+    }
+   ],
+   "vanilla_item": "upgrade_PistolMagazine1",
+   "shop": {
+    "store": "Piero",
+    "entry": "Pistol Magazine 1",
+    "cost": "300 Coins_AbsItm",
+    "requires": [
+     "Twk_Upgrade_Pistol"
+    ],
+    "item_tweak": "Twk_Upgrade_PistolMagazine1"
+   }
+  },
+  {
+   "id": 10171,
+   "name": "Hub - Piero Shop, Pistol Magazine 2",
+   "key": "Shop:Piero:pistol_magazine_2",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "PistolMagazine2"
+    }
+   ],
+   "vanilla_item": "upgrade_PistolMagazine2",
+   "shop": {
+    "store": "Piero",
+    "entry": "Pistol Magazine 2",
+    "cost": "450 Coins_AbsItm",
+    "requires": [
+     "Twk_Upgrade_Pistol",
+     "Twk_Upgrade_PistolMagazine1"
+    ],
+    "item_tweak": "Twk_Upgrade_PistolMagazine2"
+   }
+  },
+  {
+   "id": 10172,
+   "name": "Hub - Piero Shop, Pistol Magazine 3",
+   "key": "Shop:Piero:pistol_magazine_3",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "PistolMagazine3"
+    }
+   ],
+   "vanilla_item": "upgrade_PistolMagazine3",
+   "shop": {
+    "store": "Piero",
+    "entry": "Pistol Magazine 3",
+    "cost": "600 Coins_AbsItm",
+    "requires": [
+     "Twk_Upgrade_Pistol",
+     "Twk_Upgrade_PistolMagazine1",
+     "Twk_Upgrade_PistolMagazine2"
+    ],
+    "item_tweak": "Twk_Upgrade_PistolMagazine3"
+   }
+  },
+  {
+   "id": 10173,
+   "name": "Hub - Piero Shop, Pistol Reload 1",
+   "key": "Shop:Piero:pistol_reload_1",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "PistolReloadSpeed1"
+    }
+   ],
+   "vanilla_item": "upgrade_PistolReloadSpeed1",
+   "shop": {
+    "store": "Piero",
+    "entry": "Pistol Reload 1",
+    "cost": "300 Coins_AbsItm",
+    "requires": [
+     "Twk_Upgrade_Pistol"
+    ],
+    "item_tweak": "Twk_Upgrade_PistolReloadSpeed1"
+   }
+  },
+  {
+   "id": 10174,
+   "name": "Hub - Piero Shop, Pistol Reload 2",
+   "key": "Shop:Piero:pistol_reload_2",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "PistolReloadSpeed2"
+    }
+   ],
+   "vanilla_item": "upgrade_PistolReloadSpeed2",
+   "shop": {
+    "store": "Piero",
+    "entry": "Pistol Reload 2",
+    "cost": "600 Coins_AbsItm",
+    "requires": [
+     "Twk_Upgrade_Pistol",
+     "Twk_Upgrade_PistolReloadSpeed1"
+    ],
+    "item_tweak": "Twk_Upgrade_PistolReloadSpeed2"
+   }
+  },
+  {
+   "id": 10175,
+   "name": "Hub - Piero Shop, Springrazor Capacity",
+   "key": "Shop:Piero:springrazor_capacity",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "SpringRazorPouch"
+    }
+   ],
+   "vanilla_item": "upgrade_SpringRazorPouch",
+   "shop": {
+    "store": "Piero",
+    "entry": "Springrazor Capacity",
+    "cost": "450 Coins_AbsItm",
+    "requires": [],
+    "item_tweak": "Twk_Upgrade_SpringRazorPouch"
+   }
+  },
+  {
+   "id": 10176,
+   "name": "Hub - Piero Shop, Springrazor Radius",
+   "key": "Shop:Piero:springrazor_radius",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "SpringRazor"
+    }
+   ],
+   "vanilla_item": "upgrade_SpringRazor",
+   "shop": {
+    "store": "Piero",
+    "entry": "Springrazor Radius",
+    "cost": "600 Coins_AbsItm",
+    "requires": [],
+    "item_tweak": "Twk_Upgrade_SpringRazor"
+   }
+  },
+  {
+   "id": 10177,
+   "name": "Hub - Piero Shop, Sticky Grenade",
+   "key": "Shop:Piero:sticky_grenade",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "StickyGrenade"
+    }
+   ],
+   "vanilla_item": "upgrade_StickyGrenade",
+   "shop": {
+    "store": "Piero",
+    "entry": "Sticky Grenade",
+    "cost": "600 Coins_AbsItm",
+    "requires": [
+     "BP_StickyGrenade_AbsItm"
+    ],
+    "item_tweak": "Twk_Upgrade_StickyGrenade"
+   }
+  },
+  {
+   "id": 10178,
+   "name": "Hub - Piero Shop, Sword Crossing",
+   "key": "Shop:Piero:sword_crossing",
+   "area": "Hub",
+   "group": "shop_purchases",
+   "kind": "shop_purchase",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "upgrade_bought",
+     "target": "Sword"
+    }
+   ],
+   "vanilla_item": "upgrade_Sword",
+   "shop": {
+    "store": "Piero",
+    "entry": "Sword Crossing",
+    "cost": "600 Coins_AbsItm",
+    "requires": [
+     "Twk_Inv_SwordCorvo"
+    ],
+    "item_tweak": "Twk_Upgrade_Sword"
+   }
+  }
+ ]
+}
