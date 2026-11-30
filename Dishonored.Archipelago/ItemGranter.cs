@@ -25,15 +25,12 @@ public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
                 Console.WriteLine($"Would give {elixir.Amount} {elixir.Type} elixir");
                 break;
             case CoinsGrant coins:
-                // Console.WriteLine($"Would give {coins.Amount} coins");
                 await _dishonoredGame.Grants.GiveCoinsAsync(coins.Amount);
-                await _dishonoredGame.PickupDisplays.ShowPopupAsync(itemInfo.ItemName, GameIcons.Coin, GameSounds.Coin);
                 Console.WriteLine($"Gave {coins.Amount} coins");
                 break;
             case RunesGrant runes:
-                // Console.WriteLine($"Would give {runes.Amount} runes");
                 await _dishonoredGame.Grants.GiveRunesAsync(runes.Amount);
-                await _dishonoredGame.PickupDisplays.ShowPopupAsync(itemInfo.ItemName, GameIcons.Rune, GameSounds.Rune);
+                Console.WriteLine($"Gave {runes.Amount} rune{(runes.Amount > 1 ? "s" : "")}");
                 break;
             case ItemGrant gameItem:
                 Console.WriteLine($"Would give {gameItem.Amount} of item {gameItem.Item}");
