@@ -1,5 +1,7 @@
 using Newtonsoft.Json;
 
+namespace Dishonored.Archipelago;
+
 /// <summary>What the apworld writes for this slot. Mirrors contract/slot_data.schema.json.</summary>
 public class SlotData
 {
