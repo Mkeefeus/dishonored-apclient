@@ -25,7 +25,7 @@ public sealed class GrantConverter : JsonConverter<Grant>
             "GivePower" => obj.ToObject<PowerGrant>(serializer),
             "GiveWeapon" => obj.ToObject<WeaponGrant>(serializer),
             "GiveUpgrade" => obj.ToObject<UpgradeGrant>(serializer),
-            "GiveRandomBoneCharm" => obj.ToObject<BoneCharmGrant>(serializer),
+            "GiveBoneCharm" => obj.ToObject<BoneCharmGrant>(serializer),
             "UnlockMission" => obj.ToObject<MissionGrant>(serializer),
             _ => throw new JsonSerializationException($"Invalid call type {callType}"),
         } ?? throw new JsonSerializationException($"Unable to convert call type {callType}");

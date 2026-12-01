@@ -47,8 +47,12 @@ public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
             case UpgradeGrant upgrade:
                 Console.WriteLine($"Would give upgrade {upgrade.Upgrade}");
                 break;
-            case BoneCharmGrant:
-                Console.WriteLine("Would give a random bone charm");
+            case BoneCharmGrant charmData:
+                int level = await NextCharmLevelAsync(charmData.Index, contractItem.MaxCount ?? 1);
+                BoneCharm boneCharm = new(charmData.Index, level);
+                bool isNew = await _dishonoredGame.Grants.GiveBoneCharmAsync(boneCharm, false);
+                Console.WriteLine($"{(isNew ? "Gave" : "Already had")} bone charm {contractItem.Name} (level {level})");
+                retVal = true;
                 break;
             case MissionGrant mission:
                 Console.WriteLine($"Would unlock mission {mission.Mission}");
@@ -58,6 +62,21 @@ public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
                 break;
         }
         return retVal;
+    }
+
+    /// <summary>
+    /// The level the next copy of a charm gives: one more than the player has, up to its highest level. It is read from
+    /// the game, so it is still right after an older save is loaded.
+    /// </summary>
+    private async Task<int> NextCharmLevelAsync(int index, int maxLevel)
+    {
+        PlayerAbilities abilities = await _dishonoredGame.Abilities.ReadAsync();
+        int currentLevel = abilities
+            .Charms.Where(charm => charm.Index == index)
+            .Select(charm => charm.Level)
+            .DefaultIfEmpty(0)
+            .Max();
+        return Math.Min(currentLevel + 1, maxLevel);
     }
 
     public async Task NotifyAsync(ItemInfo itemInfo)

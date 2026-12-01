@@ -168,7 +168,7 @@
      "target": "L_Distillery_Strt1Script.DisWhaleBoneCharm_1"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10008,
@@ -190,7 +190,7 @@
      "target": "L_Ovrsr_Back_Script.DisWhaleBoneCharm_0"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10009,
@@ -213,7 +213,7 @@
      "also_tweak": "Ovrsr_PhysBoneCharm"
     }
    ],
-   "vanilla_item": "bone_charm",
+   "vanilla_item": null,
    "script_destroyable": [
     "conditional"
    ]
@@ -238,7 +238,7 @@
      "target": "L_Streets1_Script.DisWhaleBoneCharm_0"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10011,
@@ -260,7 +260,7 @@
      "target": "L_Streets1_Script.DisWhaleBoneCharm_1"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10012,
@@ -776,7 +776,7 @@
      "target": "L_Brothel_Script.DisWhaleBoneCharm_0"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10034,
@@ -798,7 +798,7 @@
      "target": "L_Distillery2_Script.DisWhaleBoneCharm_0"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10035,
@@ -820,7 +820,7 @@
      "target": "L_Streets2_Script.DisWhaleBoneCharm_0"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10036,
@@ -842,7 +842,7 @@
      "target": "L_Streets2_Script.DisWhaleBoneCharm_1"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10037,
@@ -864,7 +864,7 @@
      "target": "L_Streets2_Script.DisWhaleBoneCharm_4"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10038,
@@ -1239,7 +1239,7 @@
      "target": "L_Bridge_Part1a_Script.DisWhaleBoneCharm_0"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10055,
@@ -1261,7 +1261,7 @@
      "target": "L_Bridge_Part1c_Script.DisWhaleBoneCharm_2"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10056,
@@ -1283,7 +1283,7 @@
      "target": "L_Bridge_Part2_Script.DisWhaleBoneCharm_1"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10057,
@@ -1634,7 +1634,7 @@
      "target": "L_BoyleStreet_Ext_Script.DisWhaleBoneCharm_1"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10073,
@@ -1656,7 +1656,7 @@
      "target": "L_Boyle_Ext_Audio.DisWhaleBoneCharm_0"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10074,
@@ -1996,7 +1996,7 @@
      "target": "L_TowerRtrn_Int_Script.DisWhaleBoneCharm_0"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10089,
@@ -2018,7 +2018,7 @@
      "target": "L_TowerRtrn_Yard_Script.DisWhaleBoneCharm_0"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10090,
@@ -2368,7 +2368,7 @@
      "target": "L_Flooded_FAssassins_PickUps.DisWhaleBoneCharm_1"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10106,
@@ -2390,7 +2390,7 @@
      "target": "L_Flooded_FGate_Script.DisWhaleBoneCharm_0"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10107,
@@ -2412,7 +2412,7 @@
      "target": "L_Flooded_FRefinery_PickUps.DisWhaleBoneCharm_0"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10108,
@@ -2434,7 +2434,7 @@
      "target": "L_Flooded_FStreets_PickUps.DisWhaleBoneCharm_0"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10109,
@@ -2456,7 +2456,7 @@
      "target": "L_Streetsewer_Block.DisWhaleBoneCharm_1"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10110,
@@ -2478,7 +2478,7 @@
      "target": "L_Streetsewer_Script.DisWhaleBoneCharm_0"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10111,
@@ -2500,7 +2500,7 @@
      "target": "L_Streetsewer_Script.DisWhaleBoneCharm_1"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10112,
@@ -2540,7 +2540,7 @@
      "target": "L_Flooded_FAssassins_Script|Main_Sequence.Daud_Behavior.DisSeqAct_GivePickup_1"
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10114,
@@ -3255,7 +3255,7 @@
      ]
     }
    ],
-   "vanilla_item": "bone_charm"
+   "vanilla_item": null
   },
   {
    "id": 10147,
@@ -4088,6 +4088,234 @@
     ],
     "item_tweak": "Twk_Upgrade_Sword"
    }
+  },
+  {
+   "id": 10179,
+   "name": "Hub - Acrobatic Killer: Quick Dodge",
+   "key": "Hub:dlc1:bonecharm#3",
+   "area": "Hub",
+   "group": "charms",
+   "kind": "dlc_bonus",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Got_DLC_Charm01C"
+    }
+   ],
+   "vanilla_item": "charm_fixed_9",
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 10180,
+   "name": "Hub - Acrobatic Killer: Raven",
+   "key": "Hub:dlc1:bonecharm",
+   "area": "Hub",
+   "group": "charms",
+   "kind": "dlc_bonus",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Got_DLC_Charm01A"
+    }
+   ],
+   "vanilla_item": "charm_fixed_11",
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 10181,
+   "name": "Hub - Acrobatic Killer: River Affinity",
+   "key": "Hub:dlc1:bonecharm#2",
+   "area": "Hub",
+   "group": "charms",
+   "kind": "dlc_bonus",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Got_DLC_Charm01B"
+    }
+   ],
+   "vanilla_item": "charm_fixed_10",
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 10182,
+   "name": "Hub - Arcane Assassin: Gutter Feast",
+   "key": "Hub:dlc4:bonecharm#2",
+   "area": "Hub",
+   "group": "charms",
+   "kind": "dlc_bonus",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Got_DLC_Charm04B"
+    }
+   ],
+   "vanilla_item": "charm_fixed_2",
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 10183,
+   "name": "Hub - Arcane Assassin: Void Channel",
+   "key": "Hub:dlc4:bonecharm#3",
+   "area": "Hub",
+   "group": "charms",
+   "kind": "dlc_bonus",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Got_DLC_Charm04C"
+    }
+   ],
+   "vanilla_item": "charm_fixed_0",
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 10184,
+   "name": "Hub - Arcane Assassin: White Rats Friend",
+   "key": "Hub:dlc4:bonecharm",
+   "area": "Hub",
+   "group": "charms",
+   "kind": "dlc_bonus",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Got_DLC_Charm04A"
+    }
+   ],
+   "vanilla_item": "charm_fixed_1",
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 10185,
+   "name": "Hub - Backstreet Butcher: Blast Resistant",
+   "key": "Hub:dlc3:bonecharm#3",
+   "area": "Hub",
+   "group": "charms",
+   "kind": "dlc_bonus",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Got_DLC_Charm03C"
+    }
+   ],
+   "vanilla_item": "charm_fixed_7",
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 10186,
+   "name": "Hub - Backstreet Butcher: Fencer",
+   "key": "Hub:dlc3:bonecharm",
+   "area": "Hub",
+   "group": "charms",
+   "kind": "dlc_bonus",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Got_DLC_Charm03A"
+    }
+   ],
+   "vanilla_item": "charm_fixed_8",
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 10187,
+   "name": "Hub - Backstreet Butcher: Fire Water",
+   "key": "Hub:dlc3:bonecharm#2",
+   "area": "Hub",
+   "group": "charms",
+   "kind": "dlc_bonus",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Got_DLC_Charm03B"
+    }
+   ],
+   "vanilla_item": "charm_fixed_6",
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 10188,
+   "name": "Hub - Shadow Rat: Delicate Touch",
+   "key": "Hub:dlc2:bonecharm#2",
+   "area": "Hub",
+   "group": "charms",
+   "kind": "dlc_bonus",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Got_DLC_Charm02B"
+    }
+   ],
+   "vanilla_item": "charm_fixed_4",
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 10189,
+   "name": "Hub - Shadow Rat: Good Lungs",
+   "key": "Hub:dlc2:bonecharm#3",
+   "area": "Hub",
+   "group": "charms",
+   "kind": "dlc_bonus",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Got_DLC_Charm02C"
+    }
+   ],
+   "vanilla_item": "charm_fixed_3",
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 10190,
+   "name": "Hub - Shadow Rat: Voyeur",
+   "key": "Hub:dlc2:bonecharm",
+   "area": "Hub",
+   "group": "charms",
+   "kind": "dlc_bonus",
+   "missions": [],
+   "hub": true,
+   "maps": [],
+   "detect": [
+    {
+     "method": "flag_rises",
+     "target": "SF_BearPits_Conspiracy.Got_DLC_Charm02A"
+    }
+   ],
+   "vanilla_item": "charm_fixed_5",
+   "dlc": "void_walkers_arsenal"
   }
  ]
 }

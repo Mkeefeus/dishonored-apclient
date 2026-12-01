@@ -110,16 +110,6 @@
    }
   },
   {
-   "id": 1009,
-   "name": "Bone Charm",
-   "key": "bone_charm",
-   "group": "charms",
-   "class": "useful",
-   "grant": {
-    "call": "GiveRandomBoneCharm"
-   }
-  },
-  {
    "id": 1010,
    "name": "10 Coins",
    "key": "coins_10",
@@ -999,6 +989,510 @@
     "weapon": "SpringRazor"
    },
    "unique": true
+  },
+  {
+   "id": 1077,
+   "name": "Tough Skin",
+   "key": "charm_0",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 0
+   },
+   "unique": true
+  },
+  {
+   "id": 1078,
+   "name": "Blood Ox Heart",
+   "key": "charm_1",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 1
+   },
+   "unique": true
+  },
+  {
+   "id": 1079,
+   "name": "Progressive Healthy Appetite",
+   "key": "charm_2",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 2
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1080,
+   "name": "Falling Star",
+   "key": "charm_3",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 3
+   },
+   "unique": true
+  },
+  {
+   "id": 1081,
+   "name": "Clockwork Malfunction",
+   "key": "charm_4",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 4
+   },
+   "unique": true
+  },
+  {
+   "id": 1082,
+   "name": "Progressive Unnerving Target",
+   "key": "charm_5",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 5
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1083,
+   "name": "Progressive Robust",
+   "key": "charm_6",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 6
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1084,
+   "name": "Progressive Spirited",
+   "key": "charm_7",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 7
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1085,
+   "name": "Progressive Twist of Fortune",
+   "key": "charm_8",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 8
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1086,
+   "name": "Rat Scent",
+   "key": "charm_9",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 9
+   },
+   "unique": true
+  },
+  {
+   "id": 1087,
+   "name": "Spirit Water",
+   "key": "charm_10",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 10
+   },
+   "unique": true
+  },
+  {
+   "id": 1088,
+   "name": "Plague Resistant",
+   "key": "charm_11",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 11
+   },
+   "unique": true
+  },
+  {
+   "id": 1089,
+   "name": "Plague Affinity",
+   "key": "charm_12",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 12
+   },
+   "unique": true
+  },
+  {
+   "id": 1090,
+   "name": "Vengeance",
+   "key": "charm_13",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 13
+   },
+   "unique": true
+  },
+  {
+   "id": 1091,
+   "name": "Carrion Killer",
+   "key": "charm_14",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 14
+   },
+   "unique": true
+  },
+  {
+   "id": 1092,
+   "name": "Strong Arms",
+   "key": "charm_15",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 15
+   },
+   "unique": true
+  },
+  {
+   "id": 1093,
+   "name": "Undertaker",
+   "key": "charm_16",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 16
+   },
+   "unique": true
+  },
+  {
+   "id": 1094,
+   "name": "Swift Shadow",
+   "key": "charm_17",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 17
+   },
+   "unique": true
+  },
+  {
+   "id": 1095,
+   "name": "Progressive Whirlwind",
+   "key": "charm_18",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 18
+   },
+   "max_count": 2
+  },
+  {
+   "id": 1096,
+   "name": "Throwing Hand",
+   "key": "charm_19",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 19
+   },
+   "unique": true
+  },
+  {
+   "id": 1097,
+   "name": "Acrobat",
+   "key": "charm_20",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 20
+   },
+   "unique": true
+  },
+  {
+   "id": 1098,
+   "name": "Sustained Rage",
+   "key": "charm_21",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 21
+   },
+   "unique": true
+  },
+  {
+   "id": 1099,
+   "name": "Welcoming Host",
+   "key": "charm_22",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 22
+   },
+   "unique": true
+  },
+  {
+   "id": 1100,
+   "name": "Scavenger",
+   "key": "charm_23",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 23
+   },
+   "unique": true
+  },
+  {
+   "id": 1101,
+   "name": "Albinos",
+   "key": "charm_24",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 24
+   },
+   "unique": true
+  },
+  {
+   "id": 1102,
+   "name": "Spiritual Pool",
+   "key": "charm_25",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 25
+   },
+   "unique": true
+  },
+  {
+   "id": 1103,
+   "name": "Reinforced Bolts",
+   "key": "charm_26",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 26
+   },
+   "unique": true
+  },
+  {
+   "id": 1104,
+   "name": "Fleet Fighter",
+   "key": "charm_27",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 27
+   },
+   "unique": true
+  },
+  {
+   "id": 1105,
+   "name": "Water of Life",
+   "key": "charm_28",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 28
+   },
+   "unique": true
+  },
+  {
+   "id": 1106,
+   "name": "Void Channel",
+   "key": "charm_fixed_0",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 10000000
+   },
+   "unique": true,
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 1107,
+   "name": "White Rats Friend",
+   "key": "charm_fixed_1",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 10000001
+   },
+   "unique": true,
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 1108,
+   "name": "Gutter Feast",
+   "key": "charm_fixed_2",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 10000002
+   },
+   "unique": true,
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 1109,
+   "name": "Good Lungs",
+   "key": "charm_fixed_3",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 10000003
+   },
+   "unique": true,
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 1110,
+   "name": "Delicate Touch",
+   "key": "charm_fixed_4",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 10000004
+   },
+   "unique": true,
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 1111,
+   "name": "Voyeur",
+   "key": "charm_fixed_5",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 10000005
+   },
+   "unique": true,
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 1112,
+   "name": "Fire Water",
+   "key": "charm_fixed_6",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 10000006
+   },
+   "unique": true,
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 1113,
+   "name": "Blast Resistant",
+   "key": "charm_fixed_7",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 10000007
+   },
+   "unique": true,
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 1114,
+   "name": "Fencer",
+   "key": "charm_fixed_8",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 10000008
+   },
+   "unique": true,
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 1115,
+   "name": "Quick Dodge",
+   "key": "charm_fixed_9",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 10000009
+   },
+   "unique": true,
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 1116,
+   "name": "River Affinity",
+   "key": "charm_fixed_10",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 10000010
+   },
+   "unique": true,
+   "dlc": "void_walkers_arsenal"
+  },
+  {
+   "id": 1117,
+   "name": "Raven",
+   "key": "charm_fixed_11",
+   "group": "charms",
+   "class": "useful",
+   "grant": {
+    "call": "GiveBoneCharm",
+    "index": 10000011
+   },
+   "unique": true,
+   "dlc": "void_walkers_arsenal"
   }
  ]
 }

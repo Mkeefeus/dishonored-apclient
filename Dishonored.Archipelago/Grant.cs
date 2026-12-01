@@ -65,7 +65,12 @@ public sealed class UpgradeGrant : Grant
     public required string Upgrade { get; init; }
 }
 
-public sealed class BoneCharmGrant : Grant { }
+public sealed class BoneCharmGrant : Grant
+{
+    /// <summary>The charm's number, as in <see cref="BoneCharm.Index"/>. Its level is not part of the grant.</summary>
+    [JsonProperty("index", Required = Required.Always)]
+    public required int Index { get; init; }
+}
 
 public sealed class MissionGrant : Grant
 {
