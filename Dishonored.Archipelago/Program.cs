@@ -9,23 +9,40 @@ using Newtonsoft.Json.Linq;
 
 ItemTable itemTable = ItemTable.Load();
 
-Channel<ItemInfo> itemChannel = Channel.CreateUnbounded<ItemInfo>();
+Channel<ReceivedItem> itemChannel = Channel.CreateUnbounded<ReceivedItem>();
 
 await using DishonoredGame game = await DishonoredGame.ConnectAsync();
 
 ItemGranter itemGranter = new(game, itemTable);
 
-async Task ProcessItemsAsync()
+async Task ProcessItemsAsync(GrantedPositions grantedPositions)
 {
-    await foreach (ItemInfo itemInfo in itemChannel.Reader.ReadAllAsync())
+    await foreach (ReceivedItem receivedItem in itemChannel.Reader.ReadAllAsync())
     {
+        if (grantedPositions.History.Contains(receivedItem.Index))
+            continue;
+        ItemInfo itemInfo = receivedItem.ItemInfo;
         try
         {
-            await itemGranter.GrantAsync(itemInfo);
+            bool success = await itemGranter.GrantAsync(itemInfo);
+            if (!success)
+                continue;
+            grantedPositions.History.Add(receivedItem.Index);
+            grantedPositions.Save();
         }
         catch (Exception ex)
         {
             Console.WriteLine($"Failed to process {itemInfo.ItemName} (ID: {itemInfo.ItemId}): {ex}");
+            continue;
+        }
+
+        try
+        {
+            await itemGranter.NotifyAsync(itemInfo);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Failed to show popup for {itemInfo.ItemName} (ID: {itemInfo.ItemId}): {ex}");
         }
     }
 }
@@ -33,7 +50,8 @@ async Task ProcessItemsAsync()
 void OnItemReceived(ReceivedItemsHelper helper)
 {
     ItemInfo itemInfo = helper.DequeueItem();
-    itemChannel.Writer.TryWrite(itemInfo);
+    ReceivedItem receivedItem = new(helper.Index, itemInfo);
+    itemChannel.Writer.TryWrite(receivedItem);
 }
 
 Console.WriteLine($"Loaded {itemTable.Items.Count} items");
@@ -50,6 +68,7 @@ if (result is LoginFailure failure)
 
 LoginSuccessful success = (LoginSuccessful)result;
 Console.WriteLine("Logged in!");
+GrantedPositions grantedPositions = GrantedPositions.Load(session.RoomState.Seed, success.Slot);
 int format = Convert.ToInt32(success.SlotData["format"]);
 int contractFormat = Convert.ToInt32(success.SlotData["contract_format"]);
 
@@ -70,7 +89,7 @@ Console.WriteLine($"  - Mission gating: {slotData.Options.MissionGating}");
 Console.WriteLine($"  - Goal: {slotData.Options.Goal}");
 Console.WriteLine($"  - DeathLink: {slotData.Options.DeathLink}");
 
-Task itemsProcesser = ProcessItemsAsync();
+Task itemsProcesser = ProcessItemsAsync(grantedPositions);
 
 while (true)
 {
