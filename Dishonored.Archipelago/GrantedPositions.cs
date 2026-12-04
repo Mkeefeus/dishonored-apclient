@@ -2,13 +2,22 @@ using Newtonsoft.Json;
 
 namespace Dishonored.Archipelago;
 
-/// <summary>Which received items have been granted, saved in one file per seed and slot.</summary>
+/// <summary>
+/// Which received items each save has (by its save marker), and which items have ever been given. Saved in one file per
+/// seed and slot.
+/// </summary>
 public class GrantedPositions
 {
     private string _path = "";
 
-    [JsonProperty("history", Required = Required.Always)]
-    public HashSet<long> History { get; set; } = [];
+    // Marker -> the item indices a save with that marker has. Private so only Branch adds to it: an entry must never change.
+    [JsonProperty("markers", Required = Required.Always)]
+    private readonly Dictionary<Guid, HashSet<long>> _itemsByMarker = [];
+
+    // Item indices the game has confirmed giving at least once, to any save. Unlike the marker sets, this only grows after a
+    // grant has happened, so an item whose grant failed or was skipped is not in it.
+    [JsonProperty("granted", Required = Required.Always)]
+    private readonly HashSet<long> _everGranted = [];
 
     /// <summary>Reads the history, or starts an empty one if there is no file yet.</summary>
     /// <exception cref="InvalidDataException">The file is empty.</exception>
@@ -40,5 +49,74 @@ public class GrantedPositions
         string temporary = _path + ".tmp";
         File.WriteAllText(temporary, JsonConvert.SerializeObject(this, Formatting.Indented));
         File.Move(temporary, _path, overwrite: true);
+    }
+
+    /// <summary>True if the marker is no marker (null) or one this history has recorded.</summary>
+    /// <param name="marker">The marker read from the game.</param>
+    public bool Knows(Guid? marker) => marker is not { } id || _itemsByMarker.ContainsKey(id);
+
+    /// <summary>True if a save with this marker has the item at this index.</summary>
+    /// <param name="marker">The marker read from the game, or null for no marker (which has nothing).</param>
+    /// <param name="index">The received item's index.</param>
+    /// <exception cref="InvalidOperationException">The marker is unknown. Check <see cref="Knows"/> first.</exception>
+    public bool MarkerContains(Guid? marker, long index) => SetFor(marker).Contains(index);
+
+    /// <summary>True if the game has confirmed giving this item before, to any save. False means it is new to the player.</summary>
+    /// <param name="index">The received item's index.</param>
+    public bool WasEverGranted(long index) => _everGranted.Contains(index);
+
+    /// <summary>Records that the game gave this item, and writes the file if that is new.</summary>
+    /// <param name="index">The received item's index.</param>
+    /// <exception cref="IOException">The file could not be written. The item stays recorded in memory.</exception>
+    public void RecordGranted(long index)
+    {
+        if (_everGranted.Add(index))
+            Save();
+    }
+
+    /// <summary>
+    /// Records a new marker whose save has everything <paramref name="from"/> has plus one item, writes the file, and
+    /// returns the new marker. Call it before the grant, and give the grant <c>SaveMarker.Change(from, result)</c>.
+    /// </summary>
+    /// <remarks>
+    /// Existing entries are never changed or removed: several saves can carry the same marker, and a save holding an entry
+    /// may still exist.
+    /// </remarks>
+    /// <param name="from">The marker the game has now, or null for no marker.</param>
+    /// <param name="index">The received item's index.</param>
+    /// <returns>The new marker.</returns>
+    /// <exception cref="InvalidOperationException">The marker is unknown, or its save already has the item.</exception>
+    /// <exception cref="IOException">The file could not be written. Do not grant.</exception>
+    public Guid Branch(Guid? from, long index)
+    {
+        HashSet<long> current = SetFor(from);
+        if (current.Contains(index))
+            throw new InvalidOperationException($"The save with marker {from} already has item {index}");
+
+        // A copy, not the same set: saves with the old marker must keep what they had.
+        HashSet<long> next = [.. current, index];
+        Guid to = Guid.NewGuid();
+        _itemsByMarker[to] = next;
+        try
+        {
+            Save();
+        }
+        catch
+        {
+            // Not on disk, so the game must never get this marker. Removing it keeps memory and the file the same.
+            _itemsByMarker.Remove(to);
+            throw;
+        }
+        return to;
+    }
+
+    // The set for a marker: empty for no marker, an error for one not recorded.
+    private HashSet<long> SetFor(Guid? marker)
+    {
+        if (marker is not { } id)
+            return [];
+        return _itemsByMarker.TryGetValue(id, out HashSet<long>? set)
+            ? set
+            : throw new InvalidOperationException($"Marker {id} is not in the item history");
     }
 }

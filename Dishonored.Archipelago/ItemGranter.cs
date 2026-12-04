@@ -3,65 +3,69 @@ using Dishonored.Modding;
 
 namespace Dishonored.Archipelago;
 
+public enum GrantResult
+{
+    NotGranted,
+    NotInJson,
+    NotImplemented,
+    AlreadyHad,
+    Granted,
+}
+
 public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
 {
     private readonly DishonoredGame _dishonoredGame = dishonoredGame;
     private readonly Dictionary<long, ContractItem> _itemsById = itemTable.Items.ToDictionary(item => item.Id);
 
-    public async Task<bool> GrantAsync(ItemInfo itemInfo)
+    public async Task<GrantResult> GrantAsync(ItemInfo itemInfo, SaveMarkerChange saveMarker)
     {
         _itemsById.TryGetValue(itemInfo.ItemId, out ContractItem? contractItem);
         if (contractItem is null)
         {
-            Console.WriteLine($"Item {itemInfo.ItemName} (ID: {itemInfo.ItemId}) is not in items.json, skipping");
-            return false;
+            Log.Warning($"{itemInfo.ItemName} (ID {itemInfo.ItemId}) is not in items.json");
+            return GrantResult.NotInJson;
         }
-        bool retVal = false;
         switch (contractItem.Grant)
         {
             case AmmoGrant ammo:
-                Console.WriteLine($"Would give {ammo.Amount} {ammo.Type} ammo");
-                break;
+                Log.Info($"Not implemented yet: {ammo.Amount} {ammo.Type} ammo");
+                return GrantResult.NotImplemented;
             case ElixirGrant elixir:
-                Console.WriteLine($"Would give {elixir.Amount} {elixir.Type} elixir");
-                break;
+                Log.Info($"Not implemented yet: {elixir.Amount} {elixir.Type} elixir");
+                return GrantResult.NotImplemented;
             case CoinsGrant coins:
-                await _dishonoredGame.Grants.GiveCoinsAsync(coins.Amount, false);
-                Console.WriteLine($"Gave {coins.Amount} coins");
-                retVal = true;
-                break;
+                await _dishonoredGame.Grants.GiveCoinsAsync(coins.Amount, false, saveMarker);
+                Log.Info($"Gave {coins.Amount} coins");
+                return GrantResult.Granted;
             case RunesGrant runes:
-                await _dishonoredGame.Grants.GiveRunesAsync(runes.Amount, false);
-                Console.WriteLine($"Gave {runes.Amount} rune{(runes.Amount > 1 ? "s" : "")}");
-                retVal = true;
-                break;
+                await _dishonoredGame.Grants.GiveRunesAsync(runes.Amount, false, saveMarker);
+                Log.Info($"Gave {runes.Amount} rune{(runes.Amount > 1 ? "s" : "")}");
+                return GrantResult.Granted;
             case ItemGrant gameItem:
-                Console.WriteLine($"Would give {gameItem.Amount} of item {gameItem.Item}");
-                break;
+                Log.Info($"Not implemented yet: {gameItem.Amount} x {gameItem.Item}");
+                return GrantResult.NotImplemented;
             case PowerGrant power:
-                Console.WriteLine($"Would give power {power.Power}");
-                break;
+                Log.Info($"Not implemented yet: power {power.Power}");
+                return GrantResult.NotImplemented;
             case WeaponGrant weapon:
-                Console.WriteLine($"Would give weapon {weapon.Weapon}");
-                break;
+                Log.Info($"Not implemented yet: weapon {weapon.Weapon}");
+                return GrantResult.NotImplemented;
             case UpgradeGrant upgrade:
-                Console.WriteLine($"Would give upgrade {upgrade.Upgrade}");
-                break;
+                Log.Info($"Not implemented yet: upgrade {upgrade.Upgrade}");
+                return GrantResult.NotImplemented;
             case BoneCharmGrant charmData:
                 int level = await NextCharmLevelAsync(charmData.Index, contractItem.MaxCount ?? 1);
                 BoneCharm boneCharm = new(charmData.Index, level);
-                bool isNew = await _dishonoredGame.Grants.GiveBoneCharmAsync(boneCharm, false);
-                Console.WriteLine($"{(isNew ? "Gave" : "Already had")} bone charm {contractItem.Name} (level {level})");
-                retVal = true;
-                break;
+                bool isNew = await _dishonoredGame.Grants.GiveBoneCharmAsync(boneCharm, false, saveMarker);
+                Log.Info($"{(isNew ? "Gave" : "Already had")} bone charm {contractItem.Name} (level {level})");
+                return isNew ? GrantResult.Granted : GrantResult.AlreadyHad;
             case MissionGrant mission:
-                Console.WriteLine($"Would unlock mission {mission.Mission}");
-                break;
+                Log.Info($"Not implemented yet: unlock mission {mission.Mission}");
+                return GrantResult.NotImplemented;
             default:
-                Console.WriteLine($"Unknown grant for item {contractItem.Name}");
-                break;
+                Log.Error($"No grant handler for {contractItem.Name} ({contractItem.Grant?.GetType().Name ?? "no grant"})");
+                return GrantResult.NotGranted;
         }
-        return retVal;
     }
 
     /// <summary>
