@@ -71,7 +71,9 @@ public class GrantedPositions
     public void RecordGranted(long index)
     {
         if (_everGranted.Add(index))
+        {
             Save();
+        }
     }
 
     /// <summary>
@@ -91,9 +93,12 @@ public class GrantedPositions
     {
         HashSet<long> current = SetFor(from);
         if (current.Contains(index))
+        {
             throw new InvalidOperationException($"The save with marker {from} already has item {index}");
+        }
 
         // A copy, not the same set: saves with the old marker must keep what they had.
+
         HashSet<long> next = [.. current, index];
         Guid to = Guid.NewGuid();
         _itemsByMarker[to] = next;
@@ -114,7 +119,10 @@ public class GrantedPositions
     private HashSet<long> SetFor(Guid? marker)
     {
         if (marker is not { } id)
+        {
             return [];
+        }
+
         return _itemsByMarker.TryGetValue(id, out HashSet<long>? set)
             ? set
             : throw new InvalidOperationException($"Marker {id} is not in the item history");

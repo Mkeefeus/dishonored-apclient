@@ -1,4 +1,5 @@
 using Dishonored.Modding;
+
 using Newtonsoft.Json;
 
 namespace Dishonored.Archipelago;
