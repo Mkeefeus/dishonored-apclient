@@ -1,11 +1,14 @@
 ﻿using System.Threading.Channels;
+
 using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
 using Archipelago.MultiClient.Net.Models;
+
 using Dishonored.Archipelago;
 using Dishonored.Modding;
 using Dishonored.Modding.Bridge;
+
 using Newtonsoft.Json.Linq;
 
 ItemTable itemTable = ItemTable.Load();
@@ -60,6 +63,7 @@ async Task ProcessItemsAsync(GrantedPositions grantedPositions, CancellationToke
     HashSet<long> notGrantable = []; // items the client cannot give yet (not implemented, not in items.json)
     Guid? reportedUnknownMarker = null;
     bool reportedUnreadableMarker = false;
+    bool reportedWeaponHold = false; // said once per strip, not on every check
     while (true)
     {
         // Check every 500ms for items
@@ -117,6 +121,8 @@ async Task ProcessItemsAsync(GrantedPositions grantedPositions, CancellationToke
             continue;
         }
         reportedUnknownMarker = null;
+        // Null until the first weapon of this check asks the game; the other weapons reuse the answer.
+        bool? weaponHoldRequired = null;
         foreach (ReceivedItem receivedItem in receivedItems.Values)
         {
             long index = receivedItem.Index;
@@ -125,6 +131,38 @@ async Task ProcessItemsAsync(GrantedPositions grantedPositions, CancellationToke
             if (notGrantable.Contains(index) || grantedPositions.MarkerContains(lastSeenMarkerGuid, index))
             {
                 continue;
+            }
+
+            // check if item must be delayed due to inventory stripping (Flooded, Outsider Dream)
+            if (
+                itemTable.ItemsById.TryGetValue(itemInfo.ItemId, out ContractItem? contractItem)
+                && contractItem.Group == "weapons"
+            )
+            {
+                try
+                {
+                    // if weaponHoldRequried is null, set it to retval of HasBackupSync()
+                    weaponHoldRequired ??= await game.Inventory.HasBackupAsync();
+                }
+                catch (BridgeException)
+                {
+                    // The game cannot answer (loading?). Hold the weapon and ask again on the next check.
+                    continue;
+                }
+                if (weaponHoldRequired == true)
+                {
+                    if (!reportedWeaponHold)
+                    {
+                        Log.Info($"Holding {itemName} and any other weapons until the stripped inventory is restored");
+                        reportedWeaponHold = true;
+                    }
+                    continue;
+                }
+                if (reportedWeaponHold)
+                {
+                    Log.Info("Inventory restored: giving the held weapons");
+                    reportedWeaponHold = false;
+                }
             }
 
             // Only an item the player has never received gets a popup. A top-up after a load is given silently.
@@ -194,7 +232,7 @@ async Task ProcessItemsAsync(GrantedPositions grantedPositions, CancellationToke
                 continue;
             }
 
-            if (granted == GrantResult.AlreadyHad)
+            if (granted is GrantResult.AlreadyHad or GrantResult.ClientOnly)
             {
                 // Nothing was given, so the game did not change the marker. Count the item as received anyway.
                 try
@@ -214,7 +252,7 @@ async Task ProcessItemsAsync(GrantedPositions grantedPositions, CancellationToke
                     break;
                 }
             }
-            else if (granted != GrantResult.Granted)
+            else if (granted is not (GrantResult.Granted or GrantResult.ClientOnly))
             {
                 // It cannot succeed until the client changes, so it is not tried again this run.
                 notGrantable.Add(index);
@@ -235,7 +273,7 @@ async Task ProcessItemsAsync(GrantedPositions grantedPositions, CancellationToke
                 Log.Warning($"Could not record {itemName} as given: {ex.Message}");
             }
 
-            if (granted == GrantResult.Granted && !grantedBefore)
+            if (granted is (GrantResult.Granted or GrantResult.ClientOnly) && !grantedBefore)
             {
                 try
                 {
