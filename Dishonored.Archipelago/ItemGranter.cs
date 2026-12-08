@@ -18,8 +18,6 @@ public enum GrantResult
 
 public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
 {
-    private readonly DishonoredGame _dishonoredGame = dishonoredGame;
-
     public async Task<GrantResult> GrantAsync(ItemInfo itemInfo, SaveMarkerChange saveMarker)
     {
         itemTable.ItemsById.TryGetValue(itemInfo.ItemId, out ContractItem? contractItem);
@@ -31,19 +29,19 @@ public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
         switch (contractItem.Grant)
         {
             case AmmoGrant ammo:
-                await _dishonoredGame.Grants.GiveAmmoAsync(ammo.Type, ammo.Amount, false, saveMarker);
+                await dishonoredGame.Grants.GiveAmmoAsync(ammo.Type, ammo.Amount, false, saveMarker);
                 Log.Info($"Gave {ammo.Amount} {ammo.Type}");
                 return GrantResult.Granted;
             case ElixirGrant elixir:
-                await _dishonoredGame.Grants.GiveElixirAsync(elixir.Type, elixir.Amount, false, saveMarker);
+                await dishonoredGame.Grants.GiveElixirAsync(elixir.Type, elixir.Amount, false, saveMarker);
                 Log.Info($"Gave {elixir.Amount} {elixir.Type} elixir{(elixir.Amount > 1 ? "s" : "")}");
                 return GrantResult.Granted;
             case CoinsGrant coins:
-                await _dishonoredGame.Grants.GiveCoinsAsync(coins.Amount, false, saveMarker);
+                await dishonoredGame.Grants.GiveCoinsAsync(coins.Amount, false, saveMarker);
                 Log.Info($"Gave {coins.Amount} coins");
                 return GrantResult.Granted;
             case RunesGrant runes:
-                await _dishonoredGame.Grants.GiveRunesAsync(runes.Amount, false, saveMarker);
+                await dishonoredGame.Grants.GiveRunesAsync(runes.Amount, false, saveMarker);
                 Log.Info($"Gave {runes.Amount} rune{(runes.Amount > 1 ? "s" : "")}");
                 return GrantResult.Granted;
             case ItemGrant gameItem:
@@ -54,13 +52,13 @@ public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
                     return GrantResult.AlreadyHad;
                 }
                 // Throws a BridgeException if the item's package is not loaded here; the worker tries again later.
-                await _dishonoredGame.Grants.GiveItemAsync(gameItem.Item, gameItem.Amount, saveMarker, true);
+                await dishonoredGame.Grants.GiveItemAsync(gameItem.Item, gameItem.Amount, saveMarker, true);
                 Log.Info($"Gave {gameItem.Amount} x {contractItem.Name}");
                 return GrantResult.Granted;
             case PowerGrant power:
                 // Progressive: one level more than the player has, read from the game like charms.
                 int maxPowerLevel = contractItem.MaxCount ?? 1;
-                PlayerAbilities abilities = await _dishonoredGame.Abilities.ReadAsync();
+                PlayerAbilities abilities = await dishonoredGame.Abilities.ReadAsync();
                 int powerLevel = abilities.Powers.GetValueOrDefault(power.Power);
                 if (powerLevel >= maxPowerLevel)
                 {
@@ -68,18 +66,18 @@ public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
                     return GrantResult.AlreadyHad;
                 }
                 int nextPowerLevel = Math.Max(powerLevel, 0) + 1;
-                await _dishonoredGame.Grants.GivePowerAsync(power.Power, nextPowerLevel, saveMarker);
+                await dishonoredGame.Grants.GivePowerAsync(power.Power, nextPowerLevel, saveMarker);
                 Log.Info($"Gave {power.Power} level {nextPowerLevel}");
                 return GrantResult.Granted;
             case WeaponGrant weapon:
                 // The library's weapon grant has no popup; NotifyAsync shows one.
-                await _dishonoredGame.Grants.GiveWeaponAsync(weapon.Weapon, saveMarker);
+                await dishonoredGame.Grants.GiveWeaponAsync(weapon.Weapon, saveMarker);
                 // Grant 1 ammo for weapon when applicable
                 if (WeaponAmmo(weapon.Weapon) is AmmoType ammoType)
                 {
                     try
                     {
-                        await _dishonoredGame.Grants.GiveAmmoAsync(ammoType, 1, false);
+                        await dishonoredGame.Grants.GiveAmmoAsync(ammoType, 1, false);
                     }
                     catch
                     {
@@ -91,19 +89,19 @@ public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
                 return GrantResult.Granted;
             case UpgradeGrant upgrade:
                 // Read from the game, so a save loaded from before the upgrade still gets it.
-                PlayerAbilities owned = await _dishonoredGame.Abilities.ReadAsync();
+                PlayerAbilities owned = await dishonoredGame.Abilities.ReadAsync();
                 if (owned.Upgrades.Contains(upgrade.Upgrade))
                 {
                     Log.Info($"Already had upgrade {upgrade.Upgrade}");
                     return GrantResult.AlreadyHad;
                 }
-                await _dishonoredGame.Grants.GiveUpgradeAsync(upgrade.Upgrade, saveMarker);
+                await dishonoredGame.Grants.GiveUpgradeAsync(upgrade.Upgrade, saveMarker);
                 Log.Info($"Gave upgrade {upgrade.Upgrade}");
                 return GrantResult.Granted;
             case BoneCharmGrant charmData:
                 int level = await NextCharmLevelAsync(charmData.Index, contractItem.MaxCount ?? 1);
                 BoneCharm boneCharm = new(charmData.Index, level);
-                bool isNew = await _dishonoredGame.Grants.GiveBoneCharmAsync(boneCharm, false, saveMarker);
+                bool isNew = await dishonoredGame.Grants.GiveBoneCharmAsync(boneCharm, false, saveMarker);
                 Log.Info($"{(isNew ? "Gave" : "Already had")} bone charm {contractItem.Name} (level {level})");
                 return isNew ? GrantResult.Granted : GrantResult.AlreadyHad;
             case MissionGrant mission:
@@ -125,7 +123,7 @@ public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
     /// </summary>
     private async Task<int> NextCharmLevelAsync(int index, int maxLevel)
     {
-        PlayerAbilities abilities = await _dishonoredGame.Abilities.ReadAsync();
+        PlayerAbilities abilities = await dishonoredGame.Abilities.ReadAsync();
         int currentLevel = abilities
             .Charms.Where(charm => charm.Index == index)
             .Select(charm => charm.Level)
@@ -136,7 +134,7 @@ public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
 
     private async Task<bool> HasJournalItemAsync(string itemPath)
     {
-        PlayerInventory inventory = await _dishonoredGame.Inventory.ReadAsync();
+        PlayerInventory inventory = await dishonoredGame.Inventory.ReadAsync();
         return inventory.Items.Any(item => item.Item == itemPath && item.Quantity > 0);
     }
 
@@ -162,7 +160,7 @@ public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
             MissionGrant => (GameIcons.Key, GameSounds.NewObjective),
             _ => (GameIcons.Coin, GameSounds.Notification),
         };
-        await _dishonoredGame.PickupDisplays.ShowPopupAsync(itemInfo.ItemName, icon, sound);
+        await dishonoredGame.PickupDisplays.ShowPopupAsync(itemInfo.ItemName, icon, sound);
     }
 
     private static string AmmoIcon(AmmoType type) =>
