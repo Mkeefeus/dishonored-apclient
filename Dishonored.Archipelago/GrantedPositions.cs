@@ -115,6 +115,40 @@ public class GrantedPositions
         return to;
     }
 
+    /// <summary>
+    /// Records a new marker whose save has the same contents as <paramref name="from"/>, writes the file, and returns the new marker
+    /// </summary>
+    /// <param name="from">The marker to copy.</param>
+    /// <param name="to"> The Guid for the copied marker to use, automatically generated if omitted.</param>
+    /// <returns>The new marker.</returns>
+    /// <exception cref="InvalidOperationException"> A marker with the specified Guid already exists or is unknown.</exception>
+    /// <exception cref="IOException">The file could not be written.</exception>
+    public Guid CopyBranch(Guid? from, Guid? to)
+    {
+        if (to is Guid toExists && _itemsByMarker.ContainsKey(toExists))
+        {
+            throw new InvalidOperationException($"An entry with GUID {toExists} already exists.");
+        }
+        HashSet<long> current = SetFor(from);
+
+        HashSet<long> copy = [.. current];
+        if (to is not Guid toFinal)
+        {
+            toFinal = Guid.NewGuid();
+        }
+        _itemsByMarker[toFinal] = copy;
+        try
+        {
+            Save();
+        }
+        catch
+        {
+            _itemsByMarker.Remove(toFinal);
+            throw;
+        }
+        return toFinal;
+    }
+
     // The set for a marker: empty for no marker, an error for one not recorded.
     private HashSet<long> SetFor(Guid? marker)
     {
