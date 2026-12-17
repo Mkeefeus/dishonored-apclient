@@ -2,5 +2,6 @@
   <Folder Name="/DHLib/">
     <Project Path="DHLib/Dishonored.Modding/Dishonored.Modding.csproj" />
   </Folder>
+  <Project Path="Dishonored.Archipelago.Tests/Dishonored.Archipelago.Tests.csproj" />
   <Project Path="Dishonored.Archipelago/Dishonored.Archipelago.csproj" />
 </Solution>

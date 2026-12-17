@@ -1,0 +1,106 @@
+﻿using Dishonored.Modding;
+using Dishonored.Modding.Bridge;
+
+namespace Dishonored.Archipelago.Tests;
+
+/// <summary>Checks that the fake behaves like the game where the session depends on it.</summary>
+public sealed class FakeReplayGameTests
+{
+    private readonly FakeReplayGame _game = new();
+
+    [Fact]
+    public async Task The_marker_changes_only_from_the_expected_one()
+    {
+        Guid a = Guid.NewGuid();
+        Guid b = Guid.NewGuid();
+        await _game.UpdateMarkerGuidAsync(null, a);
+
+        var failure = await Assert.ThrowsAsync<SaveMarkerChangedException>(() => _game.UpdateMarkerGuidAsync(b, b));
+
+        Assert.Equal(a, _game.Marker);
+        Assert.Equal(b, failure.Expected);
+        Assert.Equal(a, failure.Actual);
+    }
+
+    [Fact]
+    public async Task The_return_save_is_written_only_with_the_return_marker()
+    {
+        Guid a = Guid.NewGuid();
+        _game.Marker = Guid.NewGuid();
+
+        await Assert.ThrowsAsync<SaveMarkerChangedException>(() => _game.CreateReturnSaveAsync(a));
+        Assert.Null(_game.ReturnSave);
+
+        _game.Marker = a;
+        await _game.CreateReturnSaveAsync(a);
+        Assert.Equal(a, _game.ReturnSave?.Marker);
+    }
+
+    [Fact]
+    public async Task Loading_the_return_save_puts_back_marker_place_and_player()
+    {
+        Guid a = Guid.NewGuid();
+        _game.Marker = a;
+        _game.Player = TestData.Snapshot(("Rune", 3));
+        await _game.CreateReturnSaveAsync(a);
+
+        _game.Marker = Guid.NewGuid();
+        _game.Player = TestData.Snapshot(("Rune", 9));
+        await _game.StartMissionAsync(Mission.Bridge);
+        await _game.LoadReturnSaveAsync(a);
+
+        Assert.Equal(a, _game.Marker);
+        Assert.Null(_game.CurrentMission);
+        Assert.Equal("Rune×3", TestData.Items(_game.Player));
+    }
+
+    [Fact]
+    public async Task Loading_an_empty_slot_fails_to_start()
+    {
+        await Assert.ThrowsAsync<ReturnLoadException>(() => _game.LoadReturnSaveAsync(Guid.NewGuid()));
+    }
+
+    [Fact]
+    public async Task A_queued_failure_fails_one_call_and_does_nothing()
+    {
+        _game.FailNext(nameof(IReplayGame.StartMissionAsync), new BridgeException("no load"));
+
+        await Assert.ThrowsAsync<BridgeException>(() => _game.StartMissionAsync(Mission.Bridge));
+        Assert.Null(_game.CurrentMission);
+
+        await _game.StartMissionAsync(Mission.Bridge);
+        Assert.Equal(Mission.Bridge, _game.CurrentMission);
+        Assert.Equal(2, _game.CallCount(nameof(IReplayGame.StartMissionAsync)));
+    }
+
+    [Fact]
+    public async Task The_hook_can_move_the_marker_before_a_call()
+    {
+        Guid a = Guid.NewGuid();
+        Guid branched = Guid.NewGuid();
+        _game.BeforeCall = member =>
+        {
+            if (member == nameof(IReplayGame.UpdateMarkerGuidAsync))
+            {
+                _game.Marker = branched;
+            }
+        };
+
+        await Assert.ThrowsAsync<SaveMarkerChangedException>(() => _game.UpdateMarkerGuidAsync(null, a));
+        Assert.Equal(branched, _game.Marker);
+    }
+
+    [Fact]
+    public async Task Calls_are_recorded_in_order()
+    {
+        await _game.FadeOutAsync();
+        await _game.StartMissionAsync(Mission.Bridge);
+        await _game.FadeInAsync();
+
+        Assert.Equal(
+            [nameof(IReplayGame.FadeOutAsync), nameof(IReplayGame.StartMissionAsync), nameof(IReplayGame.FadeInAsync)],
+            _game.Calls
+        );
+        Assert.False(_game.IsFadedOut);
+    }
+}
