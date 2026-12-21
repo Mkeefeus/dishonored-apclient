@@ -48,12 +48,12 @@ internal sealed class TestFiles : IDisposable
 
     public string Seed { get; } = "test-" + Guid.NewGuid().ToString("N");
 
-    private static string Folder =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Dishonored.Archipelago");
-
     public string JournalPath => Path.Combine(Folder, $"replay_{Seed}_{Slot}.json");
 
     public string HistoryPath => Path.Combine(Folder, $"history_{Seed}_{Slot}.json");
+
+    private static string Folder =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Dishonored.Archipelago");
 
     public ReplayJournal LoadJournal() => ReplayJournal.Load(Seed, Slot);
 

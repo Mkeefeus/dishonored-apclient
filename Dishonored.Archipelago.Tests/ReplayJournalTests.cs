@@ -15,21 +15,6 @@ public sealed class ReplayJournalTests : IDisposable
 
     public void Dispose() => _files.Dispose();
 
-    private ReplayRecord InProgress() =>
-        new()
-        {
-            Id = Guid.NewGuid(),
-            Mission = Mission.Bridge,
-            CurrentPhase = ReplayPhase.MissionInProgress,
-            ReturnSlot = 99,
-            ReturnMarker = _return,
-            ReplayMarkers = [_replay1, _replay2],
-            EndingMarker = _ending,
-            StartingSnapshot = TestData.FullSnapshot(),
-        };
-
-    private static string Json(object? value) => JsonConvert.SerializeObject(value, Formatting.Indented);
-
     [Fact]
     public void A_new_journal_has_no_file_and_matches_nothing()
     {
@@ -165,4 +150,19 @@ public sealed class ReplayJournalTests : IDisposable
 
         Assert.Throws<JsonSerializationException>(() => _files.LoadJournal());
     }
+
+    private ReplayRecord InProgress() =>
+        new()
+        {
+            Id = Guid.NewGuid(),
+            Mission = Mission.Bridge,
+            CurrentPhase = ReplayPhase.MissionInProgress,
+            ReturnSlot = 99,
+            ReturnMarker = _return,
+            ReplayMarkers = [_replay1, _replay2],
+            EndingMarker = _ending,
+            StartingSnapshot = TestData.FullSnapshot(),
+        };
+
+    private static string Json(object? value) => JsonConvert.SerializeObject(value, Formatting.Indented);
 }

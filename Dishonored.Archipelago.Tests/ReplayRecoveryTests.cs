@@ -5,19 +5,6 @@ namespace Dishonored.Archipelago.Tests;
 /// <summary>The recovery table: one row per marker role and phase, 24 in all.</summary>
 public sealed class ReplayRecoveryTests
 {
-    private static ReplayMarkerMatch Match(MarkerRole role, ReplayPhase phase) =>
-        new(
-            new ReplayRecord
-            {
-                Id = Guid.NewGuid(),
-                Mission = Mission.Bridge,
-                CurrentPhase = phase,
-                ReturnSlot = 99,
-                ReturnMarker = Guid.NewGuid(),
-            },
-            role
-        );
-
     [Fact]
     public void A_marker_in_no_replay_needs_nothing()
     {
@@ -61,4 +48,17 @@ public sealed class ReplayRecoveryTests
         Assert.Equal(4, Enum.GetValues<MarkerRole>().Length);
         Assert.Equal(6, Enum.GetValues<ReplayPhase>().Length);
     }
+
+    private static ReplayMarkerMatch Match(MarkerRole role, ReplayPhase phase) =>
+        new(
+            new ReplayRecord
+            {
+                Id = Guid.NewGuid(),
+                Mission = Mission.Bridge,
+                CurrentPhase = phase,
+                ReturnSlot = 99,
+                ReturnMarker = Guid.NewGuid(),
+            },
+            role
+        );
 }

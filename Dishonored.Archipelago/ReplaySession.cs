@@ -7,35 +7,33 @@ public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPosit
 {
     private const int ReturnSaveSlot = 99;
 
-    private static void LogCouldNotStart(Action<string> logger, Mission mission, string reason)
+    public async Task<bool> StartReplayAsync(Mission mission)
     {
-        logger($"Replay Session: Could not start replay of {mission}; {reason}");
-    }
-
-    private void MarkReplayAsAbandoned(ReplayRecord replayRecord)
-    {
-        ReplayRecord abandonedRecord = replayRecord with { CurrentPhase = ReplayPhase.Abandoned };
-        try
+        (bool markerRead, Guid? currentMarker) = await TryReadKnownMarkerAsync(mission);
+        if (!markerRead)
         {
-            journal.UpdateReplayRecord(abandonedRecord);
+            return false;
         }
-        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
-        {
-            Log.Warning(
-                $"Unable to write replay record to disk during abandonment; Mission: {replayRecord.Mission}; ID: {Log.Short(replayRecord.Id)}; Error: {ex.Message}; Record will be marked abandoned later"
-            );
-        }
-    }
 
-    private static ReplayRecord NewReplayRecord(Mission mission) =>
-        new()
+        ReplayRecord replayRecord = NewReplayRecord(mission);
+        if (!TryAddReplayRecord(replayRecord))
         {
-            Id = Guid.NewGuid(),
-            Mission = mission,
-            CurrentPhase = ReplayPhase.MissionSelected,
-            ReturnMarker = Guid.NewGuid(),
-            ReturnSlot = ReturnSaveSlot,
-        };
+            return false;
+        }
+        if (!TryCopyHistoryToReturn(currentMarker, replayRecord))
+        {
+            return false;
+        }
+        if (!await TrySetReturnMarkerAsync(currentMarker, replayRecord))
+        {
+            return false;
+        }
+        if (!await TryCreateReturnSaveAsync(replayRecord))
+        {
+            return false;
+        }
+        return false; // TODO
+    }
 
     // Async methods cannot have out parameters, so the marker comes back in a tuple. Null is a valid marker (a save with
     // no items), so it cannot double as "failed".
@@ -62,6 +60,16 @@ public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPosit
         }
         return (true, currentMarker);
     }
+
+    private static ReplayRecord NewReplayRecord(Mission mission) =>
+        new()
+        {
+            Id = Guid.NewGuid(),
+            Mission = mission,
+            CurrentPhase = ReplayPhase.MissionSelected,
+            ReturnMarker = Guid.NewGuid(),
+            ReturnSlot = ReturnSaveSlot,
+        };
 
     // Step 1.
     private bool TryAddReplayRecord(ReplayRecord replayRecord)
@@ -124,31 +132,23 @@ public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPosit
         }
     }
 
-    public async Task<bool> StartReplayAsync(Mission mission)
+    private static void LogCouldNotStart(Action<string> logger, Mission mission, string reason)
     {
-        (bool markerRead, Guid? currentMarker) = await TryReadKnownMarkerAsync(mission);
-        if (!markerRead)
-        {
-            return false;
-        }
+        logger($"Replay Session: Could not start replay of {mission}; {reason}");
+    }
 
-        ReplayRecord replayRecord = NewReplayRecord(mission);
-        if (!TryAddReplayRecord(replayRecord))
+    private void MarkReplayAsAbandoned(ReplayRecord replayRecord)
+    {
+        ReplayRecord abandonedRecord = replayRecord with { CurrentPhase = ReplayPhase.Abandoned };
+        try
         {
-            return false;
+            journal.UpdateReplayRecord(abandonedRecord);
         }
-        if (!TryCopyHistoryToReturn(currentMarker, replayRecord))
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
         {
-            return false;
+            Log.Warning(
+                $"Unable to write replay record to disk during abandonment; Mission: {replayRecord.Mission}; ID: {Log.Short(replayRecord.Id)}; Error: {ex.Message}; Record will be marked abandoned later"
+            );
         }
-        if (!await TrySetReturnMarkerAsync(currentMarker, replayRecord))
-        {
-            return false;
-        }
-        if (!await TryCreateReturnSaveAsync(replayRecord))
-        {
-            return false;
-        }
-        return false; // TODO
     }
 }

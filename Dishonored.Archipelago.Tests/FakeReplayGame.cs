@@ -42,9 +42,6 @@ public sealed class FakeReplayGame : IReplayGame
     /// </summary>
     public Action<string>? BeforeCall { get; set; }
 
-    /// <summary>What a save holds: its marker, where it is and the player.</summary>
-    public sealed record SavedGame(Guid? Marker, Mission? Mission, PlayerSnapshot Player);
-
     /// <summary>Makes the next call to <paramref name="member"/> throw <paramref name="exception"/> without doing anything.</summary>
     /// <param name="member">The member, such as <c>nameof(IReplayGame.CreateReturnSaveAsync)</c>.</param>
     public void FailNext(string member, Exception exception)
@@ -183,4 +180,7 @@ public sealed class FakeReplayGame : IReplayGame
             return Task.FromException<T>(exception);
         }
     }
+
+    /// <summary>What a save holds: its marker, where it is and the player.</summary>
+    public sealed record SavedGame(Guid? Marker, Mission? Mission, PlayerSnapshot Player);
 }

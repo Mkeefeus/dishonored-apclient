@@ -5,6 +5,8 @@ namespace Dishonored.Archipelago;
 
 public sealed class GrantConverter : JsonConverter<Grant>
 {
+    public override bool CanWrite => false;
+
     public override Grant? ReadJson(
         JsonReader reader,
         Type objectType,
@@ -31,8 +33,6 @@ public sealed class GrantConverter : JsonConverter<Grant>
         } ?? throw new JsonSerializationException($"Unable to convert call type {callType}");
         return converted;
     }
-
-    public override bool CanWrite => false;
 
     public override void WriteJson(JsonWriter writer, Grant? value, JsonSerializer serializer)
     {

@@ -94,16 +94,6 @@ public class ReplayJournal
         return replay;
     }
 
-    private void Save()
-    {
-        Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
-
-        // Written beside the real file and then swapped in, so a crash cannot leave half a file.
-        string temporary = _path + ".tmp";
-        File.WriteAllText(temporary, JsonConvert.SerializeObject(this, Formatting.Indented));
-        File.Move(temporary, _path, overwrite: true);
-    }
-
     public void AddReplayRecord(ReplayRecord record)
     {
         if (_records.Exists(r => r.Id == record.Id))
@@ -164,5 +154,15 @@ public class ReplayJournal
             }
         }
         return null;
+    }
+
+    private void Save()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
+
+        // Written beside the real file and then swapped in, so a crash cannot leave half a file.
+        string temporary = _path + ".tmp";
+        File.WriteAllText(temporary, JsonConvert.SerializeObject(this, Formatting.Indented));
+        File.Move(temporary, _path, overwrite: true);
     }
 }

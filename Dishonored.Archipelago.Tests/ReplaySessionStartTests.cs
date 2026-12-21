@@ -25,14 +25,6 @@ public sealed class ReplaySessionStartTests : IDisposable
 
     public void Dispose() => _files.Dispose();
 
-    // Puts the game on a marker the item history knows, as a save that has received one item.
-    private Guid StandAtBedWithOneItem()
-    {
-        Guid hubMarker = _positions.Branch(null, 1);
-        _game.Marker = hubMarker;
-        return hubMarker;
-    }
-
     [Fact]
     public async Task A_failed_marker_read_stops_before_anything_is_written()
     {
@@ -246,6 +238,14 @@ public sealed class ReplaySessionStartTests : IDisposable
             ],
             _game.Calls.Take(3)
         );
+    }
+
+    // Puts the game on a marker the item history knows, as a save that has received one item.
+    private Guid StandAtBedWithOneItem()
+    {
+        Guid hubMarker = _positions.Branch(null, 1);
+        _game.Marker = hubMarker;
+        return hubMarker;
     }
 
     // Holding a file's temporary twin open makes the next save of that file fail with an IOException.

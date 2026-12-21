@@ -117,27 +117,6 @@ public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
         }
     }
 
-    /// <summary>
-    /// The level the next copy of a charm gives: one more than the player has, up to its highest level. It is read from
-    /// the game, so it is still right after an older save is loaded.
-    /// </summary>
-    private async Task<int> NextCharmLevelAsync(int index, int maxLevel)
-    {
-        PlayerAbilities abilities = await dishonoredGame.Abilities.ReadAsync();
-        int currentLevel = abilities
-            .Charms.Where(charm => charm.Index == index)
-            .Select(charm => charm.Level)
-            .DefaultIfEmpty(0)
-            .Max();
-        return Math.Min(currentLevel + 1, maxLevel);
-    }
-
-    private async Task<bool> HasJournalItemAsync(string itemPath)
-    {
-        PlayerInventory inventory = await dishonoredGame.Inventory.ReadAsync();
-        return inventory.Items.Any(item => item.Item == itemPath && item.Quantity > 0);
-    }
-
     public async Task NotifyAsync(ItemInfo itemInfo)
     {
         if (!itemTable.ItemsById.TryGetValue(itemInfo.ItemId, out ContractItem? contractItem))
@@ -163,6 +142,37 @@ public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
         await dishonoredGame.PickupDisplays.ShowPopupAsync(itemInfo.ItemName, icon, sound);
     }
 
+    private async Task<bool> HasJournalItemAsync(string itemPath)
+    {
+        PlayerInventory inventory = await dishonoredGame.Inventory.ReadAsync();
+        return inventory.Items.Any(item => item.Item == itemPath && item.Quantity > 0);
+    }
+
+    private static AmmoType? WeaponAmmo(Weapon weapon) =>
+        weapon switch
+        {
+            Weapon.Crossbow => AmmoType.Bolt,
+            Weapon.Pistol => AmmoType.Bullet,
+            Weapon.Grenade => AmmoType.Grenade,
+            Weapon.SpringRazor => AmmoType.SpringRazor,
+            _ => null,
+        };
+
+    /// <summary>
+    /// The level the next copy of a charm gives: one more than the player has, up to its highest level. It is read from
+    /// the game, so it is still right after an older save is loaded.
+    /// </summary>
+    private async Task<int> NextCharmLevelAsync(int index, int maxLevel)
+    {
+        PlayerAbilities abilities = await dishonoredGame.Abilities.ReadAsync();
+        int currentLevel = abilities
+            .Charms.Where(charm => charm.Index == index)
+            .Select(charm => charm.Level)
+            .DefaultIfEmpty(0)
+            .Max();
+        return Math.Min(currentLevel + 1, maxLevel);
+    }
+
     private static string AmmoIcon(AmmoType type) =>
         type switch
         {
@@ -186,16 +196,6 @@ public class ItemGranter(DishonoredGame dishonoredGame, ItemTable itemTable)
             Weapon.Grenade => GameIcons.Grenade,
             Weapon.SpringRazor => GameIcons.SpringRazor,
             _ => GameIcons.Sword,
-        };
-
-    private static AmmoType? WeaponAmmo(Weapon weapon) =>
-        weapon switch
-        {
-            Weapon.Crossbow => AmmoType.Bolt,
-            Weapon.Pistol => AmmoType.Bullet,
-            Weapon.Grenade => AmmoType.Grenade,
-            Weapon.SpringRazor => AmmoType.SpringRazor,
-            _ => null,
         };
 
     private static string UpgradeIcon(string upgrade) =>
