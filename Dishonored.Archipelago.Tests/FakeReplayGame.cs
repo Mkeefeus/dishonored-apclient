@@ -59,93 +59,73 @@ public sealed class FakeReplayGame : IReplayGame
 
     public Task<Guid?> ReadMarkerAsync() => Run(nameof(ReadMarkerAsync), () => Marker);
 
-    public Task UpdateMarkerGuidAsync(Guid? from, Guid to) =>
-        Run(
-            nameof(UpdateMarkerGuidAsync),
-            () =>
+    public Task UpdateMarkerGuidAsync(Guid? from, Guid to) => Run(nameof(UpdateMarkerGuidAsync), () =>
+        {
+            if (Marker != from)
             {
-                if (Marker != from)
-                {
-                    throw new SaveMarkerChangedException(from, Marker);
-                }
-                Marker = to;
+                throw new SaveMarkerChangedException(from, Marker);
             }
-        );
+            Marker = to;
+        });
 
-    public Task CreateReturnSaveAsync(Guid returnMarker, int slot) =>
-        Run(
-            nameof(CreateReturnSaveAsync),
-            () =>
+    public Task CreateReturnSaveAsync(Guid returnMarker, int slot) => Run(nameof(CreateReturnSaveAsync), () =>
+        {
+            if (Marker != returnMarker)
             {
-                if (Marker != returnMarker)
-                {
-                    throw new SaveMarkerChangedException(returnMarker, Marker);
-                }
-                Slots[slot] = new SavedGame(Marker, CurrentMission, Player);
+                throw new SaveMarkerChangedException(returnMarker, Marker);
             }
-        );
+            Slots[slot] = new SavedGame(Marker, CurrentMission, Player);
+        });
 
     public Task LoadReturnSaveAsync(Guid returnMarker, int slot, CancellationToken cancellation = default) =>
-        Run(
-            nameof(LoadReturnSaveAsync),
-            () =>
+        Run(nameof(LoadReturnSaveAsync), () =>
+        {
+            cancellation.ThrowIfCancellationRequested();
+            if (!Slots.TryGetValue(slot, out SavedGame? save))
             {
-                cancellation.ThrowIfCancellationRequested();
-                if (!Slots.TryGetValue(slot, out SavedGame? save))
-                {
-                    // The real game shows its load error box and the load never starts.
-                    throw new ReturnLoadException($"Fake: slot {slot} is empty");
-                }
-                Marker = save.Marker;
-                CurrentMission = save.Mission;
-                Player = save.Player;
-                if (Marker != returnMarker)
-                {
-                    throw new InvalidOperationException(
-                        $"Fake: slot {slot} holds marker {Log.Short(save.Marker)}, not {Log.Short(returnMarker)}. "
-                            + "The real wait would never finish."
-                    );
-                }
+                // The real game shows its load error box and the load never starts.
+                throw new ReturnLoadException($"Fake: slot {slot} is empty");
             }
-        );
+            Marker = save.Marker;
+            CurrentMission = save.Mission;
+            Player = save.Player;
+            if (Marker != returnMarker)
+            {
+                throw new InvalidOperationException(
+                    $"Fake: slot {slot} holds marker {Log.Short(save.Marker)}, not {Log.Short(returnMarker)}. "
+                        + "The real wait would never finish."
+                );
+            }
+        });
 
     public Task StartMissionAsync(Mission mission, CancellationToken cancellation = default) =>
-        Run(
-            nameof(StartMissionAsync),
-            () =>
-            {
-                cancellation.ThrowIfCancellationRequested();
-                CurrentMission = mission;
-            }
-        );
+        Run(nameof(StartMissionAsync), () =>
+        {
+            cancellation.ThrowIfCancellationRequested();
+            CurrentMission = mission;
+        });
 
     public Task WaitForMissionEndAsync(Mission mission, CancellationToken cancellation = default) =>
-        Run(
-            nameof(WaitForMissionEndAsync),
-            () =>
+        Run(nameof(WaitForMissionEndAsync), () =>
+        {
+            cancellation.ThrowIfCancellationRequested();
+            if (CurrentMission != mission)
             {
-                cancellation.ThrowIfCancellationRequested();
-                if (CurrentMission != mission)
-                {
-                    throw new InvalidOperationException(
-                        $"Fake: waiting for the end of {mission} while in {CurrentMission?.ToString() ?? "the hub"}. "
-                            + "The real wait would never finish."
-                    );
-                }
+                throw new InvalidOperationException(
+                    $"Fake: waiting for the end of {mission} while in {CurrentMission?.ToString() ?? "the hub"}. "
+                        + "The real wait would never finish."
+                );
             }
-        );
+        });
 
     public Task<PlayerSnapshot> ReadPlayerSnapshotAsync() => Run(nameof(ReadPlayerSnapshotAsync), () => Player);
 
     public Task<IReadOnlyList<string>> ApplyPlayerSnapshotAsync(PlayerSnapshot target) =>
-        Run(
-            nameof(ApplyPlayerSnapshotAsync),
-            () =>
-            {
-                Player = target;
-                return (IReadOnlyList<string>)[];
-            }
-        );
+        Run(nameof(ApplyPlayerSnapshotAsync), () =>
+        {
+            Player = target;
+            return (IReadOnlyList<string>)[];
+        });
 
     public Task FadeOutAsync() => Run(nameof(FadeOutAsync), () => IsFadedOut = true);
 
@@ -153,15 +133,11 @@ public sealed class FakeReplayGame : IReplayGame
 
     // Records the call, runs the hook, then fails if asked to. Failures come back as a faulted task, like a real async
     // method, so a caller that stores the task before awaiting it sees the same thing.
-    private Task Run(string member, Action action) =>
-        Run(
-            member,
-            () =>
-            {
-                action();
-                return true;
-            }
-        );
+    private Task Run(string member, Action action) => Run(member, () =>
+        {
+            action();
+            return true;
+        });
 
     private Task<T> Run<T>(string member, Func<T> action)
     {

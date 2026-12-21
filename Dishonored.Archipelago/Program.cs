@@ -1,14 +1,11 @@
 ﻿using System.Threading.Channels;
-
 using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
 using Archipelago.MultiClient.Net.Models;
-
 using Dishonored.Archipelago;
 using Dishonored.Modding;
 using Dishonored.Modding.Bridge;
-
 using Newtonsoft.Json.Linq;
 
 ItemTable itemTable = ItemTable.Load();

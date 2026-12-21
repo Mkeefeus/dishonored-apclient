@@ -71,7 +71,6 @@ public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPosit
             ReturnSlot = ReturnSaveSlot,
         };
 
-    // Step 1.
     private bool TryAddReplayRecord(ReplayRecord replayRecord)
     {
         try
@@ -86,7 +85,6 @@ public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPosit
         }
     }
 
-    // Step 2a.
     private bool TryCopyHistoryToReturn(Guid? currentMarker, ReplayRecord replayRecord)
     {
         try
@@ -101,7 +99,6 @@ public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPosit
         }
     }
 
-    // Step 2b.
     private async Task<bool> TrySetReturnMarkerAsync(Guid? currentMarker, ReplayRecord replayRecord)
     {
         try
@@ -116,7 +113,6 @@ public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPosit
         }
     }
 
-    // Step 2c. The first step whose failure leaves something to clean up.
     private async Task<bool> TryCreateReturnSaveAsync(ReplayRecord replayRecord)
     {
         try

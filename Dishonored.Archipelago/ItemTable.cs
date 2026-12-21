@@ -1,5 +1,4 @@
 using System.Diagnostics.Contracts;
-
 using Newtonsoft.Json;
 
 namespace Dishonored.Archipelago;

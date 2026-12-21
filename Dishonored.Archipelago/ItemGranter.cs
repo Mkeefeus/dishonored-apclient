@@ -1,5 +1,4 @@
 using Archipelago.MultiClient.Net.Models;
-
 using Dishonored.Modding;
 
 namespace Dishonored.Archipelago;

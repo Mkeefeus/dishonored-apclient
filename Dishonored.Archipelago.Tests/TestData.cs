@@ -29,13 +29,8 @@ internal static class TestData
 
     /// <summary>True if <see cref="PlayerSnapshots.Compare"/> finds no difference.</summary>
     public static bool Same(PlayerSnapshot expected, PlayerSnapshot actual) =>
-        PlayerSnapshots.Compare(expected, actual) is
-        {
-            Counts.Count: 0,
-            Abilities.Count: 0,
-            Equipment.Count: 0,
-            Items.Count: 0,
-        };
+        PlayerSnapshots.Compare(expected, actual)
+            is { Counts.Count: 0, Abilities.Count: 0, Equipment.Count: 0, Items.Count: 0 };
 }
 
 /// <summary>
@@ -53,7 +48,10 @@ internal sealed class TestFiles : IDisposable
     public string HistoryPath => Path.Combine(Folder, $"history_{Seed}_{Slot}.json");
 
     private static string Folder =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Dishonored.Archipelago");
+        Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "Dishonored.Archipelago"
+        );
 
     public ReplayJournal LoadJournal() => ReplayJournal.Load(Seed, Slot);
 

@@ -17,7 +17,9 @@ public sealed class FakeReplayGameTests
         Guid b = Guid.NewGuid();
         await _game.UpdateMarkerGuidAsync(null, a);
 
-        var failure = await Assert.ThrowsAsync<SaveMarkerChangedException>(() => _game.UpdateMarkerGuidAsync(b, b));
+        SaveMarkerChangedException failure = await Assert.ThrowsAsync<SaveMarkerChangedException>(() =>
+            _game.UpdateMarkerGuidAsync(b, b)
+        );
 
         Assert.Equal(a, _game.Marker);
         Assert.Equal(b, failure.Expected);
