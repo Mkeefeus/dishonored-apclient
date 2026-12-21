@@ -39,7 +39,7 @@ public interface IReplayGame
     /// <param name="returnMarker">The marker the return save must hold.</param>
     /// <exception cref="SaveMarkerChangedException">The marker changed while waiting, so nothing was saved.</exception>
     /// <exception cref="ReturnSaveException">The game refused saves until the timeout ran out.</exception>
-    Task CreateReturnSaveAsync(Guid returnMarker);
+    Task CreateReturnSaveAsync(Guid returnMarker, int slot);
 
     /// <summary>
     /// Loads the return save and waits until the player can be read and changed. The load counts as done when the game
@@ -52,7 +52,7 @@ public interface IReplayGame
     /// <param name="returnMarker">The marker the return save holds.</param>
     /// <param name="cancellation">Stops waiting. A load already asked for still happens.</param>
     /// <exception cref="ReturnLoadException">The load did not start in time.</exception>
-    Task LoadReturnSaveAsync(Guid returnMarker, CancellationToken cancellation = default);
+    Task LoadReturnSaveAsync(Guid returnMarker, int slot, CancellationToken cancellation = default);
 
     /// <summary>
     /// Starts a mission the way the game does, with its story flags, dialogue history and objectives reset, and waits until
@@ -94,7 +94,6 @@ public interface IReplayGame
 
 public class ReplayGame(DishonoredGame dishonoredGame, SaveMarker saveMarker) : IReplayGame
 {
-    private const int ReturnSlot = 99;
     private static readonly TimeSpan SaveTimeout = TimeSpan.FromMinutes(3);
 
     // A load that never starts fails after LoadStartTimeout. Once it has started, the wait includes "Press any key",
@@ -115,9 +114,9 @@ public class ReplayGame(DishonoredGame dishonoredGame, SaveMarker saveMarker) : 
         await saveMarker.ChangeAsync(from, to);
     }
 
-    public async Task CreateReturnSaveAsync(Guid returnMarker)
+    public async Task CreateReturnSaveAsync(Guid returnMarker, int slot)
     {
-        string? result = await dishonoredGame.Saves.SaveWhenAllowedAsync(ReturnSlot, SaveTimeout, async () =>
+        string? result = await dishonoredGame.Saves.SaveWhenAllowedAsync(slot, SaveTimeout, async () =>
             await ReadMarkerAsync() == returnMarker
         );
         if (result is not null)
@@ -132,7 +131,7 @@ public class ReplayGame(DishonoredGame dishonoredGame, SaveMarker saveMarker) : 
         throw new ReturnSaveException($"Game refused to create save within {SaveTimeout.TotalMinutes} minutes");
     }
 
-    public async Task LoadReturnSaveAsync(Guid returnMarker, CancellationToken cancellation = default)
+    public async Task LoadReturnSaveAsync(Guid returnMarker, int slot, CancellationToken cancellation = default)
     {
         LoadWaitOptions loadOptions = new()
         {
@@ -140,7 +139,7 @@ public class ReplayGame(DishonoredGame dishonoredGame, SaveMarker saveMarker) : 
             StartTimeout = LoadStartTimeout,
             Timeout = PlayerWaitTimeout,
         };
-        bool result = await dishonoredGame.Saves.LoadAndWaitAsync(ReturnSlot, loadOptions, cancellation);
+        bool result = await dishonoredGame.Saves.LoadAndWaitAsync(slot, loadOptions, cancellation);
         if (result)
         {
             return;

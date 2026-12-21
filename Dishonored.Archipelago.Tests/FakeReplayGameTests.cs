@@ -6,6 +6,8 @@ namespace Dishonored.Archipelago.Tests;
 /// <summary>Checks that the fake behaves like the game where the session depends on it.</summary>
 public sealed class FakeReplayGameTests
 {
+    private const int Slot = 99;
+
     private readonly FakeReplayGame _game = new();
 
     [Fact]
@@ -28,12 +30,12 @@ public sealed class FakeReplayGameTests
         Guid a = Guid.NewGuid();
         _game.Marker = Guid.NewGuid();
 
-        await Assert.ThrowsAsync<SaveMarkerChangedException>(() => _game.CreateReturnSaveAsync(a));
-        Assert.Null(_game.ReturnSave);
+        await Assert.ThrowsAsync<SaveMarkerChangedException>(() => _game.CreateReturnSaveAsync(a, Slot));
+        Assert.Empty(_game.Slots);
 
         _game.Marker = a;
-        await _game.CreateReturnSaveAsync(a);
-        Assert.Equal(a, _game.ReturnSave?.Marker);
+        await _game.CreateReturnSaveAsync(a, Slot);
+        Assert.Equal(a, _game.Slots[Slot].Marker);
     }
 
     [Fact]
@@ -42,12 +44,12 @@ public sealed class FakeReplayGameTests
         Guid a = Guid.NewGuid();
         _game.Marker = a;
         _game.Player = TestData.Snapshot(("Rune", 3));
-        await _game.CreateReturnSaveAsync(a);
+        await _game.CreateReturnSaveAsync(a, Slot);
 
         _game.Marker = Guid.NewGuid();
         _game.Player = TestData.Snapshot(("Rune", 9));
         await _game.StartMissionAsync(Mission.Bridge);
-        await _game.LoadReturnSaveAsync(a);
+        await _game.LoadReturnSaveAsync(a, Slot);
 
         Assert.Equal(a, _game.Marker);
         Assert.Null(_game.CurrentMission);
@@ -57,7 +59,7 @@ public sealed class FakeReplayGameTests
     [Fact]
     public async Task Loading_an_empty_slot_fails_to_start()
     {
-        await Assert.ThrowsAsync<ReturnLoadException>(() => _game.LoadReturnSaveAsync(Guid.NewGuid()));
+        await Assert.ThrowsAsync<ReturnLoadException>(() => _game.LoadReturnSaveAsync(Guid.NewGuid(), Slot));
     }
 
     [Fact]

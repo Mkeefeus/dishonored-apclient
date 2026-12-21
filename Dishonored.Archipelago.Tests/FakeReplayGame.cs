@@ -27,8 +27,11 @@ public sealed class FakeReplayGame : IReplayGame
     /// <summary>True between <see cref="FadeOutAsync"/> and <see cref="FadeInAsync"/>.</summary>
     public bool IsFadedOut { get; private set; }
 
-    /// <summary>Slot 99, or null while it is empty. An earlier replay's save can be put here to test a stale slot.</summary>
-    public SavedGame? ReturnSave { get; set; }
+    /// <summary>
+    /// The save slots, by number. A slot that is not here is empty. Put an earlier replay's save in a slot to test a stale
+    /// return save.
+    /// </summary>
+    public Dictionary<int, SavedGame> Slots { get; } = [];
 
     /// <summary>Every call made, by member name (<c>nameof(IReplayGame.FadeOutAsync)</c>), in order. Failed calls are listed too.</summary>
     public List<string> Calls { get; } = [];
@@ -72,7 +75,7 @@ public sealed class FakeReplayGame : IReplayGame
             }
         );
 
-    public Task CreateReturnSaveAsync(Guid returnMarker) =>
+    public Task CreateReturnSaveAsync(Guid returnMarker, int slot) =>
         Run(
             nameof(CreateReturnSaveAsync),
             () =>
@@ -81,20 +84,20 @@ public sealed class FakeReplayGame : IReplayGame
                 {
                     throw new SaveMarkerChangedException(returnMarker, Marker);
                 }
-                ReturnSave = new SavedGame(Marker, CurrentMission, Player);
+                Slots[slot] = new SavedGame(Marker, CurrentMission, Player);
             }
         );
 
-    public Task LoadReturnSaveAsync(Guid returnMarker, CancellationToken cancellation = default) =>
+    public Task LoadReturnSaveAsync(Guid returnMarker, int slot, CancellationToken cancellation = default) =>
         Run(
             nameof(LoadReturnSaveAsync),
             () =>
             {
                 cancellation.ThrowIfCancellationRequested();
-                if (ReturnSave is not { } save)
+                if (!Slots.TryGetValue(slot, out SavedGame? save))
                 {
                     // The real game shows its load error box and the load never starts.
-                    throw new ReturnLoadException("Fake: slot 99 is empty");
+                    throw new ReturnLoadException($"Fake: slot {slot} is empty");
                 }
                 Marker = save.Marker;
                 CurrentMission = save.Mission;
@@ -102,7 +105,7 @@ public sealed class FakeReplayGame : IReplayGame
                 if (Marker != returnMarker)
                 {
                     throw new InvalidOperationException(
-                        $"Fake: slot 99 holds marker {Log.Short(save.Marker)}, not {Log.Short(returnMarker)}. "
+                        $"Fake: slot {slot} holds marker {Log.Short(save.Marker)}, not {Log.Short(returnMarker)}. "
                             + "The real wait would never finish."
                     );
                 }
