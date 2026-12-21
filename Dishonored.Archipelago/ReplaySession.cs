@@ -15,20 +15,39 @@ public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPosit
             return false;
         }
 
-        ReplayRecord replayRecord = NewReplayRecord(mission);
-        if (!TryAddReplayRecord(replayRecord))
+        ReplayRecord missionSelectedRecord = NewReplayRecord(mission);
+        if (!TryAddReplayRecord(missionSelectedRecord))
         {
             return false;
         }
-        if (!TryCopyHistoryToReturn(currentMarker, replayRecord))
+        if (!TryCopyHistoryToReturn(currentMarker, missionSelectedRecord))
         {
             return false;
         }
-        if (!await TrySetReturnMarkerAsync(currentMarker, replayRecord))
+        if (!await TrySetReturnMarkerAsync(currentMarker, missionSelectedRecord))
         {
             return false;
         }
-        if (!await TryCreateReturnSaveAsync(replayRecord))
+        if (!await TryCreateReturnSaveAsync(missionSelectedRecord))
+        {
+            return false;
+        }
+
+        Guid replayMarker = Guid.NewGuid();
+        ReplayRecord missionInProgressRecord = missionSelectedRecord with
+        {
+            CurrentPhase = ReplayPhase.MissionInProgress,
+            ReplayMarkers = [replayMarker],
+        };
+        if (!TryMarkMissionInProgress(missionInProgressRecord))
+        {
+            return false;
+        }
+        if (!TryCopyHistoryToReplay(missionInProgressRecord))
+        {
+            return false;
+        }
+        if (!await TrySetReplayMarkerAsync(missionInProgressRecord))
         {
             return false;
         }
@@ -123,6 +142,51 @@ public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPosit
         catch (Exception ex) when (ex is BridgeException or ReturnSaveException)
         {
             LogCouldNotStart(Log.Warning, replayRecord.Mission, $"Unable to create return save: {ex.Message}");
+            MarkReplayAsAbandoned(replayRecord);
+            return false;
+        }
+    }
+
+    private bool TryMarkMissionInProgress(ReplayRecord replayRecord)
+    {
+        try
+        {
+            journal.UpdateReplayRecord(replayRecord);
+            return true;
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        {
+            LogCouldNotStart(Log.Warning, replayRecord.Mission, $"Unable to write replay record to disk: {ex.Message}");
+            MarkReplayAsAbandoned(replayRecord);
+            return false;
+        }
+    }
+
+    private bool TryCopyHistoryToReplay(ReplayRecord replayRecord)
+    {
+        try
+        {
+            positions.CopyBranch(replayRecord.ReturnMarker, replayRecord.ReplayMarkers.Last());
+            return true;
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        {
+            LogCouldNotStart(Log.Warning, replayRecord.Mission, $"Unable to write item history to disk: {ex.Message}");
+            MarkReplayAsAbandoned(replayRecord);
+            return false;
+        }
+    }
+
+    private async Task<bool> TrySetReplayMarkerAsync(ReplayRecord replayRecord)
+    {
+        try
+        {
+            await game.UpdateMarkerGuidAsync(replayRecord.ReturnMarker, replayRecord.ReplayMarkers.Last());
+            return true;
+        }
+        catch (BridgeException ex)
+        {
+            LogCouldNotStart(Log.Warning, replayRecord.Mission, $"Unable to update save marker GUID: {ex.Message}");
             MarkReplayAsAbandoned(replayRecord);
             return false;
         }

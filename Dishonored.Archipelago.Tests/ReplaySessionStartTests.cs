@@ -217,26 +217,146 @@ public sealed class ReplaySessionStartTests : IDisposable
         Assert.Equal(ReplayPhase.MissionSelected, RecordOnDisk().CurrentPhase);
     }
 
-    // Past row 2c: the return save exists, holds the Return marker, and the record is not abandoned.
+    // Row 3: the journal cannot be written, so neither the history nor the game hears of a Replay marker. The abandon
+    // write fails too (the same file is held), so the record stays MissionSelected for recovery.
     [Fact]
-    public async Task The_return_save_holds_the_return_marker()
+    public async Task A_failed_in_progress_write_leaves_the_game_on_the_return_marker()
+    {
+        StandAtBedWithOneItem();
+        FileStream? held = null;
+        _game.BeforeCall = member =>
+        {
+            if (member == nameof(IReplayGame.CreateReturnSaveAsync))
+            {
+                held = HoldOpen(_files.JournalPath);
+            }
+        };
+
+        bool started;
+        try
+        {
+            started = await _session.StartReplayAsync(Mission.Bridge);
+        }
+        finally
+        {
+            held?.Dispose();
+        }
+
+        Assert.False(started);
+        ReplayRecord record = RecordOnDisk();
+        Assert.Equal(ReplayPhase.MissionSelected, record.CurrentPhase);
+        Assert.Empty(record.ReplayMarkers);
+        Assert.Equal(record.ReturnMarker, _game.Marker);
+        Assert.Equal(1, _game.CallCount(nameof(IReplayGame.UpdateMarkerGuidAsync)));
+    }
+
+    // Row 4a: the history cannot be written. The journal already names the Replay marker, so the record is marked
+    // Abandoned with it, and the game stays on Return.
+    [Fact]
+    public async Task A_failed_replay_history_write_marks_the_record_abandoned()
+    {
+        StandAtBedWithOneItem();
+        FileStream? held = null;
+        _game.BeforeCall = member =>
+        {
+            if (member == nameof(IReplayGame.CreateReturnSaveAsync))
+            {
+                held = HoldOpen(_files.HistoryPath);
+            }
+        };
+
+        bool started;
+        try
+        {
+            started = await _session.StartReplayAsync(Mission.Bridge);
+        }
+        finally
+        {
+            held?.Dispose();
+        }
+
+        Assert.False(started);
+        ReplayRecord record = RecordOnDisk();
+        Assert.Equal(ReplayPhase.Abandoned, record.CurrentPhase);
+        Guid replayMarker = Assert.Single(record.ReplayMarkers);
+        Assert.False(_files.LoadHistory().Knows(replayMarker));
+        Assert.Equal(record.ReturnMarker, _game.Marker);
+        Assert.Equal(1, _game.CallCount(nameof(IReplayGame.UpdateMarkerGuidAsync)));
+    }
+
+    // Row 4b: the game did not answer the second marker update. The record is marked Abandoned.
+    [Fact]
+    public async Task A_failed_replay_marker_update_marks_the_record_abandoned()
+    {
+        StandAtBedWithOneItem();
+        _game.BeforeCall = member =>
+        {
+            // Queued after the first update (2b) has gone through, so only the second one (4b) fails.
+            if (member == nameof(IReplayGame.CreateReturnSaveAsync))
+            {
+                _game.FailNext(nameof(IReplayGame.UpdateMarkerGuidAsync), new BridgeException("no answer"));
+            }
+        };
+
+        bool started = await _session.StartReplayAsync(Mission.Bridge);
+
+        Assert.False(started);
+        ReplayRecord record = RecordOnDisk();
+        Assert.Equal(ReplayPhase.Abandoned, record.CurrentPhase);
+        Assert.Single(record.ReplayMarkers);
+        Assert.Equal(record.ReturnMarker, _game.Marker);
+        Assert.DoesNotContain(nameof(IReplayGame.StartMissionAsync), _game.Calls);
+    }
+
+    // Row 4b: the item worker branched the Return marker before the swap to Replay, so the compare-and-swap refuses.
+    [Fact]
+    public async Task A_marker_changed_before_the_replay_update_marks_the_record_abandoned()
+    {
+        StandAtBedWithOneItem();
+        Guid? workerMarker = null;
+        _game.BeforeCall = member =>
+        {
+            // The call is listed before this hook runs, so a count of 2 is the second update (4b).
+            if (member == nameof(IReplayGame.UpdateMarkerGuidAsync) && _game.CallCount(member) == 2)
+            {
+                workerMarker = _positions.Branch(_game.Marker, 2);
+                _game.Marker = workerMarker;
+            }
+        };
+
+        bool started = await _session.StartReplayAsync(Mission.Bridge);
+
+        Assert.False(started);
+        Assert.Equal(ReplayPhase.Abandoned, RecordOnDisk().CurrentPhase);
+        Assert.Equal(workerMarker, _game.Marker);
+        Assert.DoesNotContain(nameof(IReplayGame.StartMissionAsync), _game.Calls);
+    }
+
+    // Past row 4b: the return save holds Return, while the journal, the history and the game all agree on one Replay
+    // marker whose items are a copy of Return's.
+    [Fact]
+    public async Task A_successful_start_moves_the_game_to_the_replay_marker()
     {
         StandAtBedWithOneItem();
 
         await _session.StartReplayAsync(Mission.Bridge);
 
         ReplayRecord record = RecordOnDisk();
-        Assert.NotEqual(ReplayPhase.Abandoned, record.CurrentPhase);
-        Assert.Equal(record.ReturnMarker, _game.Marker);
-        Assert.True(_files.LoadHistory().Knows(record.ReturnMarker));
+        Assert.Equal(ReplayPhase.MissionInProgress, record.CurrentPhase);
+        Guid replayMarker = Assert.Single(record.ReplayMarkers);
         Assert.Equal(record.ReturnMarker, _game.Slots[record.ReturnSlot].Marker);
+        Assert.Equal(replayMarker, _game.Marker);
+        GrantedPositions history = _files.LoadHistory();
+        Assert.True(history.MarkerContains(record.ReturnMarker, 1));
+        Assert.True(history.MarkerContains(replayMarker, 1));
         Assert.Equal(
             [
                 nameof(IReplayGame.ReadMarkerAsync),
                 nameof(IReplayGame.UpdateMarkerGuidAsync),
                 nameof(IReplayGame.CreateReturnSaveAsync),
+                nameof(IReplayGame.UpdateMarkerGuidAsync),
             ],
-            _game.Calls.Take(3)
+            _game.Calls.Take(4)
         );
     }
 
