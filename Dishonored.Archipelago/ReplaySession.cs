@@ -3,6 +3,12 @@ using Dishonored.Modding.Bridge;
 
 namespace Dishonored.Archipelago;
 
+/// <summary>
+/// The game failed to reload the return save after a failed mission start.
+/// Catch it only to show the player its message, then stop; the record is left for recovery.
+/// </summary>
+public sealed class ReplayStrandedException(string message, Exception inner) : Exception(message, inner);
+
 public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPositions positions)
 {
     private const int ReturnSaveSlot = 99;
@@ -51,6 +57,11 @@ public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPosit
         {
             return false;
         }
+        if (!await TryStartMissionAsync(missionInProgressRecord))
+        {
+            return false;
+        }
+
         return false; // TODO
     }
 
@@ -192,6 +203,22 @@ public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPosit
         }
     }
 
+    private async Task<bool> TryStartMissionAsync(ReplayRecord replayRecord)
+    {
+        try
+        {
+            await game.StartMissionAsync(replayRecord.Mission);
+            return true;
+        }
+        catch (BridgeException ex)
+        {
+            LogCouldNotStart(Log.Warning, replayRecord.Mission, $"Failed to start mission: {ex.Message}");
+            await LoadReturnSaveAsync(replayRecord);
+            MarkReplayAsAbandoned(replayRecord);
+            return false;
+        }
+    }
+
     private static void LogCouldNotStart(Action<string> logger, Mission mission, string reason)
     {
         logger($"Replay Session: Could not start replay of {mission}; {reason}");
@@ -208,6 +235,21 @@ public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPosit
         {
             Log.Warning(
                 $"Unable to write replay record to disk during abandonment; Mission: {replayRecord.Mission}; ID: {Log.Short(replayRecord.Id)}; Error: {ex.Message}; Record will be marked abandoned later"
+            );
+        }
+    }
+
+    private async Task LoadReturnSaveAsync(ReplayRecord replayRecord)
+    {
+        try
+        {
+            await game.LoadReturnSaveAsync(replayRecord.ReturnMarker, replayRecord.ReturnSlot);
+        }
+        catch (Exception ex) when (ex is ReturnLoadException or BridgeException)
+        {
+            throw new ReplayStrandedException(
+                "Failed to return to the Hound Pits after a failed replay start. Please relaunch the game from the client, and load the latest save",
+                ex
             );
         }
     }

@@ -332,10 +332,96 @@ public sealed class ReplaySessionStartTests : IDisposable
         Assert.DoesNotContain(nameof(IReplayGame.StartMissionAsync), _game.Calls);
     }
 
-    // Past row 4b: the return save holds Return, while the journal, the history and the game all agree on one Replay
-    // marker whose items are a copy of Return's.
+    // Row 5: the mission did not load. The return save is loaded first, and only then is the record marked Abandoned.
     [Fact]
-    public async Task A_successful_start_moves_the_game_to_the_replay_marker()
+    public async Task A_failed_mission_start_returns_to_the_bed_before_marking_the_record_abandoned()
+    {
+        StandAtBedWithOneItem();
+        _game.FailNext(nameof(IReplayGame.StartMissionAsync), new BridgeException("no answer"));
+        ReplayPhase? phaseDuringLoad = null;
+        _game.BeforeCall = member =>
+        {
+            if (member == nameof(IReplayGame.LoadReturnSaveAsync))
+            {
+                phaseDuringLoad = RecordOnDisk().CurrentPhase;
+            }
+        };
+
+        bool started = await _session.StartReplayAsync(Mission.Bridge);
+
+        Assert.False(started);
+        Assert.Equal(ReplayPhase.MissionInProgress, phaseDuringLoad);
+        ReplayRecord record = RecordOnDisk();
+        Assert.Equal(ReplayPhase.Abandoned, record.CurrentPhase);
+        Assert.Equal(record.ReturnMarker, _game.Marker);
+        Assert.Null(_game.CurrentMission);
+    }
+
+    // Row 5: the mission start timed out, but the load had begun and the player ended up in the mission anyway. Loading
+    // the return save regardless brings them back.
+    [Fact]
+    public async Task A_mission_start_that_timed_out_but_loaded_still_returns_to_the_bed()
+    {
+        StandAtBedWithOneItem();
+        _game.BeforeCall = member =>
+        {
+            if (member == nameof(IReplayGame.StartMissionAsync))
+            {
+                _game.CurrentMission = Mission.Bridge;
+                _game.FailNext(member, new BridgeException("timed out"));
+            }
+        };
+
+        bool started = await _session.StartReplayAsync(Mission.Bridge);
+
+        Assert.False(started);
+        ReplayRecord record = RecordOnDisk();
+        Assert.Equal(ReplayPhase.Abandoned, record.CurrentPhase);
+        Assert.Equal(record.ReturnMarker, _game.Marker);
+        Assert.Null(_game.CurrentMission);
+    }
+
+    // Row 5, both loads fail: the player is somewhere unknown. The session throws for the player to be told, keeps the
+    // cause, and leaves the record MissionInProgress for recovery.
+    [Fact]
+    public async Task A_failed_return_load_after_a_failed_mission_start_strands_the_replay()
+    {
+        StandAtBedWithOneItem();
+        ReturnLoadException loadFailure = new("did not start");
+        _game.FailNext(nameof(IReplayGame.StartMissionAsync), new BridgeException("no answer"));
+        _game.FailNext(nameof(IReplayGame.LoadReturnSaveAsync), loadFailure);
+
+        ReplayStrandedException stranded = await Assert.ThrowsAsync<ReplayStrandedException>(() =>
+            _session.StartReplayAsync(Mission.Bridge)
+        );
+
+        Assert.Same(loadFailure, stranded.InnerException);
+        ReplayRecord record = RecordOnDisk();
+        Assert.Equal(ReplayPhase.MissionInProgress, record.CurrentPhase);
+        Assert.Equal(Assert.Single(record.ReplayMarkers), _game.Marker);
+    }
+
+    // Row 5 with a bridge that stopped answering during the return load: stranded the same way.
+    [Fact]
+    public async Task A_return_load_the_bridge_did_not_answer_strands_the_replay()
+    {
+        StandAtBedWithOneItem();
+        BridgeException loadFailure = new("no answer");
+        _game.FailNext(nameof(IReplayGame.StartMissionAsync), new BridgeException("no answer"));
+        _game.FailNext(nameof(IReplayGame.LoadReturnSaveAsync), loadFailure);
+
+        ReplayStrandedException stranded = await Assert.ThrowsAsync<ReplayStrandedException>(() =>
+            _session.StartReplayAsync(Mission.Bridge)
+        );
+
+        Assert.Same(loadFailure, stranded.InnerException);
+        Assert.Equal(ReplayPhase.MissionInProgress, RecordOnDisk().CurrentPhase);
+    }
+
+    // Past row 5: the return save holds Return, while the journal, the history and the game all agree on one Replay
+    // marker whose items are a copy of Return's, and the mission is in play.
+    [Fact]
+    public async Task A_successful_start_puts_the_player_in_the_mission_on_the_replay_marker()
     {
         StandAtBedWithOneItem();
 
@@ -346,6 +432,7 @@ public sealed class ReplaySessionStartTests : IDisposable
         Guid replayMarker = Assert.Single(record.ReplayMarkers);
         Assert.Equal(record.ReturnMarker, _game.Slots[record.ReturnSlot].Marker);
         Assert.Equal(replayMarker, _game.Marker);
+        Assert.Equal(Mission.Bridge, _game.CurrentMission);
         GrantedPositions history = _files.LoadHistory();
         Assert.True(history.MarkerContains(record.ReturnMarker, 1));
         Assert.True(history.MarkerContains(replayMarker, 1));
@@ -355,8 +442,9 @@ public sealed class ReplaySessionStartTests : IDisposable
                 nameof(IReplayGame.UpdateMarkerGuidAsync),
                 nameof(IReplayGame.CreateReturnSaveAsync),
                 nameof(IReplayGame.UpdateMarkerGuidAsync),
+                nameof(IReplayGame.StartMissionAsync),
             ],
-            _game.Calls.Take(4)
+            _game.Calls.Take(5)
         );
     }
 
