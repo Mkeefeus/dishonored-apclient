@@ -1,4 +1,5 @@
 using Dishonored.Modding;
+using Newtonsoft.Json.Linq;
 
 namespace Dishonored.Archipelago.Tests;
 
@@ -53,9 +54,26 @@ internal sealed class TestFiles : IDisposable
             "Dishonored.Archipelago"
         );
 
+    /// <summary>
+    /// Opens a file's temporary twin so nothing else can write it, which makes the next save of that file fail with an
+    /// <see cref="IOException"/>. Dispose the stream to let saves through again.
+    /// </summary>
+    public static FileStream HoldOpen(string path)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        return new FileStream(path + ".tmp", FileMode.Create, FileAccess.Write, FileShare.None);
+    }
+
     public ReplayJournal LoadJournal() => ReplayJournal.Load(Seed, Slot);
 
     public GrantedPositions LoadHistory() => GrantedPositions.Load(Seed, Slot);
+
+    /// <summary>The markers in the item history file, read back from disk and sorted, so a test can list what it expects.</summary>
+    public List<Guid> HistoryMarkersOnDisk()
+    {
+        JObject history = JObject.Parse(File.ReadAllText(HistoryPath));
+        return [.. ((JObject)history["markers"]!).Properties().Select(marker => Guid.Parse(marker.Name)).Order()];
+    }
 
     public void Dispose()
     {

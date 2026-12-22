@@ -67,6 +67,32 @@ public sealed class ReplayJournalTests : IDisposable
         Assert.Null(loaded.GetRecordFromMarker(Guid.NewGuid()));
     }
 
+    // Each replay adds a record, so the journal soon holds several. Markers and updates must stay with their own record.
+    [Fact]
+    public void Several_records_are_kept_apart()
+    {
+        ReplayJournal journal = _files.LoadJournal();
+        ReplayRecord first = InProgress();
+        Guid secondReturn = Guid.NewGuid();
+        Guid secondReplay = Guid.NewGuid();
+        ReplayRecord second = InProgress() with
+        {
+            ReturnMarker = secondReturn,
+            ReplayMarkers = [secondReplay],
+            EndingMarker = null,
+        };
+        journal.AddReplayRecord(first);
+        journal.AddReplayRecord(second);
+
+        journal.UpdateReplayRecord(second with { CurrentPhase = ReplayPhase.Abandoned });
+
+        ReplayJournal loaded = _files.LoadJournal();
+        Assert.Equal(first.Id, loaded.GetRecordFromMarker(_replay1)?.Record.Id);
+        Assert.Equal(ReplayPhase.MissionInProgress, loaded.GetRecordFromMarker(_return)?.Record.CurrentPhase);
+        Assert.Equal(second.Id, loaded.GetRecordFromMarker(secondReplay)?.Record.Id);
+        Assert.Equal(ReplayPhase.Abandoned, loaded.GetRecordFromMarker(secondReturn)?.Record.CurrentPhase);
+    }
+
     [Fact]
     public void An_update_replaces_the_record_on_disk()
     {
@@ -113,8 +139,7 @@ public sealed class ReplayJournalTests : IDisposable
         string before = File.ReadAllText(_files.JournalPath);
         Guid other = Guid.NewGuid();
 
-        // Holding the temporary file open makes Save fail.
-        using (new FileStream(_files.JournalPath + ".tmp", FileMode.Create, FileAccess.Write, FileShare.None))
+        using (TestFiles.HoldOpen(_files.JournalPath))
         {
             Assert.ThrowsAny<IOException>(() =>
                 journal.AddReplayRecord(
@@ -136,7 +161,18 @@ public sealed class ReplayJournalTests : IDisposable
         Assert.Equal(before, File.ReadAllText(_files.JournalPath));
     }
 
+    // A damaged file must throw: starting over would forget replays that recovery still has to finish.
+    [Fact]
+    public void An_empty_file_is_rejected()
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(_files.JournalPath)!);
+        File.WriteAllText(_files.JournalPath, "");
+
+        Assert.Throws<InvalidDataException>(() => _files.LoadJournal());
+    }
+
     [Theory]
+    [InlineData("records")]
     [InlineData("Id")]
     [InlineData("Mission")]
     [InlineData("CurrentPhase")]

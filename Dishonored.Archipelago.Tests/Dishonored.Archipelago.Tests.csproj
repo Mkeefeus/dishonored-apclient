@@ -21,4 +21,12 @@
   <ItemGroup>
     <ProjectReference Include="..\Dishonored.Archipelago\Dishonored.Archipelago.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None
+      Include="..\contract\slot_data.schema.json"
+      Link="slot_data.schema.json"
+      CopyToOutputDirectory="PreserveNewest"
+    />
+  </ItemGroup>
 </Project>

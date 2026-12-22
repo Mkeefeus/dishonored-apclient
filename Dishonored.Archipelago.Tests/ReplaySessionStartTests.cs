@@ -12,6 +12,8 @@ namespace Dishonored.Archipelago.Tests;
 /// </summary>
 public sealed class ReplaySessionStartTests : IDisposable
 {
+    private const int ReturnSlot = 99;
+
     private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(1);
 
     private readonly TestFiles _files = new();
@@ -59,44 +61,41 @@ public sealed class ReplaySessionStartTests : IDisposable
         Assert.Equal([nameof(IReplayGame.ReadMarkerAsync)], _game.Calls);
     }
 
+    // Row 1: the journal cannot be written, so nothing else may hear of a Return marker: the item history keeps only the
+    // hub marker and the game is not asked to change.
     [Fact]
-    public async Task A_failed_journal_write_stops_with_the_game_untouched()
+    public async Task A_failed_journal_write_stops_with_the_history_and_game_untouched()
     {
         Guid hubMarker = StandAtBedWithOneItem();
 
-        // Holding the journal's temporary file open makes its save fail.
-        Directory.CreateDirectory(Path.GetDirectoryName(_files.JournalPath)!);
         bool started;
-        using (new FileStream(_files.JournalPath + ".tmp", FileMode.Create, FileAccess.Write, FileShare.None))
+        using (TestFiles.HoldOpen(_files.JournalPath))
         {
             started = await _session.StartReplayAsync(Mission.Bridge);
         }
 
         Assert.False(started);
         Assert.False(File.Exists(_files.JournalPath));
+        Assert.Equal([hubMarker], _files.HistoryMarkersOnDisk());
         Assert.Equal(hubMarker, _game.Marker);
         Assert.Equal([nameof(IReplayGame.ReadMarkerAsync)], _game.Calls);
     }
 
+    // A save with no marker has no items. Another save's item is in the history, so copying the wrong branch would show.
     [Fact]
-    public async Task A_known_marker_gets_a_record_written()
+    public async Task No_marker_counts_as_a_save_with_no_items()
     {
-        StandAtBedWithOneItem();
-
-        await _session.StartReplayAsync(Mission.Bridge);
-
-        Assert.True(File.Exists(_files.JournalPath));
-        Assert.Contains("\"Bridge\"", File.ReadAllText(_files.JournalPath));
-    }
-
-    [Fact]
-    public async Task No_marker_counts_as_a_save_with_no_items_and_gets_a_record_written()
-    {
+        _positions.Branch(null, 1);
         _game.Marker = null;
 
-        await _session.StartReplayAsync(Mission.Bridge);
+        bool started = await _session.StartReplayAsync(Mission.Bridge);
 
-        Assert.True(File.Exists(_files.JournalPath));
+        Assert.True(started);
+        ReplayRecord record = RecordOnDisk();
+        GrantedPositions history = _files.LoadHistory();
+        Assert.False(history.MarkerContains(record.ReturnMarker, 1));
+        Assert.False(history.MarkerContains(Assert.Single(record.ReplayMarkers), 1));
+        Assert.Equal(record.ReturnMarker, _game.Slots[ReturnSlot].Marker);
     }
 
     // Row 2a: the item history cannot be written, so the game must not be told about the return marker.
@@ -106,7 +105,7 @@ public sealed class ReplaySessionStartTests : IDisposable
         Guid hubMarker = StandAtBedWithOneItem();
 
         bool started;
-        using (HoldOpen(_files.HistoryPath))
+        using (TestFiles.HoldOpen(_files.HistoryPath))
         {
             started = await _session.StartReplayAsync(Mission.Bridge);
         }
@@ -205,7 +204,7 @@ public sealed class ReplaySessionStartTests : IDisposable
         {
             if (member == nameof(IReplayGame.CreateReturnSaveAsync))
             {
-                held = HoldOpen(_files.JournalPath);
+                held = TestFiles.HoldOpen(_files.JournalPath);
             }
         };
 
@@ -228,13 +227,13 @@ public sealed class ReplaySessionStartTests : IDisposable
     [Fact]
     public async Task A_failed_in_progress_write_leaves_the_game_on_the_return_marker()
     {
-        StandAtBedWithOneItem();
+        Guid hubMarker = StandAtBedWithOneItem();
         FileStream? held = null;
         _game.BeforeCall = member =>
         {
             if (member == nameof(IReplayGame.CreateReturnSaveAsync))
             {
-                held = HoldOpen(_files.JournalPath);
+                held = TestFiles.HoldOpen(_files.JournalPath);
             }
         };
 
@@ -252,6 +251,7 @@ public sealed class ReplaySessionStartTests : IDisposable
         ReplayRecord record = RecordOnDisk();
         Assert.Equal(ReplayPhase.MissionSelected, record.CurrentPhase);
         Assert.Empty(record.ReplayMarkers);
+        Assert.Equal(new[] { hubMarker, record.ReturnMarker }.Order(), _files.HistoryMarkersOnDisk());
         Assert.Equal(record.ReturnMarker, _game.Marker);
         Assert.Equal(1, _game.CallCount(nameof(IReplayGame.UpdateMarkerGuidAsync)));
     }
@@ -267,7 +267,7 @@ public sealed class ReplaySessionStartTests : IDisposable
         {
             if (member == nameof(IReplayGame.CreateReturnSaveAsync))
             {
-                held = HoldOpen(_files.HistoryPath);
+                held = TestFiles.HoldOpen(_files.HistoryPath);
             }
         };
 
@@ -387,6 +387,39 @@ public sealed class ReplaySessionStartTests : IDisposable
         Assert.Null(_game.CurrentMission);
     }
 
+    // Row 5 with a failing cleanup: the player is back at the bed but the record cannot be marked Abandoned. The start
+    // still ends with false, not a throw; recovery finds Return with MissionInProgress and abandons the replay then.
+    [Fact]
+    public async Task A_failed_abandon_write_after_returning_to_the_bed_still_returns_false()
+    {
+        StandAtBedWithOneItem();
+        _game.FailNext(nameof(IReplayGame.StartMissionAsync), new BridgeException("no answer"));
+        FileStream? held = null;
+        _game.BeforeCall = member =>
+        {
+            if (member == nameof(IReplayGame.LoadReturnSaveAsync))
+            {
+                held = TestFiles.HoldOpen(_files.JournalPath);
+            }
+        };
+
+        bool started;
+        try
+        {
+            started = await _session.StartReplayAsync(Mission.Bridge);
+        }
+        finally
+        {
+            held?.Dispose();
+        }
+
+        Assert.False(started);
+        ReplayRecord record = RecordOnDisk();
+        Assert.Equal(ReplayPhase.MissionInProgress, record.CurrentPhase);
+        Assert.Equal(record.ReturnMarker, _game.Marker);
+        Assert.Null(_game.CurrentMission);
+    }
+
     // Row 5, both loads fail: the player is somewhere unknown. The session throws for the player to be told, keeps the
     // cause, and leaves the record MissionInProgress for recovery.
     [Fact]
@@ -485,7 +518,7 @@ public sealed class ReplaySessionStartTests : IDisposable
         {
             if (member == nameof(IReplayGame.ReadPlayerSnapshotAsync))
             {
-                held = HoldOpen(_files.JournalPath);
+                held = TestFiles.HoldOpen(_files.JournalPath);
             }
         };
 
@@ -519,9 +552,11 @@ public sealed class ReplaySessionStartTests : IDisposable
 
         Assert.True(started);
         ReplayRecord record = RecordOnDisk();
+        Assert.Equal(Mission.Bridge, record.Mission);
         Assert.Equal(ReplayPhase.MissionInProgress, record.CurrentPhase);
         Guid replayMarker = Assert.Single(record.ReplayMarkers);
-        Assert.Equal(record.ReturnMarker, _game.Slots[record.ReturnSlot].Marker);
+        Assert.Equal(ReturnSlot, record.ReturnSlot);
+        Assert.Equal(record.ReturnMarker, _game.Slots[ReturnSlot].Marker);
         Assert.Equal(replayMarker, _game.Marker);
         Assert.Equal(Mission.Bridge, _game.CurrentMission);
         Assert.True(TestData.Same(_game.Player, record.StartingSnapshot!));
@@ -541,13 +576,29 @@ public sealed class ReplaySessionStartTests : IDisposable
         );
     }
 
-    // A start begun under _context runs straight through to its first wait on the clock (the fake game answers at once).
-    // Moving the clock queues the session's continuation on _context; running it here, on the test's thread, lets the
-    // session reach its next wait or finish before the test checks anything.
-    private void Advance(TimeSpan by)
+    // A new start after a failed one, from the same session: the player is back on the first replay's Return marker,
+    // which the history knows. The new replay gets its own record and markers and takes over slot 99, and the first
+    // record stays Abandoned.
+    [Fact]
+    public async Task A_start_after_an_abandoned_replay_gets_its_own_record_and_markers()
     {
-        _clock.Advance(by);
-        _context.RunPending();
+        StandAtBedWithOneItem();
+        _game.FailNext(nameof(IReplayGame.StartMissionAsync), new BridgeException("no answer"));
+        Assert.False(await _session.StartReplayAsync(Mission.Bridge));
+        ReplayRecord first = RecordOnDisk();
+
+        bool started = await _session.StartReplayAsync(Mission.Boyle);
+
+        Assert.True(started);
+        List<ReplayRecord> records = RecordsOnDisk();
+        Assert.Equal(2, records.Count);
+        Assert.Equal(ReplayPhase.Abandoned, records.Single(r => r.Id == first.Id).CurrentPhase);
+        ReplayRecord second = records.Single(r => r.Id != first.Id);
+        Assert.Equal(Mission.Boyle, second.Mission);
+        Assert.NotEqual(first.ReturnMarker, second.ReturnMarker);
+        Assert.Equal(second.ReturnMarker, _game.Slots[ReturnSlot].Marker);
+        Assert.Equal(Assert.Single(second.ReplayMarkers), _game.Marker);
+        Assert.True(_files.LoadHistory().MarkerContains(second.ReturnMarker, 1));
     }
 
     // Puts the game on a marker the item history knows, as a save that has received one item.
@@ -558,17 +609,21 @@ public sealed class ReplaySessionStartTests : IDisposable
         return hubMarker;
     }
 
-    // Holding a file's temporary twin open makes the next save of that file fail with an IOException.
-    private static FileStream HoldOpen(string path)
-    {
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        return new FileStream(path + ".tmp", FileMode.Create, FileAccess.Write, FileShare.None);
-    }
-
     // The one record in the journal file, read back from disk rather than from the session's journal in memory.
-    private ReplayRecord RecordOnDisk()
+    private ReplayRecord RecordOnDisk() => RecordsOnDisk().Single();
+
+    private List<ReplayRecord> RecordsOnDisk()
     {
         JObject journal = JObject.Parse(File.ReadAllText(_files.JournalPath));
-        return journal["records"]!.Single().ToObject<ReplayRecord>()!;
+        return [.. journal["records"]!.Select(record => record.ToObject<ReplayRecord>()!)];
+    }
+
+    // A start begun under _context runs straight through to its first wait on the clock (the fake game answers at once).
+    // Moving the clock queues the session's continuation on _context; running it here, on the test's thread, lets the
+    // session reach its next wait or finish before the test checks anything.
+    private void Advance(TimeSpan by)
+    {
+        _clock.Advance(by);
+        _context.RunPending();
     }
 }

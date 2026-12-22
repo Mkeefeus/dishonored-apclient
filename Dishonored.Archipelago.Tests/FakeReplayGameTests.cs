@@ -64,6 +64,28 @@ public sealed class FakeReplayGameTests
         await Assert.ThrowsAsync<ReturnLoadException>(() => _game.LoadReturnSaveAsync(Guid.NewGuid(), Slot));
     }
 
+    // The real wait for the return marker would never finish, so the fake throws rather than let the test hang.
+    [Fact]
+    public async Task Loading_a_save_with_another_marker_throws_instead_of_waiting_forever()
+    {
+        Guid a = Guid.NewGuid();
+        _game.Marker = a;
+        await _game.CreateReturnSaveAsync(a, Slot);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => _game.LoadReturnSaveAsync(Guid.NewGuid(), Slot));
+    }
+
+    [Fact]
+    public async Task Waiting_for_the_end_works_only_in_that_mission()
+    {
+        await Assert.ThrowsAsync<InvalidOperationException>(() => _game.WaitForMissionEndAsync(Mission.Bridge));
+
+        await _game.StartMissionAsync(Mission.Bridge);
+
+        await _game.WaitForMissionEndAsync(Mission.Bridge);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => _game.WaitForMissionEndAsync(Mission.Boyle));
+    }
+
     [Fact]
     public async Task A_queued_failure_fails_one_call_and_does_nothing()
     {
@@ -75,6 +97,32 @@ public sealed class FakeReplayGameTests
         await _game.StartMissionAsync(Mission.Bridge);
         Assert.Equal(Mission.Bridge, _game.CurrentMission);
         Assert.Equal(2, _game.CallCount(nameof(IReplayGame.StartMissionAsync)));
+    }
+
+    [Fact]
+    public async Task Queued_failures_are_used_in_order()
+    {
+        BridgeException first = new("first");
+        BridgeException second = new("second");
+        _game.FailNext(nameof(IReplayGame.ReadPlayerSnapshotAsync), first);
+        _game.FailNext(nameof(IReplayGame.ReadPlayerSnapshotAsync), second);
+
+        Assert.Same(first, await Assert.ThrowsAsync<BridgeException>(() => _game.ReadPlayerSnapshotAsync()));
+        Assert.Same(second, await Assert.ThrowsAsync<BridgeException>(() => _game.ReadPlayerSnapshotAsync()));
+        await _game.ReadPlayerSnapshotAsync();
+    }
+
+    // Like a real async method, the call returns a faulted task instead of throwing. Assert.ThrowsAsync accepts either,
+    // so only a check on the task itself shows the difference.
+    [Fact]
+    public void A_failure_comes_back_in_the_task()
+    {
+        _game.FailNext(nameof(IReplayGame.ReadMarkerAsync), new BridgeException("no answer"));
+
+        Task<Guid?> read = _game.ReadMarkerAsync();
+
+        Assert.True(read.IsFaulted);
+        Assert.IsType<BridgeException>(read.Exception!.InnerException);
     }
 
     [Fact]
