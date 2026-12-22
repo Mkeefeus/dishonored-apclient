@@ -3,15 +3,21 @@ using Newtonsoft.Json.Linq;
 
 namespace Dishonored.Archipelago;
 
-public sealed class GrantConverter : JsonConverter<Grant>
+/// <summary>Reads a <see cref="Grant"/> as the subclass its "call" names.</summary>
+/// <remarks>
+/// It claims <see cref="Grant"/> only, not its subclasses, so it can read a subclass with the same serializer without
+/// calling itself. That also makes it safe to add to a serializer's converters instead of the property.
+/// </remarks>
+public sealed class GrantConverter : JsonConverter
 {
     public override bool CanWrite => false;
 
-    public override Grant? ReadJson(
+    public override bool CanConvert(Type objectType) => objectType == typeof(Grant);
+
+    public override object? ReadJson(
         JsonReader reader,
         Type objectType,
-        Grant? existingValue,
-        bool hasExistingValue,
+        object? existingValue,
         JsonSerializer serializer
     )
     {
@@ -34,7 +40,7 @@ public sealed class GrantConverter : JsonConverter<Grant>
         return converted;
     }
 
-    public override void WriteJson(JsonWriter writer, Grant? value, JsonSerializer serializer)
+    public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer)
     {
         throw new NotSupportedException("GrantConverter does not support JSON writes");
     }

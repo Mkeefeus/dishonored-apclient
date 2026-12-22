@@ -71,7 +71,30 @@ public enum MarkerRole
 
 public record ReplayMarkerMatch(ReplayRecord Record, MarkerRole Role);
 
-public class ReplayJournal
+/// <summary>
+/// The replay records, kept on disk. The session talks to this interface, so offline checks can make one write fail while
+/// the others go through.
+/// </summary>
+public interface IReplayJournal
+{
+    /// <summary>Adds a record and writes the file.</summary>
+    /// <exception cref="ArgumentException">A record with this ID is already in the journal.</exception>
+    /// <exception cref="IOException">The file could not be written. The record is not added.</exception>
+    /// <exception cref="UnauthorizedAccessException">The file could not be written. The record is not added.</exception>
+    void AddReplayRecord(ReplayRecord record);
+
+    /// <summary>Replaces the record with the same ID and writes the file.</summary>
+    /// <exception cref="ArgumentException">No record has this ID.</exception>
+    /// <exception cref="IOException">The file could not be written. The old record is kept.</exception>
+    /// <exception cref="UnauthorizedAccessException">The file could not be written. The old record is kept.</exception>
+    void UpdateReplayRecord(ReplayRecord record);
+
+    /// <summary>Finds the replay a marker belongs to, and which of its markers it is.</summary>
+    /// <returns>The record and the marker's role, or null if no replay has this marker.</returns>
+    ReplayMarkerMatch? GetRecordFromMarker(Guid marker);
+}
+
+public class ReplayJournal : IReplayJournal
 {
     private string _path = "";
 

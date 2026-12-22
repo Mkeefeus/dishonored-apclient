@@ -45,12 +45,21 @@ public class ItemTable
     public IReadOnlyDictionary<long, ContractItem> ItemsById { get; private set; } =
         new Dictionary<long, ContractItem>();
 
+    /// <summary>Reads the item table built into the client from contract/items.json.</summary>
     public static ItemTable Load()
     {
         using Stream stream = typeof(ItemTable).Assembly.GetManifestResourceStream("items.json")
             ?? throw new InvalidOperationException("Unable to get stream from items.json");
         using StreamReader reader = new(stream);
-        string json = reader.ReadToEnd();
+        return Parse(reader.ReadToEnd());
+    }
+
+    /// <summary>Reads an item table from the text of an items.json file.</summary>
+    /// <exception cref="JsonException">The text is not a valid item table.</exception>
+    /// <exception cref="NotSupportedException">The table's format version is not one this client reads.</exception>
+    /// <exception cref="ArgumentException">Two items have the same ID.</exception>
+    public static ItemTable Parse(string json)
+    {
         // Make new object and load data into Items list
         ItemTable table = JsonConvert.DeserializeObject<ItemTable>(json)
             ?? throw new JsonSerializationException("Failed to deserialize items.json");

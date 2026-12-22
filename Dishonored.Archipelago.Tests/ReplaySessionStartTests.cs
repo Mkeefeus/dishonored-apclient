@@ -20,13 +20,13 @@ public sealed class ReplaySessionStartTests : IDisposable
     private readonly FakeReplayGame _game = new();
     private readonly FakeTimeProvider _clock = new();
     private readonly ManualSynchronizationContext _context = new();
-    private readonly ReplayJournal _journal;
+    private readonly FailingJournal _journal;
     private readonly GrantedPositions _positions;
     private readonly ReplaySession _session;
 
     public ReplaySessionStartTests()
     {
-        _journal = _files.LoadJournal();
+        _journal = new FailingJournal(_files.LoadJournal());
         _positions = _files.LoadHistory();
         _session = new ReplaySession(_game, _journal, _positions, _clock);
     }
@@ -222,10 +222,31 @@ public sealed class ReplaySessionStartTests : IDisposable
         Assert.Equal(ReplayPhase.MissionSelected, RecordOnDisk().CurrentPhase);
     }
 
-    // Row 3: the journal cannot be written, so neither the history nor the game hears of a Replay marker. The abandon
-    // write fails too (the same file is held), so the record stays MissionSelected for recovery.
+    // Row 3: the in-progress write fails, so neither the history nor the game hears of a Replay marker. The abandon write
+    // goes through. The abandoned record names the Replay marker, which nothing else knows: harmless, since the game can
+    // never hold it.
     [Fact]
-    public async Task A_failed_in_progress_write_leaves_the_game_on_the_return_marker()
+    public async Task A_failed_in_progress_write_marks_the_record_abandoned_on_the_return_marker()
+    {
+        Guid hubMarker = StandAtBedWithOneItem();
+        _journal.FailNextUpdateTo(ReplayPhase.MissionInProgress, new IOException("disk full"));
+
+        bool started = await _session.StartReplayAsync(Mission.Bridge);
+
+        Assert.False(started);
+        ReplayRecord record = RecordOnDisk();
+        Assert.Equal(ReplayPhase.Abandoned, record.CurrentPhase);
+        Assert.Equal(new[] { hubMarker, record.ReturnMarker }.Order(), _files.HistoryMarkersOnDisk());
+        Assert.False(_files.LoadHistory().Knows(Assert.Single(record.ReplayMarkers)));
+        Assert.Equal(record.ReturnMarker, _game.Marker);
+        Assert.Equal(record.ReturnMarker, _game.Slots[ReturnSlot].Marker);
+        Assert.Equal(1, _game.CallCount(nameof(IReplayGame.UpdateMarkerGuidAsync)));
+    }
+
+    // Row 3 with a failing cleanup: the abandon write fails too (the same file is held), so the record stays
+    // MissionSelected for recovery.
+    [Fact]
+    public async Task A_failed_in_progress_and_abandon_write_leaves_the_record_selected()
     {
         Guid hubMarker = StandAtBedWithOneItem();
         FileStream? held = null;

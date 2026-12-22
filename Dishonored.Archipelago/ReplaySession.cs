@@ -11,7 +11,7 @@ public sealed class ReplayStrandedException(string message, Exception inner) : E
 
 public class ReplaySession(
     IReplayGame game,
-    ReplayJournal journal,
+    IReplayJournal journal,
     GrantedPositions positions,
     TimeProvider timeProvider
 )

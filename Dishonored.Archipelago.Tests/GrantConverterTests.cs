@@ -3,9 +3,8 @@ using Newtonsoft.Json;
 namespace Dishonored.Archipelago.Tests;
 
 /// <summary>
-/// Reading an item's grant by its "call". Grants are read inside a <see cref="ContractItem"/>, whose property carries the
-/// converter, as the client reads them. Do not pass the converter to the serializer instead: it would also claim every
-/// grant subclass and call itself until the stack overflows.
+/// Reading an item's grant by its "call". Most tests read grants inside a <see cref="ContractItem"/>, whose property
+/// carries the converter, as the client reads them.
 /// </summary>
 public sealed class GrantConverterTests
 {
@@ -32,6 +31,29 @@ public sealed class GrantConverterTests
     public void A_grant_that_does_not_fit_its_call_is_rejected(string grant)
     {
         Assert.ThrowsAny<JsonException>(() => ReadGrant(grant));
+    }
+
+    // It reads the subclass with the same serializer, so claiming the subclasses too would make it call itself.
+    [Fact]
+    public void Only_the_base_grant_is_claimed()
+    {
+        GrantConverter converter = new();
+
+        Assert.True(converter.CanConvert(typeof(Grant)));
+        Assert.False(converter.CanConvert(typeof(AmmoGrant)));
+    }
+
+    [Fact]
+    public void The_converter_also_works_when_given_to_the_serializer()
+    {
+        Grant? grant = JsonConvert.DeserializeObject<Grant>(
+            """{"call": "GiveAmmo", "type": "Bolt", "amount": 3}""",
+            new GrantConverter()
+        );
+
+        AmmoGrant ammo = Assert.IsType<AmmoGrant>(grant);
+        Assert.Equal(Dishonored.Modding.AmmoType.Bolt, ammo.Type);
+        Assert.Equal(3, ammo.Amount);
     }
 
     private static Grant ReadGrant(string grant) =>
