@@ -16,7 +16,7 @@ public enum GrantResult
 
 public class ItemGranter(IItemGame game, ItemTable itemTable)
 {
-    public async Task<GrantResult> GrantAsync(ReceivedItem item, MarkerChange saveMarker)
+    public async Task<GrantResult> GrantAsync(ReceivedItem item, SaveMarkerChange saveMarker)
     {
         itemTable.ItemsById.TryGetValue(item.ItemId, out ContractItem? contractItem);
         if (contractItem is null)

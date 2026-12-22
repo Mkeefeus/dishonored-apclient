@@ -12,6 +12,9 @@ public sealed class FakeItemGame : IItemGame
     private readonly Dictionary<string, Queue<Exception>> _failures = [];
     private readonly Dictionary<string, Queue<Exception>> _failuresAfter = [];
 
+    /// <summary>The marker name the fake reports. Only grants' marker changes carry it; the fake checks their IDs.</summary>
+    public string MarkerName => "SF_Test";
+
     /// <summary>The marker the game holds. Null for none.</summary>
     public Guid? Marker { get; set; }
 
@@ -32,7 +35,7 @@ public sealed class FakeItemGame : IItemGame
     /// Every grant that happened, in order, as text such as "Coins 5" or "Power Blink 2", with the marker change it came
     /// with. A grant that failed before it ran is not here.
     /// </summary>
-    public List<(string What, MarkerChange? Marker)> Given { get; } = [];
+    public List<(string What, SaveMarkerChange? Marker)> Given { get; } = [];
 
     /// <summary>The text of every popup shown, in order.</summary>
     public List<string> Popups { get; } = [];
@@ -60,8 +63,7 @@ public sealed class FakeItemGame : IItemGame
 
     public Task<Guid?> ReadMarkerAsync() => Run(nameof(ReadMarkerAsync), () => Marker);
 
-    public Task UpdateMarkerGuidAsync(Guid? from, Guid to) =>
-        Run(nameof(UpdateMarkerGuidAsync), () => Move(new MarkerChange(from, to)));
+    public Task UpdateMarkerGuidAsync(Guid? from, Guid to) => Run(nameof(UpdateMarkerGuidAsync), () => Move(from, to));
 
     public Task<bool> HasInventoryBackupAsync() => Run(nameof(HasInventoryBackupAsync), () => HasInventoryBackup);
 
@@ -69,38 +71,38 @@ public sealed class FakeItemGame : IItemGame
 
     public Task<PlayerAbilities> ReadAbilitiesAsync() => Run(nameof(ReadAbilitiesAsync), () => Abilities);
 
-    public Task GiveAmmoAsync(AmmoType type, int amount, MarkerChange? marker) =>
+    public Task GiveAmmoAsync(AmmoType type, int amount, SaveMarkerChange? marker) =>
         Grant(nameof(GiveAmmoAsync), $"Ammo {type} {amount}", marker, () => { });
 
-    public Task GiveElixirAsync(ElixirType type, int amount, MarkerChange marker) =>
+    public Task GiveElixirAsync(ElixirType type, int amount, SaveMarkerChange marker) =>
         Grant(nameof(GiveElixirAsync), $"Elixir {type} {amount}", marker, () => { });
 
-    public Task GiveCoinsAsync(int amount, MarkerChange marker) =>
+    public Task GiveCoinsAsync(int amount, SaveMarkerChange marker) =>
         Grant(nameof(GiveCoinsAsync), $"Coins {amount}", marker, () => { });
 
-    public Task GiveRunesAsync(int amount, MarkerChange marker) =>
+    public Task GiveRunesAsync(int amount, SaveMarkerChange marker) =>
         Grant(nameof(GiveRunesAsync), $"Runes {amount}", marker, () => { });
 
-    public Task GiveItemAsync(string itemPath, int amount, MarkerChange marker) =>
+    public Task GiveItemAsync(string itemPath, int amount, SaveMarkerChange marker) =>
         Grant(nameof(GiveItemAsync), $"Item {itemPath} {amount}", marker, () =>
             Inventory = Inventory with { Items = [.. Inventory.Items, new InventoryItem(itemPath, amount)] }
         );
 
-    public Task GivePowerAsync(Power power, int level, MarkerChange marker) =>
+    public Task GivePowerAsync(Power power, int level, SaveMarkerChange marker) =>
         Grant(nameof(GivePowerAsync), $"Power {power} {level}", marker, () =>
             Abilities = Abilities with { Powers = new Dictionary<Power, int>(Abilities.Powers) { [power] = level } }
         );
 
-    public Task GiveWeaponAsync(Weapon weapon, MarkerChange marker) =>
+    public Task GiveWeaponAsync(Weapon weapon, SaveMarkerChange marker) =>
         Grant(nameof(GiveWeaponAsync), $"Weapon {weapon}", marker, () => { });
 
-    public Task GiveUpgradeAsync(string upgrade, MarkerChange marker) =>
+    public Task GiveUpgradeAsync(string upgrade, SaveMarkerChange marker) =>
         Grant(nameof(GiveUpgradeAsync), $"Upgrade {upgrade}", marker, () =>
             Abilities = Abilities with { Upgrades = [.. Abilities.Upgrades, upgrade] }
         );
 
     // Like the library: a charm already owned at this level or higher gives nothing and leaves the marker alone.
-    public async Task<bool> GiveBoneCharmAsync(BoneCharm charm, MarkerChange marker)
+    public async Task<bool> GiveBoneCharmAsync(BoneCharm charm, SaveMarkerChange marker)
     {
         if (Abilities.Charms.Any(have => have.Index == charm.Index && have.Level >= charm.Level))
         {
@@ -158,16 +160,16 @@ public sealed class FakeItemGame : IItemGame
         });
 
     // Moves the marker only if it still holds the expected one, in the same step as the grant, as the real game does.
-    private void Move(MarkerChange change)
+    private void Move(Guid? from, Guid to)
     {
-        if (Marker != change.From)
+        if (Marker != from)
         {
-            throw new SaveMarkerChangedException(change.From, Marker);
+            throw new SaveMarkerChangedException(from, Marker);
         }
-        Marker = change.To;
+        Marker = to;
     }
 
-    private Task Grant(string member, string what, MarkerChange? marker, Action apply) => Run(member, () =>
+    private Task Grant(string member, string what, SaveMarkerChange? marker, Action apply) => Run(member, () =>
         {
             if (marker is not null && Marker != marker.From)
             {

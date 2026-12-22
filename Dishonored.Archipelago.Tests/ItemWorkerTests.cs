@@ -64,9 +64,10 @@ public sealed class ItemWorkerTests : IDisposable
 
         await RunOneCheckAsync();
 
-        (string what, MarkerChange? change) = Assert.Single(_game.Given);
+        (string what, SaveMarkerChange? change) = Assert.Single(_game.Given);
         Assert.Equal("Coins 25", what);
-        Assert.Null(change!.From);
+        Assert.Equal(_game.MarkerName, change!.MarkerName);
+        Assert.Null(change.From);
         Assert.Equal([change.To], markersOnDiskAtGrant);
         Assert.Equal(change.To, _game.Marker);
         GrantedPositions history = _files.LoadHistory();
@@ -83,8 +84,8 @@ public sealed class ItemWorkerTests : IDisposable
         await RunOneCheckAsync();
 
         Assert.Equal(2, _game.Given.Count);
-        MarkerChange first = _game.Given[0].Marker!;
-        MarkerChange second = _game.Given[1].Marker!;
+        SaveMarkerChange first = _game.Given[0].Marker!;
+        SaveMarkerChange second = _game.Given[1].Marker!;
         Assert.Equal(first.To, second.From);
         Assert.Equal(second.To, _game.Marker);
         Assert.True(_files.LoadHistory().MarkerContains(second.To, 0));
@@ -100,7 +101,7 @@ public sealed class ItemWorkerTests : IDisposable
 
         await RunOneCheckAsync();
 
-        (string what, MarkerChange? change) = Assert.Single(_game.Given);
+        (string what, SaveMarkerChange? change) = Assert.Single(_game.Given);
         Assert.Equal("Runes 1", what);
         Assert.Equal(hub, change!.From);
     }
@@ -268,7 +269,7 @@ public sealed class ItemWorkerTests : IDisposable
         NextCheck();
         await StopWorkerAsync(worker);
 
-        (string what, MarkerChange? change) = Assert.Single(_game.Given);
+        (string what, SaveMarkerChange? change) = Assert.Single(_game.Given);
         Assert.Equal("Coins 25", what);
         Assert.Null(change!.From);
         Assert.Equal(["Received 1"], _game.Popups);

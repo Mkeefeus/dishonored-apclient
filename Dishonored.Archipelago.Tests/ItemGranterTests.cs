@@ -42,7 +42,7 @@ public sealed class ItemGranterTests
 
     private readonly FakeItemGame _game = new();
     private readonly ItemGranter _granter;
-    private readonly MarkerChange _change = new(null, Guid.NewGuid());
+    private readonly SaveMarkerChange _change = new("SF_Test", null, Guid.NewGuid());
 
     public ItemGranterTests()
     {

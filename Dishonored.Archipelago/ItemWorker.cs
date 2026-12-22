@@ -182,7 +182,7 @@ public class ItemWorker(
                 {
                     granted = await itemGranter.GrantAsync(
                         receivedItem,
-                        new MarkerChange(lastSeenMarkerGuid, nextMarkerGuid)
+                        new SaveMarkerChange(game.MarkerName, lastSeenMarkerGuid, nextMarkerGuid)
                     );
                 }
                 catch (SaveMarkerChangedException ex)
