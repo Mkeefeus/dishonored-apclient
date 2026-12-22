@@ -9,10 +9,34 @@ namespace Dishonored.Archipelago;
 /// </summary>
 public sealed class ReplayStrandedException(string message, Exception inner) : Exception(message, inner);
 
-public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPositions positions)
+public class ReplaySession(
+    IReplayGame game,
+    ReplayJournal journal,
+    GrantedPositions positions,
+    TimeProvider timeProvider
+)
 {
     private const int ReturnSaveSlot = 99;
 
+    private const int NumTriesReadPlayerSnapshot = 5;
+
+    private static readonly TimeSpan SnapshotReadRetryDelay = TimeSpan.FromSeconds(1);
+
+    /// <summary>
+    /// Starts a replay of <paramref name="mission"/> from the bed: makes a return save in slot 99, moves the game to a new
+    /// Replay marker, loads the mission and records the player's starting snapshot. Call it only while the player is at
+    /// the bed in the hub.
+    /// </summary>
+    /// <param name="mission">The mission to replay.</param>
+    /// <returns>
+    /// True when the player is in the mission on the Replay marker. The starting snapshot is recorded if it could be read
+    /// and written; if not, a warning is logged and the replay goes on without it. False when the player is still at the
+    /// bed, or back at it after a failed mission start; the reason is logged and the player can try again.
+    /// </returns>
+    /// <exception cref="ReplayStrandedException">
+    /// The mission did not start and the return save could not be loaded either, so where the player is cannot be known.
+    /// Show the player the exception's message and stop; the record is left for recovery.
+    /// </exception>
     public async Task<bool> StartReplayAsync(Mission mission)
     {
         (bool markerRead, Guid? currentMarker) = await TryReadKnownMarkerAsync(mission);
@@ -61,8 +85,9 @@ public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPosit
         {
             return false;
         }
+        await RecordStartingSnapshotAsync(missionInProgressRecord);
 
-        return false; // TODO
+        return true;
     }
 
     // Async methods cannot have out parameters, so the marker comes back in a tuple. Null is a valid marker (a save with
@@ -216,6 +241,45 @@ public class ReplaySession(IReplayGame game, ReplayJournal journal, GrantedPosit
             await LoadReturnSaveAsync(replayRecord);
             MarkReplayAsAbandoned(replayRecord);
             return false;
+        }
+    }
+
+    private async Task RecordStartingSnapshotAsync(ReplayRecord replayRecord)
+    {
+        PlayerSnapshot? readSnapshot = null;
+        for (int attempt = 1; attempt <= NumTriesReadPlayerSnapshot; attempt++)
+        {
+            try
+            {
+                readSnapshot = await game.ReadPlayerSnapshotAsync();
+                break;
+            }
+            catch (BridgeException ex)
+            {
+                if (attempt == NumTriesReadPlayerSnapshot)
+                {
+                    Log.Warning($"Replay Session: Unable to read player snapshot: {ex.Message}.");
+                    break;
+                }
+                Log.Warning(
+                    $"Replay Session: Unable to read player snapshot: {ex.Message}. Will retry {NumTriesReadPlayerSnapshot - attempt} more time{(NumTriesReadPlayerSnapshot - attempt == 1 ? "" : "s")}"
+                );
+                await Task.Delay(SnapshotReadRetryDelay, timeProvider);
+            }
+        }
+        if (readSnapshot is not PlayerSnapshot playerSnapshot)
+        {
+            Log.Warning($"Replay Session: Failed to read player snapshot after {NumTriesReadPlayerSnapshot} attempts");
+            return;
+        }
+        ReplayRecord missionInProgressWithSnapshotRecord = replayRecord with { StartingSnapshot = playerSnapshot };
+        try
+        {
+            journal.UpdateReplayRecord(missionInProgressWithSnapshotRecord);
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        {
+            Log.Warning($"Replay Session: Unable to write replay record to disk: {ex.Message}");
         }
     }
 

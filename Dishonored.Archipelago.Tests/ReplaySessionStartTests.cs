@@ -1,17 +1,23 @@
 using Dishonored.Modding;
 using Dishonored.Modding.Bridge;
+using Microsoft.Extensions.Time.Testing;
 using Newtonsoft.Json.Linq;
 
 namespace Dishonored.Archipelago.Tests;
 
 /// <summary>
 /// <see cref="ReplaySession.StartReplayAsync"/>, one test per row of the start flow's failure table. The journal only
-/// writes its file when a record is added, so "no file" means "no record".
+/// writes its file when a record is added, so "no file" means "no record". The clock is fake: it stands still until a
+/// test advances it, so retry waits take no real time.
 /// </summary>
 public sealed class ReplaySessionStartTests : IDisposable
 {
+    private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(1);
+
     private readonly TestFiles _files = new();
     private readonly FakeReplayGame _game = new();
+    private readonly FakeTimeProvider _clock = new();
+    private readonly ManualSynchronizationContext _context = new();
     private readonly ReplayJournal _journal;
     private readonly GrantedPositions _positions;
     private readonly ReplaySession _session;
@@ -20,7 +26,7 @@ public sealed class ReplaySessionStartTests : IDisposable
     {
         _journal = _files.LoadJournal();
         _positions = _files.LoadHistory();
-        _session = new ReplaySession(_game, _journal, _positions);
+        _session = new ReplaySession(_game, _journal, _positions, _clock);
     }
 
     public void Dispose() => _files.Dispose();
@@ -418,21 +424,107 @@ public sealed class ReplaySessionStartTests : IDisposable
         Assert.Equal(ReplayPhase.MissionInProgress, RecordOnDisk().CurrentPhase);
     }
 
-    // Past row 5: the return save holds Return, while the journal, the history and the game all agree on one Replay
-    // marker whose items are a copy of Return's, and the mission is in play.
+    // Row 6: the first snapshot read fails. The session waits one second by the clock, not less, and the second read is
+    // the one recorded.
+    [Fact]
+    public async Task A_failed_snapshot_read_is_retried_a_second_later()
+    {
+        StandAtBedWithOneItem();
+        _game.Player = TestData.Snapshot(("Elixir", 2));
+        _game.FailNext(nameof(IReplayGame.ReadPlayerSnapshotAsync), new BridgeException("no answer"));
+
+        Task<bool> start = _context.Run(() => _session.StartReplayAsync(Mission.Bridge));
+
+        Assert.False(start.IsCompleted);
+        Assert.Equal(1, _game.CallCount(nameof(IReplayGame.ReadPlayerSnapshotAsync)));
+        Advance(RetryDelay - TimeSpan.FromTicks(1));
+        Assert.Equal(1, _game.CallCount(nameof(IReplayGame.ReadPlayerSnapshotAsync)));
+        Advance(TimeSpan.FromTicks(1));
+        Assert.True(start.IsCompleted);
+        Assert.True(await start);
+        Assert.Equal(2, _game.CallCount(nameof(IReplayGame.ReadPlayerSnapshotAsync)));
+        Assert.True(TestData.Same(_game.Player, RecordOnDisk().StartingSnapshot!));
+    }
+
+    // Row 6: every read fails. Five reads with four one-second waits between them, none after the last; then the replay
+    // goes on without a starting snapshot.
+    [Fact]
+    public async Task Five_failed_snapshot_reads_carry_on_without_a_starting_snapshot()
+    {
+        StandAtBedWithOneItem();
+        for (int i = 0; i < 5; i++)
+        {
+            _game.FailNext(nameof(IReplayGame.ReadPlayerSnapshotAsync), new BridgeException("no answer"));
+        }
+
+        Task<bool> start = _context.Run(() => _session.StartReplayAsync(Mission.Bridge));
+
+        for (int reads = 1; reads <= 4; reads++)
+        {
+            Assert.False(start.IsCompleted);
+            Assert.Equal(reads, _game.CallCount(nameof(IReplayGame.ReadPlayerSnapshotAsync)));
+            Advance(RetryDelay);
+        }
+        Assert.True(start.IsCompleted);
+        Assert.True(await start);
+        Assert.Equal(5, _game.CallCount(nameof(IReplayGame.ReadPlayerSnapshotAsync)));
+        ReplayRecord record = RecordOnDisk();
+        Assert.Equal(ReplayPhase.MissionInProgress, record.CurrentPhase);
+        Assert.Null(record.StartingSnapshot);
+        Assert.Equal(Mission.Bridge, _game.CurrentMission);
+    }
+
+    // Row 6: the snapshot was read but cannot be written. The replay goes on; the record stays MissionInProgress
+    // without a starting snapshot, as if every read had failed.
+    [Fact]
+    public async Task A_failed_snapshot_write_carries_on_without_a_starting_snapshot()
+    {
+        StandAtBedWithOneItem();
+        FileStream? held = null;
+        _game.BeforeCall = member =>
+        {
+            if (member == nameof(IReplayGame.ReadPlayerSnapshotAsync))
+            {
+                held = HoldOpen(_files.JournalPath);
+            }
+        };
+
+        bool started;
+        try
+        {
+            started = await _session.StartReplayAsync(Mission.Bridge);
+        }
+        finally
+        {
+            held?.Dispose();
+        }
+
+        Assert.True(started);
+        ReplayRecord record = RecordOnDisk();
+        Assert.Equal(ReplayPhase.MissionInProgress, record.CurrentPhase);
+        Assert.Null(record.StartingSnapshot);
+        Assert.Equal(Assert.Single(record.ReplayMarkers), _game.Marker);
+        Assert.Equal(Mission.Bridge, _game.CurrentMission);
+    }
+
+    // Past row 6: the return save holds Return, while the journal, the history and the game all agree on one Replay
+    // marker whose items are a copy of Return's, the mission is in play, and the record holds the starting snapshot.
     [Fact]
     public async Task A_successful_start_puts_the_player_in_the_mission_on_the_replay_marker()
     {
         StandAtBedWithOneItem();
+        _game.Player = TestData.Snapshot(("Elixir", 2));
 
-        await _session.StartReplayAsync(Mission.Bridge);
+        bool started = await _session.StartReplayAsync(Mission.Bridge);
 
+        Assert.True(started);
         ReplayRecord record = RecordOnDisk();
         Assert.Equal(ReplayPhase.MissionInProgress, record.CurrentPhase);
         Guid replayMarker = Assert.Single(record.ReplayMarkers);
         Assert.Equal(record.ReturnMarker, _game.Slots[record.ReturnSlot].Marker);
         Assert.Equal(replayMarker, _game.Marker);
         Assert.Equal(Mission.Bridge, _game.CurrentMission);
+        Assert.True(TestData.Same(_game.Player, record.StartingSnapshot!));
         GrantedPositions history = _files.LoadHistory();
         Assert.True(history.MarkerContains(record.ReturnMarker, 1));
         Assert.True(history.MarkerContains(replayMarker, 1));
@@ -443,9 +535,19 @@ public sealed class ReplaySessionStartTests : IDisposable
                 nameof(IReplayGame.CreateReturnSaveAsync),
                 nameof(IReplayGame.UpdateMarkerGuidAsync),
                 nameof(IReplayGame.StartMissionAsync),
+                nameof(IReplayGame.ReadPlayerSnapshotAsync),
             ],
-            _game.Calls.Take(5)
+            _game.Calls
         );
+    }
+
+    // A start begun under _context runs straight through to its first wait on the clock (the fake game answers at once).
+    // Moving the clock queues the session's continuation on _context; running it here, on the test's thread, lets the
+    // session reach its next wait or finish before the test checks anything.
+    private void Advance(TimeSpan by)
+    {
+        _clock.Advance(by);
+        _context.RunPending();
     }
 
     // Puts the game on a marker the item history knows, as a save that has received one item.
