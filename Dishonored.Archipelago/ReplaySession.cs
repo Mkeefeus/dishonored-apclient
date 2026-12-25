@@ -39,7 +39,7 @@ public class ReplaySession(
     /// </exception>
     public async Task<bool> StartReplayAsync(Mission mission)
     {
-        (bool markerRead, Guid? currentMarker) = await TryReadKnownMarkerAsync(mission);
+        (bool markerRead, Guid? currentMarker) = await TryReadKnownMarkerAsync(mission, LogCouldNotStart);
         if (!markerRead)
         {
             return false;
@@ -90,9 +90,92 @@ public class ReplaySession(
         return true;
     }
 
+    /// <summary>
+    /// Records the end of a replay: moves the game to a new Ending marker, then writes the player's ending snapshot and
+    /// marks the mission completed. Call it once the mission's end screen has closed, while the player is still in the
+    /// mission. It does not load the return save.
+    /// </summary>
+    /// <remarks>
+    /// Safe to call again after a failure: steps that an earlier call finished are not repeated. Ending the mission again
+    /// from an earlier save replaces the recorded ending, unless the replay is already completed.
+    /// </remarks>
+    /// <param name="mission">The mission being replayed. Used only in log messages.</param>
+    /// <returns>
+    /// True when the ending snapshot is recorded, so the return save can be loaded. False when it is not, or when the
+    /// loaded save has no replay to end; the reason is logged. Do not load the return save after false: the items from
+    /// the replay would be lost.
+    /// </returns>
+    public async Task<bool> EndReplayAsync(Mission mission)
+    {
+        (bool markerRead, Guid? currentMarkerNullable) = await TryReadKnownMarkerAsync(mission, LogCouldNotEnd);
+        if (!markerRead)
+        {
+            return false;
+        }
+        if (currentMarkerNullable is not Guid currentMarker)
+        {
+            LogCouldNotEnd(Log.Warning, mission, "The loaded save has no marker, no replay to end.");
+            return false;
+        }
+        ReplayMarkerMatch? replayMarkerMatchNullable = journal.GetRecordFromMarker(currentMarker);
+        if (replayMarkerMatchNullable is not ReplayMarkerMatch(ReplayRecord currentRecord, MarkerRole currentRole))
+        {
+            LogCouldNotEnd(
+                Log.Warning,
+                mission,
+                $"Save marker {Log.Short(currentMarkerNullable)} does not belong to any replay"
+            );
+            return false;
+        }
+        RecoveryAction recoveryAction = ReplayRecovery.DetermineRecoveryAction(replayMarkerMatchNullable);
+        if (recoveryAction is not (RecoveryAction.Resume or RecoveryAction.LoadReturnPoint))
+        {
+            LogCouldNotEnd(
+                Log.Warning,
+                mission,
+                $"Nothing to end here (action: {recoveryAction}, marker role: {currentRole}, phase: {currentRecord.CurrentPhase})"
+            );
+            return false;
+        }
+        ReplayRecord latestRecord = currentRecord;
+        if (recoveryAction is RecoveryAction.Resume)
+        {
+            Guid endingMarker = Guid.NewGuid();
+            latestRecord = currentRecord with
+            {
+                EndingMarker = endingMarker,
+                CurrentPhase = ReplayPhase.MissionInProgress,
+                EndingSnapshot = null,
+            };
+            if (!TryRecordEndingMarker(latestRecord))
+            {
+                return false;
+            }
+            if (!TryCopyHistoryToEnding(latestRecord, currentMarker))
+            {
+                return false;
+            }
+            if (!await TrySetEndingMarkerAsync(latestRecord, currentMarker))
+            {
+                return false;
+            }
+        }
+        if (latestRecord.EndingSnapshot is null)
+        {
+            if (!await TryMarkMissionCompletedAsync(latestRecord))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
     // Async methods cannot have out parameters, so the marker comes back in a tuple. Null is a valid marker (a save with
     // no items), so it cannot double as "failed".
-    private async Task<(bool Ok, Guid? Marker)> TryReadKnownMarkerAsync(Mission mission)
+    private async Task<(bool Ok, Guid? Marker)> TryReadKnownMarkerAsync(
+        Mission mission,
+        Action<Action<string>, Mission, string> logMethod
+    )
     {
         Guid? currentMarker;
         try
@@ -101,12 +184,12 @@ public class ReplaySession(
         }
         catch (BridgeException ex)
         {
-            LogCouldNotStart(Log.Warning, mission, ex.Message);
+            logMethod(Log.Warning, mission, ex.Message);
             return (false, null);
         }
         if (!positions.Knows(currentMarker))
         {
-            LogCouldNotStart(
+            logMethod(
                 Log.Warning,
                 mission,
                 $"Save marker {Log.Short(currentMarker)} is not recognized. (Is this from a different seed?)"
@@ -116,6 +199,7 @@ public class ReplaySession(
         return (true, currentMarker);
     }
 
+    // Start Methods
     private static ReplayRecord NewReplayRecord(Mission mission) =>
         new()
         {
@@ -202,7 +286,10 @@ public class ReplaySession(
     {
         try
         {
-            positions.CopyBranch(replayRecord.ReturnMarker, replayRecord.ReplayMarkers.Last());
+            _ = positions.CopyBranch(
+                replayRecord.ReturnMarker,
+                replayRecord.ReplayMarkers[replayRecord.ReplayMarkers.Count - 1]
+            );
             return true;
         }
         catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
@@ -217,7 +304,10 @@ public class ReplaySession(
     {
         try
         {
-            await game.UpdateMarkerGuidAsync(replayRecord.ReturnMarker, replayRecord.ReplayMarkers.Last());
+            await game.UpdateMarkerGuidAsync(
+                replayRecord.ReturnMarker,
+                replayRecord.ReplayMarkers[replayRecord.ReplayMarkers.Count - 1]
+            );
             return true;
         }
         catch (BridgeException ex)
@@ -246,30 +336,9 @@ public class ReplaySession(
 
     private async Task RecordStartingSnapshotAsync(ReplayRecord replayRecord)
     {
-        PlayerSnapshot? readSnapshot = null;
-        for (int attempt = 1; attempt <= NumTriesReadPlayerSnapshot; attempt++)
+        PlayerSnapshot? readSnapshotNullable = await GetPlayerSnapshotAsync();
+        if (readSnapshotNullable is not PlayerSnapshot playerSnapshot)
         {
-            try
-            {
-                readSnapshot = await game.ReadPlayerSnapshotAsync();
-                break;
-            }
-            catch (BridgeException ex)
-            {
-                if (attempt == NumTriesReadPlayerSnapshot)
-                {
-                    Log.Warning($"Replay Session: Unable to read player snapshot: {ex.Message}.");
-                    break;
-                }
-                Log.Warning(
-                    $"Replay Session: Unable to read player snapshot: {ex.Message}. Will retry {NumTriesReadPlayerSnapshot - attempt} more time{(NumTriesReadPlayerSnapshot - attempt == 1 ? "" : "s")}"
-                );
-                await Task.Delay(SnapshotReadRetryDelay, timeProvider);
-            }
-        }
-        if (readSnapshot is not PlayerSnapshot playerSnapshot)
-        {
-            Log.Warning($"Replay Session: Failed to read player snapshot after {NumTriesReadPlayerSnapshot} attempts");
             return;
         }
         ReplayRecord missionInProgressWithSnapshotRecord = replayRecord with { StartingSnapshot = playerSnapshot };
@@ -283,9 +352,82 @@ public class ReplaySession(
         }
     }
 
+    // End Methods
+    private bool TryRecordEndingMarker(ReplayRecord replayRecord)
+    {
+        try
+        {
+            journal.UpdateReplayRecord(replayRecord);
+            return true;
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        {
+            LogCouldNotEnd(Log.Warning, replayRecord.Mission, $"Unable to write replay record to disk: {ex.Message}");
+            return false;
+        }
+    }
+
+    private bool TryCopyHistoryToEnding(ReplayRecord replayRecord, Guid currentMarker)
+    {
+        try
+        {
+            _ = positions.CopyBranch(currentMarker, replayRecord.EndingMarker);
+            return true;
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        {
+            LogCouldNotEnd(Log.Warning, replayRecord.Mission, $"Unable to write item history to disk: {ex.Message}");
+            return false;
+        }
+    }
+
+    private async Task<bool> TrySetEndingMarkerAsync(ReplayRecord replayRecord, Guid currentMarker)
+    {
+        try
+        {
+            await game.UpdateMarkerGuidAsync(currentMarker, replayRecord.EndingMarker!.Value);
+            return true;
+        }
+        catch (BridgeException ex)
+        {
+            LogCouldNotEnd(Log.Warning, replayRecord.Mission, $"Unable to update save marker GUID: {ex.Message}");
+            return false;
+        }
+    }
+
+    private async Task<bool> TryMarkMissionCompletedAsync(ReplayRecord replayRecord)
+    {
+        PlayerSnapshot? playerSnapshotNullable = await GetPlayerSnapshotAsync();
+        if (playerSnapshotNullable is not PlayerSnapshot playerSnapshot)
+        {
+            return false;
+        }
+        ReplayRecord missionCompleteRecord = replayRecord with
+        {
+            EndingSnapshot = playerSnapshot,
+            CurrentPhase = ReplayPhase.MissionCompleted,
+        };
+        try
+        {
+            journal.UpdateReplayRecord(missionCompleteRecord);
+            return true;
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        {
+            LogCouldNotEnd(Log.Warning, replayRecord.Mission, $"Unable to write replay record to disk: {ex.Message}");
+            return false;
+        }
+    }
+
+    // Helpers
     private static void LogCouldNotStart(Action<string> logger, Mission mission, string reason)
     {
         logger($"Replay Session: Could not start replay of {mission}; {reason}");
+    }
+
+    private static void LogCouldNotEnd(Action<string> logger, Mission mission, string reason)
+    {
+        logger($"Replay Session: Could not end replay of {mission}; {reason}");
     }
 
     private void MarkReplayAsAbandoned(ReplayRecord replayRecord)
@@ -316,5 +458,36 @@ public class ReplaySession(
                 ex
             );
         }
+    }
+
+    private async Task<PlayerSnapshot?> GetPlayerSnapshotAsync()
+    {
+        PlayerSnapshot? readSnapshot = null;
+        for (int attempt = 1; attempt <= NumTriesReadPlayerSnapshot; attempt++)
+        {
+            try
+            {
+                readSnapshot = await game.ReadPlayerSnapshotAsync();
+                break;
+            }
+            catch (BridgeException ex)
+            {
+                if (attempt == NumTriesReadPlayerSnapshot)
+                {
+                    Log.Warning($"Replay Session: Unable to read player snapshot: {ex.Message}.");
+                    break;
+                }
+                Log.Warning(
+                    $"Replay Session: Unable to read player snapshot: {ex.Message}. Will retry {NumTriesReadPlayerSnapshot - attempt} more time{(NumTriesReadPlayerSnapshot - attempt == 1 ? "" : "s")}"
+                );
+                await Task.Delay(SnapshotReadRetryDelay, timeProvider);
+            }
+        }
+        if (readSnapshot is null)
+        {
+            Log.Warning($"Replay Session: Failed to read player snapshot after {NumTriesReadPlayerSnapshot} attempts");
+            return null;
+        }
+        return readSnapshot;
     }
 }
